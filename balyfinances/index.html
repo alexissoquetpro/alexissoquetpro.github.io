@@ -1,0 +1,795 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Fatou, en 1 mois, ta cliente ne reçoit qu'une seule paie</title>
+<meta name="description" content="Un petit audit pour Fatou (BalyFinances) : Finance Posée™, la suite qui manque après 3 mois, et le calcul à faire ensemble.">
+<meta property="og:title" content="Fatou, en 1 mois, ta cliente ne reçoit qu'une seule paie.">
+<meta property="og:description" content="Le diagnostic est parfait. C'est le traitement qui est trop court.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Jost:wght@400;500;600&family=Nothing+You+Could+Do&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#fbf6f5; --sheet:#fffdfc; --blush:#f4e1e4; --blush-2:#ead0d6; --line:#e4cfd5; --rule:#efdfe3;
+  --plum:#4b1d3f; --plum-2:#6e2f5c; --mauve:#9b6f97; --mauve-soft:#d9c3d6; --ink:#2a1626; --muted:#685262;
+  --rasp:#a3325f; --gold:#b8935a;
+  --font-title:"Gilda Display", Georgia, serif;
+  --font-body:"Jost", system-ui, sans-serif;
+  --font-hand:"Nothing You Could Do", "Segoe Script", cursive;
+  --font-sign:"Mrs Saint Delafield", "Segoe Script", cursive;
+  --maxw:1120px; --gutter:20px; --ease:cubic-bezier(.2,.7,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.65 var(--font-body);overflow-x:hidden}
+img,svg{max-width:100%;display:block}
+h1,h2,h3{font-family:var(--font-title);font-weight:400;line-height:1.12;margin:0 0 .5em;text-wrap:balance;color:var(--plum)}
+h1{font-size:clamp(2.2rem,6.6vw,4rem)}
+h2{font-size:clamp(1.75rem,4.4vw,2.6rem)}
+h3{font-size:1.3rem}
+p{margin:0 0 1em}
+a{color:var(--plum-2);text-underline-offset:3px}
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 var(--gutter)}
+.narrow{max-width:700px}
+.wrap.narrow{max-width:740px}
+section{padding:64px 0}
+:focus-visible{outline:3px solid var(--rasp);outline-offset:3px}
+button,.btn{font:inherit;min-height:48px;min-width:48px;cursor:pointer}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:0 24px;border-radius:999px;border:0;font-weight:600;text-decoration:none;letter-spacing:.01em}
+.btn-plum{background:var(--plum);color:#fff}
+.btn-plum:hover{background:var(--plum-2)}
+.skip{position:absolute;left:8px;top:-60px;z-index:60;background:var(--ink);color:#fff;padding:10px 14px}
+.skip:focus{top:8px}
+.kicker{font-size:.8rem;font-weight:600;text-transform:uppercase;letter-spacing:.14em;color:var(--mauve);margin:0 0 .8em;display:flex;align-items:center;gap:10px}
+.kicker::before{content:"";width:12px;height:12px;flex:none;background:
+  linear-gradient(var(--mauve),var(--mauve)) center/12px 4px no-repeat,
+  linear-gradient(var(--mauve),var(--mauve)) center/4px 12px no-repeat}
+.kicker{color:#7d5379}
+.src{font-size:.85rem;color:var(--muted)}
+.src a{color:var(--muted)}
+em{font-style:italic;color:var(--rasp)}
+.hand{font-family:var(--font-hand)}
+
+/* Révélation */
+.js.motion [data-reveal]{opacity:0;transform:translateY(16px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.js.motion [data-reveal].is-in{opacity:1;transform:none}
+.js.motion [data-reveal][data-delay="1"]{transition-delay:.12s}
+.js.motion [data-reveal][data-delay="2"]{transition-delay:.24s}
+
+/* Intro en un geste */
+.intro{display:none}
+.intro-on .intro{display:flex;position:fixed;inset:0;z-index:50;background:var(--plum);align-items:center;justify-content:center;padding:24px;flex-direction:column;gap:20px;isolation:isolate;transition:opacity .35s ease}
+.intro-on body{overflow:hidden}
+.intro .intro-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.intro.has-bg::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(43,16,36,.55) 0%,rgba(43,16,36,.2) 45%,rgba(43,16,36,.75) 100%)}
+.intro .skip-intro{position:absolute;top:14px;right:16px;color:#fff;font-weight:600;padding:12px 16px;min-height:48px;background:rgba(43,16,36,.55);border-radius:999px;text-decoration:underline;text-underline-offset:3px}
+.intro-msg{color:#fff;font-family:var(--font-title);font-size:clamp(1.5rem,5vw,2rem);margin:0;text-align:center;text-shadow:0 2px 14px rgba(0,0,0,.45)}
+.rx-card{background:var(--sheet);width:min(340px,88vw);border-radius:6px;padding:22px 22px 16px;box-shadow:0 24px 60px rgba(0,0,0,.35);position:relative}
+.rx-card .rx-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:12px}
+.rx-card .rx-top b{font-family:var(--font-title);font-weight:400;color:var(--plum);font-size:1.15rem}
+.rx-card p{margin:0 0 6px;font-size:.95rem;color:var(--ink)}
+.rx-card .hand{font-size:1.25rem;color:var(--plum-2)}
+.rx-card .sign-zone{margin-top:12px;border-top:1px dashed var(--line);padding-top:6px;display:flex;justify-content:space-between;align-items:flex-end;gap:8px}
+.rx-card .sign-zone small{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.rx-card .sign-zone svg{width:150px;height:46px}
+.sig-path{fill:none;stroke:var(--plum);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.intro.signing .sig-path{transition:stroke-dashoffset .55s ease-out;stroke-dashoffset:0}
+.intro.closing{opacity:0}
+.btn-sign{background:#fff;color:var(--plum)}
+.btn-sign:hover{background:var(--blush)}
+.btn-sign svg{width:22px;height:22px}
+
+/* Hero */
+#hero{padding-top:46px;background:linear-gradient(180deg,var(--blush) 0%,var(--paper) 100%)}
+.hero-grid{display:grid;gap:34px;align-items:center}
+.hook{font-family:var(--font-title);font-size:clamp(1.25rem,3vw,1.55rem);line-height:1.3;color:var(--plum-2);border-left:3px solid var(--rasp);padding-left:16px;margin:6px 0 18px}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:10px}
+.meta{font-size:.9rem;color:var(--muted)}
+.hero-art{max-width:460px;margin:0 auto;width:100%}
+.hero-art figcaption{font-size:.8rem;color:var(--muted);text-align:center;margin-top:8px}
+
+/* Compliment */
+.compliment{background:var(--plum);color:#fff;padding:60px 0}
+.compliment .big-word{font-family:var(--font-title);font-size:clamp(1.35rem,3.4vw,1.85rem);line-height:1.4;margin:0 0 .9em}
+.compliment .but{font-family:var(--font-hand);font-size:clamp(1.7rem,5vw,2.3rem);color:var(--blush-2);margin:0;line-height:1.3}
+
+/* L'ordonnance (scène) */
+#ordonnance{background:var(--paper)}
+.legend{list-style:none;padding:0;margin:0 0 20px;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:.92rem;color:var(--muted)}
+.legend li{display:flex;align-items:center;gap:8px}
+.lg-x{width:16px;height:16px;position:relative}
+.lg-x::before,.lg-x::after{content:"";position:absolute;left:7px;top:0;width:2.5px;height:16px;background:var(--rasp);transform:rotate(45deg)}
+.lg-x::after{transform:rotate(-45deg)}
+.lg-lock{width:14px;height:14px;border-radius:3px;background:var(--plum)}
+.sheet{background:var(--sheet);border:1px solid var(--line);border-radius:4px;box-shadow:0 1px 0 #fff inset,0 18px 44px rgba(75,29,63,.09);padding:22px 18px 18px;position:relative;max-width:880px}
+.sheet::after{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:linear-gradient(90deg,var(--plum),var(--mauve));border-radius:4px 4px 0 0}
+.sheet-head{display:grid;gap:4px 20px;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:6px}
+.sheet-head .brand{display:flex;align-items:center;gap:10px;font-family:var(--font-title);font-size:1.35rem;color:var(--plum)}
+.sheet-head .brand svg{width:22px;height:22px}
+.sheet-head dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:.92rem}
+.sheet-head dt{color:var(--muted)}
+.sheet-head dd{margin:0;font-family:var(--font-hand);font-size:1.15rem;color:var(--plum-2);line-height:1.4}
+.rx-mark{font-family:var(--font-title);font-size:2.2rem;color:var(--mauve);line-height:1;margin:12px 0 0}
+.rows{list-style:none;margin:0;padding:0}
+.row{display:grid;grid-template-columns:30px 1fr;gap:6px 12px;padding:16px 0;border-bottom:1px solid var(--rule)}
+.row:last-child{border-bottom:0}
+.row .num{font-family:var(--font-title);font-size:1.4rem;color:var(--mauve);text-align:center;line-height:1.3}
+.row .what b{display:block;font-weight:600;font-size:1.05rem;color:var(--ink)}
+.row .what small{color:var(--muted);font-size:.9rem}
+.row .read,.row .note-hand,.row .said{grid-column:2}
+.read{justify-self:start;background:#fff;border:1.5px solid var(--plum);border-radius:999px;padding:0 18px;font-weight:600;color:var(--plum);display:inline-flex;align-items:center;gap:8px}
+.read:hover{background:var(--blush)}
+.read[aria-pressed="true"]{background:var(--plum);color:#fff;cursor:default}
+.read svg{width:18px;height:18px}
+.note-hand{display:flex;align-items:center;gap:10px;font-family:var(--font-hand);font-size:1.35rem;color:var(--rasp);line-height:1.2;min-height:40px}
+.note-hand svg{width:34px;height:34px;flex:none}
+.note-hand .stroke{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
+.row[data-state="lock"] .note-hand{color:var(--plum)}
+.said{font-size:.97rem;margin:2px 0 0;background:var(--paper);border-left:3px solid var(--rasp);padding:9px 13px}
+.row[data-state="lock"] .said{border-left-color:var(--plum)}
+.said small{display:block;color:var(--muted);font-size:.8rem;margin-top:4px}
+.said small a{color:var(--muted)}
+.sheet-foot{display:grid;gap:10px;margin-top:10px;padding-top:12px;border-top:1px dashed var(--line);font-size:.88rem;color:var(--muted)}
+.sheet-foot span{display:flex;align-items:flex-end;gap:10px}
+.sheet-foot i{flex:1;border-bottom:1px solid var(--mauve-soft);height:1.2em;font-style:normal}
+/* États avec JS */
+.js .row:not(.is-done) .note-hand,.js .row:not(.is-done) .said{display:none}
+.js.motion .row.is-done .note-hand .stroke{stroke-dashoffset:1;animation:draw .45s var(--ease) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.progress{margin:18px 0 0;font-weight:500}
+.progress a{font-weight:600}
+.js #suite.locked{display:none}
+
+/* Récit */
+.preuve{border-left:3px solid var(--rasp);padding:6px 0 6px 16px;margin:22px 0 0;font-size:.98rem}
+.preuve p{margin:0 0 .4em}
+.preuve cite{display:block;font-style:normal;font-size:.82rem;color:var(--muted);margin-top:6px}
+.cout{background:var(--blush);border-radius:14px;padding:18px 20px;margin-top:24px}
+.cout h3{margin-bottom:.35em;color:var(--rasp)}
+
+/* Citation perso */
+.quote-perso{background:var(--plum-2);color:#fff}
+.quote-perso blockquote{margin:0;font-family:var(--font-title);font-size:clamp(1.35rem,3.4vw,1.9rem);line-height:1.35}
+.quote-perso figcaption{font-family:var(--font-sign);font-size:2.6rem;margin-top:10px;color:var(--blush-2);line-height:1.2}
+
+/* Maquette */
+.toggle{display:flex;width:100%;max-width:460px;background:#fff;border:1.5px solid var(--plum);border-radius:999px;padding:4px;margin:8px 0 26px}
+.toggle button{flex:1;border:0;background:transparent;border-radius:999px;padding:0 10px;font-weight:600;color:var(--plum);font-size:.92rem;line-height:1.2}
+.toggle button[aria-pressed="true"]{background:var(--plum);color:#fff}
+.mock-grid{display:grid;gap:30px;align-items:start}
+.phone{width:min(300px,100%);margin:0 auto;background:#2a1626;border-radius:36px;padding:12px;box-shadow:0 20px 44px rgba(75,29,63,.22)}
+.screen{background:linear-gradient(180deg,#fbeef1 0%,#fffafa 55%);border-radius:26px;min-height:560px;padding:24px 14px 16px;position:relative;overflow:hidden}
+.notch{width:80px;height:8px;border-radius:8px;background:#3b2236;margin:-12px auto 14px}
+.scr-title{font-family:var(--font-title);color:var(--plum);font-size:1.35rem;margin:0 0 2px;text-align:center}
+.scr-sub{text-align:center;font-size:.74rem;color:var(--muted);margin:0 0 12px}
+.blk{background:#fff;border:1px solid var(--rule);border-radius:12px;padding:10px 12px;margin-bottom:9px;position:relative}
+.blk-h{display:flex;align-items:center;gap:8px;font-weight:600;font-size:.83rem;color:var(--ink)}
+.bars{display:grid;gap:6px;margin:8px 0 2px}
+.bars span{display:block;height:8px;border-radius:5px;background:#e8d9de}
+.bars span:nth-child(2){width:84%}.bars span:nth-child(3){width:62%}
+.prod{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.82rem;font-weight:600;margin-top:4px}
+.prod .price{font-family:var(--font-title);font-weight:400;color:var(--plum);font-size:1rem}
+.dead{display:block;margin-top:6px;border:1.5px dashed #c9b3bd;border-radius:9px;padding:7px 9px;font-size:.72rem;color:#7a6472;background:#faf5f6;line-height:1.35}
+.ghost{display:block;text-align:center;border:1.5px solid var(--mauve-soft);border-radius:10px;padding:8px;font-size:.78rem;font-weight:600;color:var(--plum-2);margin-top:7px;background:#fff}
+.field{display:block;border:1.5px solid #d8c4cc;border-radius:9px;padding:7px 10px;font-size:.76rem;color:var(--muted);margin-top:6px;background:#fff}
+.go{display:block;text-align:center;background:var(--plum);color:#fff;border-radius:10px;padding:9px;font-weight:600;font-size:.8rem;margin-top:7px}
+.blk.new{border:1.5px solid var(--plum);background:#fff}
+.blk.soft{background:#f6ecf4;border-color:#e6d3e2}
+.pin{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--rasp);color:#fff;font-weight:600;font-size:.75rem;flex:none}
+.mock .av{display:none}
+.mock[data-mode="avec"] .av{display:block}.mock[data-mode="avec"] .pin.av{display:inline-flex}
+.mock[data-mode="avec"] .ajd{display:none}
+.scr-txt{font-size:.78rem;line-height:1.4;color:var(--muted);margin:4px 0 0}
+.paies{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0 2px}
+.paies i{width:11px;height:11px;border-radius:50%;background:var(--plum)}
+.paies i.o{background:transparent;border:1.5px solid var(--mauve)}
+.etape{display:grid;grid-template-columns:auto 1fr;gap:0 8px;align-items:baseline;border-top:1px solid var(--rule);margin-top:8px;padding-top:7px;font-size:.8rem}
+.etape span{color:var(--muted);text-align:right}
+.etape .paies{grid-column:1/-1;margin-top:5px}
+.etape.plus b{color:var(--rasp)}
+.vsl{position:relative;height:118px;border-radius:12px;margin-bottom:9px;background:linear-gradient(135deg,#6e2f5c,#3a1531);text-align:center}
+.vsl svg{display:block;width:44px;height:44px;margin:0 auto;padding-top:24px;box-sizing:content-box}
+.vsl small{display:block;color:#fff;font-size:.72rem;margin-top:8px}
+.vsl .pin{position:absolute;left:10px;top:10px}
+.screen-label{font-size:.82rem;color:var(--muted);text-align:center;margin:12px 0 0;font-weight:500}
+.note{font-size:.85rem;color:var(--muted);margin-top:18px}
+.changes{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.changes li{display:flex;gap:12px;align-items:flex-start}
+.mails{margin-top:40px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 20px}
+.mails ol{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:12px}
+.mails li{display:grid;gap:2px;border-left:3px solid var(--mauve);padding-left:12px}
+.mails .when{font-size:.76rem;text-transform:uppercase;letter-spacing:.08em;color:#7d5379;font-weight:600}
+.mails .obj{font-weight:600}
+
+/* Simulateur */
+#calcul{background:var(--blush)}
+.sim{display:grid;gap:22px;margin-top:10px}
+.card{background:#fff;border-radius:16px;padding:20px;border:1px solid var(--line)}
+.card h3{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tag{font-family:var(--font-body);font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;background:var(--blush-2);color:var(--plum);padding:3px 10px;border-radius:999px}
+.ctl{margin-top:16px}
+.ctl label{display:flex;justify-content:space-between;gap:10px;font-weight:500}
+.ctl output{font-family:var(--font-title);font-size:1.15rem;color:var(--rasp);white-space:nowrap}
+input[type=range]{width:100%;height:48px;accent-color:var(--plum);margin:2px 0;cursor:pointer}
+.base{font-size:.86rem;color:var(--muted);margin:0}
+.result{background:var(--plum);color:#fff;border-radius:18px;padding:24px 22px;align-self:start}
+.result dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:10px 14px;font-size:.95rem}
+.result dt{color:#ecdce7}
+.result dd{margin:0;font-family:var(--font-title);font-size:1.1rem;text-align:right}
+.result .big{margin:20px 0 10px;padding:16px;border-radius:14px;background:#5e2950}
+.result .big span{display:block;font-size:.85rem;color:#ecdce7}
+.result .big strong{display:block;font-family:var(--font-title);font-weight:400;font-size:clamp(2.2rem,6vw,3rem);color:#fff;line-height:1.1;margin:4px 0}
+.addr{background:var(--sheet);color:var(--ink);border-radius:12px;padding:12px 14px;margin-top:14px}
+.addr b{font-family:var(--font-title);font-weight:400;font-size:1.6rem;color:var(--plum)}
+.addr small{display:block;color:var(--muted);font-size:.78rem;margin-top:4px}
+.crosses{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;min-height:14px}
+.crosses span{width:13px;height:13px;background:
+  linear-gradient(var(--mauve),var(--mauve)) center/13px 4px no-repeat,
+  linear-gradient(var(--mauve),var(--mauve)) center/4px 13px no-repeat}
+.fp{margin-top:12px;font-size:.88rem;color:#ecdce7}
+.fp b{color:#fff}
+.fin{font-family:var(--font-hand);font-size:1.3rem;line-height:1.35;color:var(--blush-2);margin:16px 0 8px}
+.warn{font-size:.82rem;color:#ecdce7;margin:0}
+
+/* Chose 2 */
+#chose2{background:#fff}
+.vs{display:grid;gap:12px;margin-top:20px}
+.vs figure{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.vs figcaption{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:6px}
+.vs blockquote{margin:0;font-family:var(--font-title);font-size:1.2rem;color:var(--plum);line-height:1.3}
+
+/* Point gardé */
+.lock{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;max-width:460px;margin-top:20px}
+.lock h3{display:flex;align-items:center;gap:10px;margin-bottom:.3em}
+.lock .bars span{background:#eadde2}
+.lock p{margin:10px 0 0;font-weight:600;color:var(--rasp)}
+
+/* Trois possibilités */
+#options{background:var(--paper)}
+.opts{display:grid;gap:16px;margin-top:10px}
+.opts article{border:1px solid var(--line);border-radius:16px;padding:20px;background:#fff}
+.opts .reco{border:2px solid var(--plum);background:#fbf1f5}
+.reco-tag{display:inline-block;background:var(--plum);color:#fff;font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;padding:4px 10px;border-radius:999px;margin-bottom:10px}
+
+/* Projection */
+.projection{background:var(--plum);color:#fff}
+.projection h2{color:#fff}
+.projection .mail-in{background:var(--sheet);color:var(--ink);border-radius:14px;padding:14px 16px;max-width:440px;margin:18px 0;display:grid;gap:2px}
+.projection .mail-in small{color:var(--muted);font-size:.78rem}
+.projection .mail-in b{font-weight:600}
+
+/* CTA */
+#cta{background:var(--paper)}
+.reply{display:flex;gap:14px;align-items:center;background:#fff;border:1.5px dashed var(--plum);border-radius:16px;padding:14px 16px;font-weight:500;margin:20px 0}
+.reply svg{width:64px;flex:none}
+.ps{font-size:.96rem;background:var(--blush);padding:14px 16px;border-radius:12px}
+.signature{font-family:var(--font-sign);font-size:3.4rem;margin:26px 0 0;line-height:1;color:var(--plum)}
+.presentation{color:var(--muted);font-size:.95rem;margin-top:8px}
+
+footer.site-foot{padding:28px 0;font-size:.8rem;color:var(--muted);border-top:1px solid var(--line);background:var(--paper)}
+
+@media (min-width:720px){
+  body{font-size:18px}
+  section{padding:96px 0}
+  .hero-grid{grid-template-columns:1.1fr .9fr}
+  .sheet{padding:30px 34px 22px}
+  .sheet-head{grid-template-columns:1fr 1fr;align-items:end}
+  .row{grid-template-columns:40px 1.6fr auto;align-items:center;gap:8px 16px}
+  .row .read{grid-column:3;justify-self:end}
+  .row .note-hand,.row .said{grid-column:2/-1}
+  .sheet-foot{grid-template-columns:1fr 1fr}
+  .mock-grid{grid-template-columns:320px 1fr;gap:48px}
+  .sim{grid-template-columns:1.1fr .9fr}
+  .result{position:sticky;top:20px}
+  .vs{grid-template-columns:1fr 1fr}
+  .opts{grid-template-columns:repeat(3,1fr)}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#ordonnance">Aller directement à l'ordonnance</a>
+
+<!-- Intro en un geste : seulement avec JS et mouvement autorisé -->
+<div class="intro" id="intro" role="dialog" aria-modal="true" aria-labelledby="intro-msg">
+  <img class="intro-bg" id="intro-bg" data-src="img/intro.jpg" alt="" onload="this.parentNode.classList.add('has-bg')" onerror="this.remove()">
+  <a href="#hero" class="skip-intro" id="skip-intro">Passer l'intro</a>
+  <p class="intro-msg" id="intro-msg">J'ai une ordonnance pour toi.</p>
+  <div class="rx-card">
+    <div class="rx-top"><b>Pour Fatou</b>
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 1h6v6h6v6h-6v6H7v-6H1V7h6z" fill="#9b6f97"/></svg>
+    </div>
+    <p>Diagnostic : <span class="hand">parfait.</span></p>
+    <p>Traitement : <span class="hand">à prolonger.</span></p>
+    <div class="sign-zone">
+      <small>Signature</small>
+      <svg viewBox="0 0 150 46" aria-hidden="true"><path class="sig-path" pathLength="1" d="M6 34c8-14 14-26 18-24s-6 26-2 26 10-20 16-20-2 14 4 14 8-12 12-12 0 10 6 10 10-16 16-16 0 14 8 12 12-10 20-12 14 2 34-6"/></svg>
+    </div>
+  </div>
+  <button type="button" class="btn btn-sign" id="sign">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l3.5-1 11-11-2.5-2.5-11 11L3 21z M15.5 5.5l2.5 2.5 2-2-2.5-2.5z" fill="#4b1d3f"/></svg>
+    Signer l'ordonnance
+  </button>
+</div>
+
+<main>
+  <!-- 1. HERO -->
+  <section id="hero" aria-labelledby="h-hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="kicker" data-reveal>Petit audit rien que pour Fatou</p>
+        <h1 id="h-hero" tabindex="-1" data-reveal>Fatou, en 1 mois, ta cliente ne reçoit <em>qu'une seule paie.</em></h1>
+        <p class="hook" data-reveal data-delay="1">Ton diagnostic est parfait. C'est le traitement qui est trop court.</p>
+        <p data-reveal data-delay="1">Finance Posée™ dure 1 mois ou 3 mois. Une structure, ça se pose vite. Une habitude, ça se vérifie paie après paie.</p>
+        <p class="src" data-reveal data-delay="1">Source : <a href="https://balyfinances.net/#/particulieres">ta page Particulières</a>, relue le 14/12/2026.</p>
+        <div class="cta-row" data-reveal data-delay="2">
+          <a class="btn btn-plum" href="#compliment">Lire l'ordonnance <span aria-hidden="true">↓</span></a>
+          <span class="meta">4 minutes · une ordonnance à lire, un calcul à faire</span>
+        </div>
+      </div>
+      <figure class="hero-art" data-reveal data-delay="2" style="margin:0">
+        <svg viewBox="0 0 460 440" role="img" aria-label="Illustration : un bureau calme vu de dessus, aux tons prune et rose poudré. Une ordonnance au nom de la cliente indique Finance Posée 1 mois, Finance Posée 3 mois, puis une ligne « Et après » restée sans réponse. À côté, un stylo plume et un téléphone qui résume l'offre. Personne sur l'image.">
+          <defs>
+            <linearGradient id="g-desk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1d9de"/><stop offset="1" stop-color="#e3c3cc"/></linearGradient>
+            <linearGradient id="g-paper" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffdfc"/><stop offset="1" stop-color="#f6ecee"/></linearGradient>
+            <linearGradient id="g-pen" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3a1531"/><stop offset=".5" stop-color="#6e2f5c"/><stop offset="1" stop-color="#3a1531"/></linearGradient>
+            <linearGradient id="g-scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbeef1"/><stop offset="1" stop-color="#fffafa"/></linearGradient>
+            <filter id="f-sh" x="-20%" y="-20%" width="140%" height="150%"><feGaussianBlur stdDeviation="7"/></filter>
+          </defs>
+          <rect width="460" height="440" rx="22" fill="url(#g-desk)"/>
+          <circle cx="400" cy="70" r="120" fill="#fff" opacity=".25"/>
+          <!-- Tasse -->
+          <g transform="translate(372 330)">
+            <ellipse cx="4" cy="6" rx="40" ry="38" fill="#4b1d3f" opacity=".18" filter="url(#f-sh)"/>
+            <circle r="36" fill="#fffdfc"/><circle r="27" fill="#7a4b5f"/><circle r="27" fill="none" stroke="#5e3348" stroke-width="2"/>
+            <path d="M34 -6 q18 6 0 18" fill="none" stroke="#fffdfc" stroke-width="8" stroke-linecap="round"/>
+          </g>
+          <!-- Ordonnance -->
+          <g transform="translate(40 52) rotate(-5)">
+            <rect x="6" y="10" width="230" height="300" rx="4" fill="#4b1d3f" opacity=".2" filter="url(#f-sh)"/>
+            <rect width="230" height="300" rx="4" fill="url(#g-paper)"/>
+            <rect width="230" height="7" rx="3" fill="#6e2f5c"/>
+            <text x="18" y="38" font-family="Gilda Display, Georgia, serif" font-size="17" fill="#4b1d3f">BalyFinances</text>
+            <path d="M196 24h6v6h6v6h-6v6h-6v-6h-6v-6h6z" fill="#9b6f97"/>
+            <line x1="18" y1="52" x2="212" y2="52" stroke="#e4cfd5"/>
+            <g font-family="Jost, sans-serif" font-size="9.5" fill="#685262">
+              <text x="18" y="74">Patiente</text><text x="18" y="98">Diagnostic</text>
+            </g>
+            <g font-family="Nothing You Could Do, cursive" font-size="12" fill="#6e2f5c">
+              <text x="76" y="74">ta cliente</text><text x="76" y="98">posé · 8 questions</text>
+            </g>
+            <text x="18" y="140" font-family="Gilda Display, Georgia, serif" font-size="30" fill="#9b6f97">℞</text>
+            <g stroke="#efdfe3" stroke-width="1.5"><line x1="18" y1="166" x2="212" y2="166"/><line x1="18" y1="192" x2="212" y2="192"/><line x1="18" y1="218" x2="212" y2="218"/></g>
+            <g font-family="Nothing You Could Do, cursive" font-size="12" fill="#a3325f">
+              <text x="22" y="162">Finance Posée · 1 mois</text>
+              <text x="22" y="188">Finance Posée · 3 mois</text>
+              <text x="22" y="214">Et après : ?</text>
+            </g>
+            <line x1="18" y1="270" x2="120" y2="270" stroke="#d9c3d6"/>
+            <text x="18" y="284" font-family="Jost, sans-serif" font-size="8" fill="#685262" letter-spacing="1">SIGNATURE</text>
+          </g>
+          <!-- Stylo plume -->
+          <g transform="translate(150 336) rotate(-28)">
+            <rect x="4" y="6" width="190" height="16" rx="8" fill="#4b1d3f" opacity=".2" filter="url(#f-sh)"/>
+            <rect width="150" height="16" rx="8" fill="url(#g-pen)"/>
+            <rect x="112" y="0" width="5" height="16" fill="#b8935a"/>
+            <path d="M150 2 L182 8 L150 14 Z" fill="#b8935a"/><line x1="152" y1="8" x2="180" y2="8" stroke="#7d6237" stroke-width="1"/>
+            <rect x="20" y="-3" width="60" height="4" rx="2" fill="#b8935a"/>
+          </g>
+          <!-- Téléphone -->
+          <g transform="translate(276 70) rotate(6)">
+            <rect x="8" y="10" width="138" height="260" rx="20" fill="#4b1d3f" opacity=".25" filter="url(#f-sh)"/>
+            <rect width="138" height="260" rx="20" fill="#2a1626"/>
+            <rect x="7" y="9" width="124" height="242" rx="15" fill="url(#g-scr)"/>
+            <rect x="49" y="15" width="40" height="5" rx="3" fill="#3b2236"/>
+            <text x="69" y="44" text-anchor="middle" font-family="Gilda Display, Georgia, serif" font-size="14" fill="#4b1d3f">Finance Posée™</text>
+            <rect x="16" y="54" width="106" height="62" rx="8" fill="#fff" stroke="#efdfe3"/>
+            <g fill="#e8d9de"><rect x="24" y="64" width="88" height="6" rx="3"/><rect x="24" y="78" width="74" height="6" rx="3"/><rect x="24" y="92" width="80" height="6" rx="3"/><rect x="24" y="104" width="54" height="6" rx="3"/></g>
+            <rect x="16" y="124" width="106" height="30" rx="8" fill="#faf5f6" stroke="#c9b3bd" stroke-dasharray="4 3"/>
+            <text x="69" y="143" text-anchor="middle" font-family="Jost, sans-serif" font-size="8.5" fill="#7a6472">1 mois · 1 paie</text>
+            <rect x="16" y="160" width="106" height="30" rx="8" fill="#faf5f6" stroke="#c9b3bd" stroke-dasharray="4 3"/>
+            <text x="69" y="179" text-anchor="middle" font-family="Jost, sans-serif" font-size="8.5" fill="#7a6472">3 mois · 3 paies</text>
+            <rect x="16" y="198" width="106" height="20" rx="7" fill="#fff" stroke="#d9c3d6"/>
+            <text x="69" y="211" text-anchor="middle" font-family="Jost, sans-serif" font-size="7.5" fill="#6e2f5c">Et après ?</text>
+            <rect x="16" y="222" width="106" height="20" rx="7" fill="#fff" stroke="#d9c3d6"/>
+            <text x="69" y="235" text-anchor="middle" font-family="Jost, sans-serif" font-size="7.5" fill="#6e2f5c">Prix : non affiché</text>
+          </g>
+        </svg>
+        <figcaption>Illustration : l'ordonnance attend la suite du traitement.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Compliment, en un seul bloc -->
+<section id="compliment" class="compliment" aria-label="Avant tout">
+<div class="wrap narrow">
+<p class="big-word">Ton diagnostic est l'un des meilleurs outils gratuits que j'aie vus, Fatou. Ta méthode a un vrai cadre, et tu ne promets jamais de richesse rapide.</p>
+<p class="but">Mais j'ai remarqué 3 choses.</p>
+</div>
+</section>
+
+<!-- Les 3 choses : l'ordonnance à lire -->
+<section id="ordonnance" aria-labelledby="h-ordo">
+<div class="wrap">
+<p class="kicker">Ce que j'ai remarqué</p>
+<h2 id="h-ordo">L'ordonnance de ta cliente, ligne par ligne</h2>
+<div class="narrow">
+<p>Tu poses un diagnostic avant de traiter. J'ai fait pareil avec ton parcours. Lis les trois lignes.</p>
+</div>
+<ul class="legend" aria-label="Légende">
+<li><span class="lg-x" aria-hidden="true"></span>À reprendre : je te la montre ici</li>
+<li><span class="lg-lock" aria-hidden="true"></span>Sous cadenas : pour l'appel</li>
+</ul>
+
+<div class="sheet">
+<div class="sheet-head">
+<div class="brand"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 1h6v6h6v6h-6v6H7v-6H1V7h6z" fill="#9b6f97"/></svg>BalyFinances</div>
+<dl>
+<dt>Patiente</dt><dd>ta cliente, prête à être guidée</dd>
+<dt>Relevé</dt><dd>le 14/12/2026</dd>
+</dl>
+</div>
+<p class="rx-mark" aria-hidden="true">℞</p>
+<ol class="rows">
+<li class="row" data-state="x">
+<span class="num" aria-hidden="true">1</span>
+<div class="what"><b>Finance Posée™</b><small>Ton accompagnement personnalisé</small></div>
+<button class="read" type="button" aria-pressed="false" aria-controls="said-1">Lire la ligne 1</button>
+<p class="note-hand" aria-hidden="true"><svg viewBox="0 0 34 34"><path class="stroke" pathLength="1" d="M7 7 L27 27 M27 7 L7 27"/></svg>Traitement à prolonger</p>
+<p class="said" id="said-1">1 mois ou 3 mois, et rien de prévu après. Pas de prix, et pas de vidéo pour en parler.<small><a href="https://balyfinances.net/#/particulieres">Ta page Particulières</a>, 14/12/2026</small></p>
+</li>
+<li class="row" data-state="x">
+<span class="num" aria-hidden="true">2</span>
+<div class="what"><b>La fin de ton diagnostic</b><small>L'écran « Ton résultat »</small></div>
+<button class="read" type="button" aria-pressed="false" aria-controls="said-2">Lire la ligne 2</button>
+<p class="note-hand" aria-hidden="true"><svg viewBox="0 0 34 34"><path class="stroke" pathLength="1" d="M17 4 a13 13 0 1 1 -0.1 0"/></svg>Prescrit trop tard</p>
+<p class="said" id="said-2">L'e-mail arrive tout en bas de la page, sans lien avec son résultat.<small><a href="https://balyfinances.net/#/commencer">Ton diagnostic</a>, 14/12/2026</small></p>
+</li>
+<li class="row" data-state="lock">
+<span class="num" aria-hidden="true">3</span>
+<div class="what"><b>L'ordre de tes offres</b><small>Pour l'appel</small></div>
+<button class="read" type="button" aria-pressed="false" aria-controls="said-3">Lire la ligne 3</button>
+<p class="note-hand" aria-hidden="true"><svg viewBox="0 0 34 34"><rect x="7" y="15" width="20" height="14" rx="3" fill="#4b1d3f"/><path class="stroke" pathLength="1" d="M11 15 V11 a6 6 0 0 1 12 0 V15"/></svg>Sous cadenas</p>
+<p class="said" id="said-3">Celle-là, je te la garde pour l'appel.</p>
+</li>
+</ol>
+<div class="sheet-foot" aria-hidden="true">
+<span>Rendez-vous de suivi <i></i></span>
+<span>Signature <i></i></span>
+</div>
+</div>
+<p class="progress" id="progress" aria-live="polite"></p>
+</div>
+</section>
+
+<div id="suite">
+<!-- Chose 1 : ce que vit sa cliente -->
+<section id="recit" aria-labelledby="h-recit">
+<div class="wrap narrow">
+<p class="kicker">Chose 1 · le traitement à prolonger</p>
+<h2 id="h-recit">Le premier mois, tout va bien. C'est le quatrième qui compte.</h2>
+<p>Prends une femme qui gagne bien sa vie, et qui n'arrive pas à garder son argent. Elle entre dans Finance Posée™. Elle fait les exercices. Elle construit son budget annuel. Elle t'écrit sur WhatsApp quand elle doute. La paie tombe, elle tient. Elle est fière.</p>
+<p>Puis l'accompagnement s'arrête. Deux mois plus tard, une mauvaise journée. Le genre de journée où on s'achète une robe hors de prix. Et là, elle est seule.</p>
+<div class="preuve">
+<p>« Trois mois pour tout installer et le faire tenir dans la durée. »</p>
+<cite>Ta présentation de <a href="https://balyfinances.net/#/produit/finance-posee-3">Finance Posée™ 3 mois</a>, 14/12/2026. Installer en trois mois, oui. Faire tenir, il faut d'autres paies pour le savoir.</cite>
+</div>
+<div class="cout">
+<h3>Ce que ça te coûte</h3>
+<p>Celle qui voudrait continuer avec toi ne trouve aucune suite. Et celle qui hésite avant de candidater n'a ni prix, ni vidéo pour se décider. Elle doit t'écrire en message privé pour savoir.</p>
+<p style="margin:0">Ton mois n'est pas le problème. C'est une très bonne porte d'entrée. Il manque juste le reste de la maison.</p>
+</div>
+</div>
+</section>
+
+<!-- Phrase perso -->
+<section class="quote-perso" aria-label="Un mot d'Alexis">
+<div class="wrap narrow">
+<figure style="margin:0">
+<blockquote>Ce que tu proposes, Fatou, c'est exactement ce que j'aurais aimé qu'on me propose à l'époque. J'aurais juste voulu que ça dure plus longtemps.</blockquote>
+<figcaption>Alexis</figcaption>
+</figure>
+</div>
+</section>
+
+<!-- La simulation -->
+<section id="maquette" aria-labelledby="h-maquette">
+<div class="wrap">
+<p class="kicker">La simulation</p>
+<h2 id="h-maquette">Finance Posée™, avec le traitement complet</h2>
+<div class="narrow">
+<p>Bascule pour voir la différence. Je te montre le quoi. Les mots et les durées, on les trouve ensemble.</p>
+</div>
+<div class="toggle" role="group" aria-label="Version de la page Finance Posée">
+<button type="button" data-mode="ajd" aria-pressed="true">Aujourd'hui</button>
+<button type="button" data-mode="avec" aria-pressed="false">Traitement complet</button>
+</div>
+<div class="mock-grid">
+<div>
+<div class="phone"><div class="screen mock" id="mock" data-mode="ajd" aria-live="polite">
+<div class="notch" aria-hidden="true"></div>
+<p class="scr-title">Finance Posée™</p>
+<p class="scr-sub">L'accompagnement personnalisé</p>
+<div class="blk ajd"><div class="blk-h">1 mois</div>
+<p class="scr-txt">30 jours pour poser ta structure, avec un suivi.</p>
+<p class="paies" aria-label="1 paie"><i></i></p></div>
+<div class="blk ajd"><div class="blk-h">3 mois</div>
+<p class="scr-txt">Structure, épargne, imprévus, projets : le travail complet.</p>
+<p class="paies" aria-label="3 paies"><i></i><i></i><i></i></p></div>
+<div class="ajd"><span class="dead">Nouvelles clientes à partir de 2027</span>
+<span class="go">M'inscrire à la newsletter</span></div>
+
+<div class="vsl av"><span class="pin">1</span><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#fff" opacity=".94"/><path d="M18 14l13 8-13 8z" fill="#4b1d3f"/></svg><small>Ta voix, ta méthode. Pas ton visage.</small></div>
+<div class="blk new av"><div class="blk-h"><span class="pin">2</span>Ton parcours</div>
+<div class="etape"><b>1 mois</b><span>Tu poses</span><p class="paies" aria-label="1 paie"><i></i></p></div>
+<div class="etape"><b>3 mois</b><span>Tu installes</span><p class="paies" aria-label="3 paies"><i></i><i></i><i></i></p></div>
+<div class="etape plus"><b>6 ou 12 mois</b><span>Tu tiens seule</span><p class="paies" aria-label="6 paies, puis 12"><i></i><i></i><i></i><i></i><i></i><i></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i></p></div></div>
+<div class="blk av"><div class="blk-h"><span class="pin">3</span>Un point après chaque paie</div></div>
+<div class="blk soft av"><div class="blk-h"><span class="pin">4</span>À partir de ... €</div>
+<span class="go">Préviens-moi à l'ouverture</span></div>
+</div></div>
+<p class="screen-label">Finance Posée™, sur téléphone. Une pastille = une paie.</p>
+</div>
+<div>
+<ol class="changes">
+<li><span class="pin">1</span><span><strong>Une VSL à la voix.</strong> Elle entend ta méthode et se sent comprise. Tu restes discrète, comme tu l'as choisi.</span></li>
+<li><span class="pin">2</span><span><strong>Une suite au traitement.</strong> Le mois devient la porte d'entrée. Les 3 mois posent les bases. Les 6 ou 12 mois l'aident à tenir seule.</span></li>
+<li><span class="pin">3</span><span><strong>Un rendez-vous après chaque paie.</strong> Court, régulier, au moment où tout se joue.</span></li>
+<li><span class="pin">4</span><span><strong>Un prix, ou au moins un « à partir de ».</strong> Elle sait si c'est pour elle avant de t'écrire.</span></li>
+</ol>
+<p class="note">Simulation simplifiée. Textes « aujourd'hui » tirés de <a href="https://balyfinances.net/#/particulieres">ta page Particulières</a> et de tes fiches, le 14/12/2026. Les durées sont mon avis : tu connais tes clientes mieux que moi.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Simulateur -->
+<section id="calcul" aria-labelledby="h-calcul">
+<div class="wrap">
+<p class="kicker">Fais le calcul avec moi</p>
+<h2 id="h-calcul">Combien vaut un traitement qui va au bout ?</h2>
+<div class="narrow"><p>Je ne connais ni ton prix, ni ton nombre de clientes. J'ai fait une estimation prudente. Mets tes vrais chiffres.</p></div>
+<div class="sim">
+<div>
+<div class="card">
+<h3>Aujourd'hui <span class="tag">mon estimation</span></h3>
+<div class="ctl">
+<label for="cli">Clientes Finance Posée™, par an <output id="o-cli" for="cli">12</output></label>
+<input type="range" id="cli" min="1" max="60" step="1" value="12">
+<p class="base">Une par mois. Ton vrai chiffre, je ne l'ai pas.</p>
+</div>
+<div class="ctl">
+<label for="dur">Durée moyenne <output id="o-dur" for="dur">2 mois</output></label>
+<input type="range" id="dur" min="1" max="3" step="0.5" value="2">
+<p class="base">Entre tes deux formules : 1 mois et 3 mois.</p>
+</div>
+<div class="ctl">
+<label for="prix">Prix d'un mois <output id="o-prix" for="prix">150 €</output></label>
+<input type="range" id="prix" min="50" max="1000" step="10" value="150">
+<p class="base">Ton prix n'est pas affiché. J'ai pris celui d'une heure de ton consulting.</p>
+</div>
+</div>
+<div class="card" style="margin-top:18px">
+<h3>Avec une suite <span class="tag">mon estimation</span></h3>
+<div class="ctl">
+<label for="part">Part qui continue <output id="o-part" for="part">30 %</output></label>
+<input type="range" id="part" min="0" max="80" step="5" value="30">
+<p class="base">Hypothèse prudente : elles te connaissent déjà.</p>
+</div>
+<div class="ctl">
+<label for="long">Durée totale pour celles-là <output id="o-long" for="long">6 mois</output></label>
+<input type="range" id="long" min="4" max="12" step="1" value="6">
+<p class="base">Pousse à 12 pour voir un an de suivi.</p>
+</div>
+</div>
+</div>
+<div class="result" aria-live="polite">
+<dl>
+<dt>Clientes qui continuent, par an</dt><dd id="r-cont">3,6</dd>
+<dt>Mois de suivi en plus</dt><dd id="r-mois">14,4</dd>
+<dt>Ce que tu laisses sur la table, par mois</dt><dd id="r-gap-m">180 €</dd>
+</dl>
+<div class="big"><span>Sur un an</span><strong id="r-gap-y">2 160 €</strong><span id="r-formula">12 × 30 % × (6 − 2) mois × 150 €</span></div>
+<div class="addr">
+<span>Paies vécues avec toi, par cliente qui continue</span><br><b id="r-paies">6 au lieu de 2</b>
+<div class="crosses" id="r-crosses" aria-hidden="true"></div>
+<small>Une croix par paie.</small>
+</div>
+<p class="fin" id="r-fin">6 paies pour apprendre à tenir seule. Et toi, des mois déjà remplis.</p>
+<p class="warn">La VSL et les e-mails ne sont pas comptés. Ces chiffres sont des estimations : une projection, pas une promesse.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Chose 2 : l'e-mail plus tôt -->
+<section id="chose2" aria-labelledby="h-chose2">
+<div class="wrap narrow">
+<p class="kicker">Chose 2 · prescrit trop tard</p>
+<h2 id="h-chose2">Elle te confie ses chiffres. Tu ne sais pas où lui répondre.</h2>
+<div class="vs">
+<figure><figcaption>Aujourd'hui, tout en bas</figcaption><blockquote>« Être informée via la newsletter »</blockquote></figure>
+<figure><figcaption>Plus tôt, avant son résultat</figcaption><blockquote>Ton résultat est prêt. Où je te l'envoie ?</blockquote></figure>
+</div>
+<p style="margin-top:20px">Ta newsletter existe, et c'est une bonne chose. Mais celle qui s'arrête à son résultat ne la voit pas. Si son résultat arrive par mail, elle garde sa lecture, et toi, tu gardes le lien. On envoie la lecture, jamais ses montants : ta promesse tient.</p>
+<p>Et le jour où Finance Posée™ rouvre, tu sais déjà à qui l'écrire.</p>
+<p class="src"><a href="https://balyfinances.net/#/commencer">Ton diagnostic</a>, 14/12/2026.</p>
+</div>
+</section>
+
+<!-- Chose 3 : sous cadenas -->
+<section id="garde" aria-labelledby="h-garde">
+<div class="wrap narrow">
+<p class="kicker">Chose 3 · sous cadenas</p>
+<h2 id="h-garde">La troisième ligne, je te la garde pour l'appel.</h2>
+<article class="lock">
+<h3><svg width="22" height="26" viewBox="0 0 22 26" aria-hidden="true"><rect x="1" y="11" width="20" height="14" rx="3" fill="#4b1d3f"/><path d="M5 11V7a6 6 0 0 1 12 0v4" stroke="#4b1d3f" stroke-width="3" fill="none"/></svg>L'ordre de tes offres</h3>
+<div class="bars" aria-hidden="true"><span></span><span></span><span></span></div>
+<p>Je te le montre en direct.</p>
+</article>
+</div>
+</section>
+
+<!-- Trois possibilités -->
+<section id="options" aria-labelledby="h-options">
+<div class="wrap">
+<p class="kicker">Et maintenant ?</p>
+<h2 id="h-options">Trois façons de finir l'ordonnance</h2>
+<div class="opts">
+<article>
+<h3>Tu ne changes rien</h3>
+<p>Finance Posée™ rouvre en 2027 comme avant. Tes clientes posent leur structure, puis continuent sans toi.</p>
+</article>
+<article>
+<h3>Tu le fais seule</h3>
+<p>Franchement, tu peux. Mais construire l'offre longue, écrire la VSL, la page et les mails, tout en suivant tes clientes, c'est un deuxième métier.</p>
+</article>
+<article class="reco">
+<span class="reco-tag">Ce que je te conseille</span>
+<h3>On le fait ensemble</h3>
+<p>Pas juste quelques textes. On construit la réouverture de 2027 à deux : le parcours long, la page, ta VSL, les mails de lancement, et un webinaire si tu en as envie. Tu poses le diagnostic. J'écris l'ordonnance.</p>
+</article>
+</div>
+</div>
+</section>
+
+<!-- Projection -->
+<section class="projection" aria-labelledby="h-proj">
+<div class="wrap narrow">
+<h2 id="h-proj">Dans quelques mois</h2>
+<p>Imagine. Une cliente arrive à sa sixième paie avec toi. La semaine a été mauvaise. Avant, elle aurait acheté. Ce soir-là, elle t'écrit :</p>
+<p class="mail-in"><small>Message d'une BalyQueen, imaginé</small><b>« J'ai failli. Et je n'ai rien acheté. »</b></p>
+<p style="margin:0">Ça, en un mois, personne ne peut le voir.</p>
+</div>
+</section>
+
+<!-- CTA -->
+<section id="cta" aria-labelledby="h-cta">
+<div class="wrap narrow">
+<h2 id="h-cta">Fatou, on en parle 20 minutes ?</h2>
+<p>J'ai pris le temps parce que je crois vraiment à ce que tu fais. J'aimerais t'aider à le faire durer.</p>
+<div class="reply">
+<svg viewBox="0 0 70 40" aria-hidden="true"><g transform="translate(6 28) rotate(-20)"><rect width="44" height="9" rx="4.5" fill="#4b1d3f"/><rect x="33" width="3" height="9" fill="#b8935a"/><path d="M44 1 L60 4.5 L44 8 Z" fill="#b8935a"/></g><path d="M50 8h4v4h4v4h-4v4h-4v-4h-4v-4h4z" fill="#9b6f97"/></svg>
+<span>Il reste une ligne à signer sur l'ordonnance. Réponds simplement au message qui t'a menée ici.</span>
+</div>
+<p class="ps"><strong>P.S.</strong> Même si on ne travaille pas ensemble : ton Money Scan est en vente sur <a href="https://balyfinances.systeme.io/moneyscan">ta page systeme.io</a>. Mais sur ton site, <a href="https://balyfinances.net/#/produit/money-scan">sa page</a> affiche encore « indisponible », et ton diagnostic peut y envoyer. Un lien à remplacer, et plus personne ne tombera sur une porte fermée.</p>
+<p class="signature">Alexis</p>
+<p class="presentation">Copywriter. Toi, l'hôpital puis la finance ; moi, la banque puis l'écriture.</p>
+</div>
+</section>
+</div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    Page préparée par Alexis pour Fatou (BalyFinances, @balyfinances). Ce n'est pas son site officiel.<br>
+    Constats relevés le 02/12/2026 et le 14/12/2026 · Les chiffres du simulateur sont des estimations · Aucun résultat garanti.
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+  root.classList.add('js');
+  if(!reduce.matches) root.classList.add('motion');
+  function $(id){return document.getElementById(id);}
+
+  /* Intro : signer l'ordonnance */
+  var intro=$('intro'), h1=$('h-hero');
+  function closeIntro(animated){
+    if(!root.classList.contains('intro-on')) return;
+    function done(){root.classList.remove('intro-on');intro.setAttribute('hidden','');h1.focus({preventScroll:true});}
+    if(animated){
+      intro.classList.add('signing');
+      setTimeout(function(){intro.classList.add('closing');},560);
+      setTimeout(done,900);
+    }else{done();}
+  }
+  if(!reduce.matches){
+    var bg=$('intro-bg'); if(bg) bg.src=bg.getAttribute('data-src');
+    root.classList.add('intro-on');$('sign').focus();
+  }else{var bg2=$('intro-bg'); if(bg2) bg2.remove();}
+  $('sign').addEventListener('click',function(){closeIntro(true);});
+  $('skip-intro').addEventListener('click',function(e){e.preventDefault();closeIntro(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeIntro(false);});
+
+  /* Révélation au scroll */
+  var els=document.querySelectorAll('[data-reveal]');
+  if(!('IntersectionObserver' in window) || reduce.matches){
+    els.forEach(function(el){el.classList.add('is-in');});
+  }else{
+    var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -10% 0px',threshold:.15});
+    els.forEach(function(el){io.observe(el);});
+  }
+
+  /* Scène : l'ordonnance, ligne par ligne */
+  var rows=[].slice.call(document.querySelectorAll('.row'));
+  var suite=$('suite'), progress=$('progress');
+  suite.classList.add('locked');
+  function update(){
+    var n=rows.filter(function(r){return r.classList.contains('is-done');}).length;
+    if(n<rows.length){
+      progress.innerHTML='Lignes lues : <b>'+n+' / '+rows.length+'</b>. La suite s’ouvre quand l’ordonnance est lue en entier.';
+    }else{
+      progress.innerHTML='Ordonnance lue. La ligne 1 est celle qui coûte le plus : c’est là que je m’arrête. <a href="#recit">Lire la suite ↓</a>';
+      suite.classList.remove('locked');
+    }
+  }
+  rows.forEach(function(r,i){
+    var b=r.querySelector('.read');
+    b.addEventListener('click',function(){
+      if(r.classList.contains('is-done')) return;
+      r.classList.add('is-done');
+      b.setAttribute('aria-pressed','true');
+      b.textContent='Ligne '+(i+1)+' lue';
+      update();
+    });
+  });
+  update();
+
+  /* Maquette : bascule */
+  var mock=$('mock');
+  document.querySelectorAll('.toggle button').forEach(function(b){
+    b.addEventListener('click',function(){
+      mock.setAttribute('data-mode',b.getAttribute('data-mode'));
+      document.querySelectorAll('.toggle button').forEach(function(o){o.setAttribute('aria-pressed',o===b?'true':'false');});
+    });
+  });
+
+  /* Simulateur */
+  var eur=new Intl.NumberFormat('fr-FR',{maximumFractionDigits:0});
+  var dec=new Intl.NumberFormat('fr-FR',{maximumFractionDigits:1});
+  var cli=$('cli'),dur=$('dur'),prix=$('prix'),part=$('part'),lng=$('long');
+  function calc(){
+    var c=+cli.value,d=+dur.value,p=+prix.value,s=+part.value/100,l=+lng.value;
+    var cont=c*s, mois=cont*(l-d), y=Math.round(mois*p);
+    $('o-cli').textContent=eur.format(c);
+    $('o-dur').textContent=dec.format(d)+' mois';
+    $('o-prix').textContent=eur.format(p)+' €';
+    $('o-part').textContent=eur.format(s*100)+' %';
+    $('o-long').textContent=eur.format(l)+' mois';
+    $('r-cont').textContent=dec.format(cont);
+    $('r-mois').textContent=dec.format(mois);
+    $('r-gap-m').textContent=eur.format(Math.round(y/12))+' €';
+    $('r-gap-y').textContent=eur.format(y)+' €';
+    $('r-formula').textContent=eur.format(c)+' × '+eur.format(s*100)+' % × ('+eur.format(l)+' − '+dec.format(d)+') mois × '+eur.format(p)+' €';
+    $('r-paies').textContent=eur.format(l)+' au lieu de '+dec.format(d);
+    var h=''; for(var i=0;i<l;i++) h+='<span></span>';
+    $('r-crosses').innerHTML=h;
+    $('r-fin').textContent = cont===0
+      ? 'Avec ces réglages, le traitement s’arrête là. Bouge un curseur : c’est ton cabinet.'
+      : eur.format(l)+' paies pour apprendre à tenir seule. Et toi, des mois déjà remplis.';
+  }
+  [cli,dur,prix,part,lng].forEach(function(el){el.addEventListener('input',calc);});
+  calc();
+})();
+</script>
+</body>
+</html>
