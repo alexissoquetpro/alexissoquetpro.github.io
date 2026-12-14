@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Igor, ton tunnel sonne bien au studio. Et dans la voiture ?</title>
+<meta name="description" content="Trois écoutes du parcours d'un producteur chez Strob Studio.">
+<meta property="og:title" content="Igor, ton tunnel sonne bien au studio. Et dans la voiture ?">
+<meta property="og:description" content="Trois écoutes du parcours d'un producteur chez Strob Studio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Archivo+Narrow:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#121110; --night2:#1c1a18; --line:#3a3734; --paper:#e9e4d8; --ink:#161412; --beige:#ede8dd; --muted:#b4ada0; --muted-ink:#55504a;
+  --ok:#f2c230; --low:#ec9443; --mute:#f2604f;
+  --font-title:'Bebas Neue',Impact,'Arial Narrow',sans-serif; --font-body:'Archivo Narrow','Arial Narrow',sans-serif; --font-mono:'JetBrains Mono',ui-monospace,monospace;
+  --maxw:1120px; --gutter:20px; --ease:cubic-bezier(.2,.7,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--night);color:var(--beige);font:400 18px/1.55 var(--font-body);overflow-x:hidden}
+img,svg{max-width:100%;display:block}
+h1,h2,h3{font-family:var(--font-title);font-weight:400;line-height:1;letter-spacing:.01em;margin:0 0 .4em;text-wrap:balance}
+p{margin:0 0 1em}
+a{color:inherit}
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 var(--gutter)}
+:focus-visible{outline:3px solid var(--ok);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;background:var(--ok);color:var(--ink);font:700 1rem var(--font-body);text-transform:uppercase;letter-spacing:.06em;text-decoration:none;border:0;cursor:pointer}
+.src{display:inline-flex;align-items:center;min-height:44px;margin-right:16px;font:500 .78rem var(--font-mono);color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.paper .src{color:var(--muted-ink)}
+q{quotes:"«\00a0" "\00a0»"}
+
+/* --- Scène --- */
+.scene{padding:28px 0 64px;border-bottom:1px solid var(--line)}
+.topbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;border-bottom:1px solid var(--line);margin-bottom:36px}
+.topbar .mark{font:500 .78rem var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ok)}
+.topbar .src{margin-right:0;margin-left:16px}
+.said{font-size:1.05rem;color:var(--muted);max-width:640px;margin-bottom:.2em}
+h1{font-size:clamp(2.7rem,9vw,5.6rem);color:#fff;max-width:900px;margin-top:.25em}
+h1 em{font-style:normal;color:var(--ok)}
+.lede{font-size:1.15rem;max-width:620px}
+.legend{list-style:none;margin:0 0 8px;padding:0;display:flex;flex-wrap:wrap;gap:6px 24px;font-size:.95rem}
+.legend li{display:flex;align-items:center;gap:10px}
+.sw{width:22px;height:10px;flex:none}
+.sw.ok{background:var(--ok)}.sw.low{background:transparent;border:2px solid var(--low)}.sw.mute{height:3px;background:var(--mute)}
+.count{font:500 .85rem var(--font-mono);color:var(--muted);margin:14px 0 22px}
+.count b{color:var(--ok)}
+
+.desk{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.sys{background:var(--night2);border:1px solid var(--line)}
+.sys-btn{width:100%;display:grid;grid-template-columns:72px 1fr;gap:4px 16px;align-items:center;padding:14px 16px;background:none;border:0;color:inherit;text-align:left;font:inherit;cursor:pointer;min-height:48px}
+.sys-btn:hover .dev{color:#fff}
+.dev{grid-row:1/4;width:72px;height:72px;color:var(--muted);transition:color .3s}
+.sys.on .dev{color:var(--beige)}
+.sys-kind{font:500 .72rem var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.sys-name{font:700 1.12rem/1.2 var(--font-body);color:#fff}
+.sys-st{font:500 .78rem var(--font-mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.sys-st::before{content:"Appuie pour écouter"}
+.sys.on[data-s="ok"] .sys-st{color:var(--ok)} .sys.on[data-s="ok"] .sys-st::before{content:"Passe bien"}
+.sys.on[data-s="low"] .sys-st{color:var(--low)} .sys.on[data-s="low"] .sys-st::before{content:"Perd du bas"}
+.sys.on[data-s="mute"] .sys-st{color:var(--mute)} .sys.on[data-s="mute"] .sys-st::before{content:"Muet"}
+.wave{grid-column:1/-1;position:relative;height:46px;display:flex;align-items:center;gap:2px;margin-top:8px;overflow:hidden}
+.wave i{flex:1;height:var(--h);background:#4a4642;transition:height .35s var(--ease),background-color .2s,border-color .2s;transition-delay:var(--d,0s)}
+.wave::after{content:"";position:absolute;top:0;bottom:0;left:0;width:2px;background:#fff;opacity:0}
+.motion .sys.play .wave::after{animation:head .9s linear forwards}
+@keyframes head{0%{left:0;opacity:1}95%{opacity:1}100%{left:100%;opacity:0}}
+.sys.on[data-s="ok"] .wave i{background:var(--ok)}
+.sys.on[data-s="low"] .wave i{height:calc(var(--h) * .45);background:transparent;border:1.5px solid var(--low)}
+.sys.on[data-s="mute"] .wave i{height:2px;background:var(--mute)}
+.sys.on[data-s] .wave i{transition-delay:var(--d,0s)}
+.fiche{grid-column:1/-1;font-size:.98rem;color:var(--beige);border-top:1px dashed var(--line);margin-top:12px;padding-top:10px}
+.js .fiche{display:none}
+.js .sys.on .fiche{display:block}
+.unlock{margin-top:22px;border:1px solid var(--ok);padding:20px 22px}
+.unlock .big{font:400 1.9rem/1.05 var(--font-title);color:#fff;margin-bottom:.35em}
+.unlock .small{color:var(--muted);font-size:.95rem}
+.js .unlock[hidden]{display:none}
+.locked .gated{display:none}
+
+/* --- Sections --- */
+section.sec{padding:72px 0}
+.paper{background:var(--paper);color:var(--ink)}
+.kicker{font:500 .78rem var(--font-mono);letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px;display:inline-flex;gap:10px;align-items:center}
+.kicker .tag{padding:3px 8px;border:1.5px solid currentColor}
+h2{font-size:clamp(2.2rem,6.5vw,3.9rem)}
+.paper h2{color:var(--ink)}
+.forces{display:grid;gap:26px;margin-top:20px}
+.force q{display:block;font:400 1.6rem/1.08 var(--font-title);color:var(--ink);margin-bottom:8px}
+.force p{margin:0;color:var(--ink)}
+.s-grid{display:grid;gap:30px}
+.lab{font:500 .74rem var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.paper .lab{color:var(--muted-ink)}
+.quote{font-size:1.08rem}
+.quote q{font-weight:700}
+.plus{font-size:1.08rem;color:var(--muted);margin-bottom:.6em}
+.paper .plus{color:var(--muted-ink)}
+.paper .card-r .mutec{color:#b0281b}
+.cost{font-size:1.12rem;border-left:3px solid var(--mute);padding-left:14px;margin:20px 0}
+.cost.low{border-color:var(--low)}
+.paper .cost.low{border-color:#b85d12}
+.change{font-size:1.12rem;margin-bottom:18px}
+.lock{display:flex;align-items:center;gap:14px;border:1px dashed var(--line);padding:12px 14px}
+.paper .lock{border-color:#a79f92}
+.lock .bars{flex:1;display:grid;gap:6px;filter:blur(3px);opacity:.55}
+.lock .bars span{display:block;height:8px;background:currentColor}
+.lock .bars span+span{width:70%}
+.lock-txt{font:500 .8rem var(--font-mono);white-space:nowrap}
+.card{border:1px solid var(--line);background:var(--night2);padding:20px}
+.paper .card{background:#f4f0e6;border-color:#c9c1b2}
+.card-h{font:500 .74rem var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+.paper .card-h{color:var(--muted-ink)}
+.card-r{display:flex;justify-content:space-between;gap:12px;align-items:baseline;border-top:1px solid var(--line);padding:10px 0;margin:0}
+.paper .card-r{border-color:#d3ccbe}
+.card-r b{font:400 1.9rem/1 var(--font-title);text-align:right}
+.card-r .ok{color:var(--ok)}.card-r .mute{color:var(--mute)}
+.paper .card-r .lowc{color:#9a4c0c}
+.flat{height:46px;display:flex;align-items:center;margin-top:8px}
+.flat span{display:block;width:100%;height:2px;background:var(--mute)}
+
+.apercu .ap-grid{display:grid;gap:30px;align-items:center}
+.maquette{background:#f4f0e6;color:var(--ink);padding:24px;border:1px solid #c9c1b2;max-width:460px}
+.maquette .t{font:400 1.9rem/1 var(--font-title);margin:0 0 4px}
+.maquette .st{font:500 .74rem var(--font-mono);text-transform:uppercase;letter-spacing:.1em;color:var(--muted-ink);margin:0 0 16px}
+.flou{display:grid;gap:9px;filter:blur(4px);user-select:none}
+.flou i{display:block;height:9px;background:#8d867b}
+.flou .w8{width:80%}.flou .w6{width:60%}
+.flou .field{height:42px;border:2px solid #8d867b;background:transparent}
+.flou .cta{height:42px;background:#c9a224;width:55%}
+.flou .mail{height:34px;border-left:4px solid #c9a224;background:#e2dccf}
+.fin{padding:84px 0 72px;text-align:center}
+.fin h2{color:#fff;max-width:820px;margin:0 auto .5em}
+.sign{font:400 2.6rem/1 var(--font-title);color:var(--ok);margin-top:22px}
+footer{border-top:1px solid var(--line);padding:26px 0;font-size:.85rem;color:var(--muted)}
+
+/* Révélation au scroll */
+.motion [data-in]{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.motion [data-in].in{opacity:1;transform:none}
+
+@media (min-width:720px){
+  body{font-size:19px}
+  .desk{grid-template-columns:repeat(3,1fr);gap:14px}
+  .sys-btn{grid-template-columns:1fr;padding:20px 16px;align-content:start;height:100%}
+  .sys{display:flex}
+  .dev{grid-row:auto;width:96px;height:96px;margin-bottom:10px}
+  .wave{height:56px}
+  .forces{grid-template-columns:repeat(3,1fr);gap:40px}
+  .s-grid{grid-template-columns:1.25fr 1fr;gap:64px;align-items:start}
+  .apercu .ap-grid{grid-template-columns:1fr 1fr;gap:64px}
+  section.sec{padding:100px 0}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion');</script>
+<main>
+  <!-- 1. LA SCÈNE : trois systèmes d'écoute, un par souci -->
+  <section class="scene" aria-labelledby="h1">
+    <div class="wrap">
+      <div class="topbar">
+        <span class="mark">Test d'écoute</span>
+        <span><a class="src" href="https://strobstudio.school/" target="_blank" rel="noopener">strobstudio.school</a><a class="src" href="https://www.instagram.com/strobstudio/" target="_blank" rel="noopener">@strobstudio</a></span>
+      </div>
+      <p class="said"><q>Imagine tes titres qui sonnent bien partout.</q></p>
+      <a class="src" href="https://ascension.strobstudio.eu/" target="_blank" rel="noopener">Ta page Ascension Pro</a>
+      <h1 id="h1">Igor, ton tunnel sonne bien au studio. <em>Et dans la voiture&nbsp;?</em></h1>
+      <p class="lede">Trois systèmes où ton travail ne passe pas. Fais-les jouer.</p>
+      <ul class="legend">
+        <li><span class="sw low" aria-hidden="true"></span><span><b>Perd du bas</b> : on entend, il manque le fond.</span></li>
+        <li><span class="sw mute" aria-hidden="true"></span><span><b>Muet</b> : rien ne sort.</span></li>
+      </ul>
+      <p class="count" aria-live="polite"><b id="cnt">0</b> / 3 écoutes</p>
+
+      <ol class="desk">
+        <li class="sys" data-s="mute" data-i="1">
+          <button class="sys-btn" type="button" aria-expanded="false" aria-controls="f1">
+            <svg class="dev" viewBox="0 0 96 96" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="8" y="30" width="80" height="36" rx="4"/><rect x="16" y="38" width="38" height="12" rx="1" stroke-width="1.5"/><circle cx="72" cy="48" r="9"/><line x1="16" y1="58" x2="24" y2="58"/><line x1="30" y1="58" x2="38" y2="58"/><line x1="44" y1="58" x2="52" y2="58"/></svg>
+            <span class="sys-kind">01 · L'autoradio</span>
+            <span class="sys-name">La formation offerte</span>
+            <span class="sys-st"></span>
+            <span class="wave" aria-hidden="true"></span>
+            <span class="fiche" id="f1">Le lien «&nbsp;offert&nbsp;» affiche 12&nbsp;$/mois.</span>
+          </button>
+        </li>
+        <li class="sys" data-s="low" data-i="2">
+          <button class="sys-btn" type="button" aria-expanded="false" aria-controls="f2">
+            <svg class="dev" viewBox="0 0 96 96" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="30" y="10" width="36" height="76" rx="7"/><line x1="43" y1="17" x2="53" y2="17"/><rect x="36" y="24" width="24" height="44" rx="2" stroke-width="1.5"/><circle cx="48" cy="77" r="3"/></svg>
+            <span class="sys-kind">02 · Le smartphone</span>
+            <span class="sys-name">Ton post Instagram</span>
+            <span class="sys-st"></span>
+            <span class="wave" aria-hidden="true"></span>
+            <span class="fiche" id="f2"><q>Lien dans la bio</q>. La bio ouvre YouTube.</span>
+          </button>
+        </li>
+        <li class="sys" data-s="low" data-i="3">
+          <button class="sys-btn" type="button" aria-expanded="false" aria-controls="f3">
+            <svg class="dev" viewBox="0 0 96 96" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="14" y="12" width="30" height="72" rx="3"/><circle cx="29" cy="30" r="7"/><circle cx="29" cy="60" r="12"/><rect x="52" y="12" width="30" height="72" rx="3"/><circle cx="67" cy="30" r="7"/><circle cx="67" cy="60" r="12"/></svg>
+            <span class="sys-kind">03 · Les écoutes de régie</span>
+            <span class="sys-name">La page Ascension Pro</span>
+            <span class="sys-st"></span>
+            <span class="wave" aria-hidden="true"></span>
+            <span class="fiche" id="f3">Les avis parlent de formations.</span>
+          </button>
+        </li>
+      </ol>
+
+      <div class="unlock" id="unlock" hidden>
+        <p class="big">2 perdent du bas. 1 reste muet.</p>
+        <a class="btn" href="#s1">Voir les 3 points</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="gated">
+    <!-- SOUCI 1 -->
+    <section class="sec paper" id="s1" aria-labelledby="h-s1">
+      <div class="wrap s-grid">
+        <div>
+          <p class="kicker" style="color:#b0281b" data-in><span class="tag">01</span>L'autoradio · Muet</p>
+          <p class="plus" data-in>Ta chaîne YouTube attire plus de 50&nbsp;000 abonnés. Mais&nbsp;:</p>
+          <h2 id="h-s1" data-in>Ta formation offerte affiche un prix.</h2>
+          <div data-in>
+            <p class="quote">Ta chaîne : <q>Formation offerte + 300 presets Serum</q>. Le lien ouvre ton Premium Skool : <q>pour 12$ par mois !</q> Aucun champ e-mail.</p>
+            <a class="src" href="https://www.youtube.com/@strobstudiomixingmastering/about" target="_blank" rel="noopener">Ta chaîne, 25/11/2026</a><a class="src" href="https://strobstudio.school/pages/formation-home-studio-offerte" target="_blank" rel="noopener">Le lien «&nbsp;offert&nbsp;»</a>
+          </div>
+          <p class="cost" data-in>Qui n'est pas prêt à payer repart sans laisser d'adresse.</p>
+          <div class="change" data-in><p class="lab">Ce qui change</p>Le spectateur devient lecteur. Puis élève, à son rythme.</div>
+          <div class="lock" data-in><span class="bars" aria-hidden="true"><span></span><span></span></span><span class="lock-txt">Le comment, si tu veux.</span></div>
+        </div>
+        <div class="card" data-in role="img" aria-label="Annoncé sur la chaîne : offert. Affiché au clic : 12 dollars par mois.">
+          <p class="card-h" aria-hidden="true">Autoradio</p>
+          <p class="card-r" aria-hidden="true"><span>Annoncé</span><b class="lowc">Offert</b></p>
+          <p class="card-r" aria-hidden="true"><span>Affiché au clic</span><b class="mutec">12&nbsp;$/mois</b></p>
+          <div class="flat" aria-hidden="true"><span></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOUCI 2 -->
+    <section class="sec" id="s2" aria-labelledby="h-s2">
+      <div class="wrap s-grid">
+        <div>
+          <p class="kicker" style="color:var(--low)" data-in><span class="tag">02</span>Le smartphone · Perd du bas</p>
+          <p class="plus" data-in>Tu publies presque chaque jour. Mais&nbsp;:</p>
+          <h2 id="h-s2" data-in>Tes posts disent «&nbsp;lien dans la&nbsp;bio&nbsp;». La bio ouvre YouTube.</h2>
+          <div data-in>
+            <p class="quote">Épinglé depuis le 13/07 : <q>Ascension pro mon accompagnement personnalisé! Lien dans la bio</q>. Ta bio : un seul lien, ta chaîne.</p>
+            <a class="src" href="https://www.instagram.com/p/Dav0i22OTh1/" target="_blank" rel="noopener">Ton post du 13/07</a><a class="src" href="https://www.instagram.com/strobstudio/" target="_blank" rel="noopener">Ta bio, 25/11/2026</a>
+          </div>
+          <p class="cost low" data-in>Celui que ton reel a convaincu tombe sur des centaines de tutos gratuits.</p>
+          <div class="change" data-in><p class="lab">Ce qui change</p>Chaque post mène quelque part.</div>
+          <div class="lock" data-in><span class="bars" aria-hidden="true"><span></span><span></span></span><span class="lock-txt">Le comment, si tu veux.</span></div>
+        </div>
+        <div class="card" data-in role="img" aria-label="Annoncé dans le post : Ascension Pro. Ouvert par la bio : YouTube.">
+          <p class="card-h" aria-hidden="true">Smartphone</p>
+          <p class="card-r" aria-hidden="true"><span>Annoncé</span><b>Ascension</b></p>
+          <p class="card-r" aria-hidden="true"><span>Ouvert</span><b style="color:var(--low)">YouTube</b></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOUCI 3 -->
+    <section class="sec paper" id="s3" aria-labelledby="h-s3">
+      <div class="wrap s-grid">
+        <div>
+          <p class="kicker" style="color:#9a4c0c" data-in><span class="tag">03</span>Les écoutes de régie · Perd du bas</p>
+          <p class="plus" data-in>Ton accroche <q>Tu sonnes amateur parce que tu es seul</q> vise juste. Mais&nbsp;:</p>
+          <h2 id="h-s3" data-in>Ascension promet un accompagnement. Ses preuves parlent de formations.</h2>
+          <div data-in>
+            <p class="quote"><q>J'ai commencé avec la formation Mastering In The Box</q>. Cinq avis sur six parlent de formations. Et <q>Résultat garanti</q>, jamais expliqué.</p>
+            <a class="src" href="https://ascension.strobstudio.eu/" target="_blank" rel="noopener">Ta page Ascension, 25/11/2026</a>
+          </div>
+          <p class="cost low" data-in>Le sceptique cherche la preuve que l'accompagnement change un son. Il lit des avis de formations.</p>
+          <div class="change" data-in><p class="lab">Ce qui change</p>Tes élèves d'Ascension racontent ce qu'ils ont obtenu. Et «&nbsp;garanti&nbsp;» veut dire quelque chose.</div>
+          <div class="lock" data-in><span class="bars" aria-hidden="true"><span></span><span></span></span><span class="lock-txt">Le comment, si tu veux.</span></div>
+        </div>
+        <div class="card" data-in role="img" aria-label="Six avis sur la page Ascension Pro : cinq citent les formations, aucun ne parle de l'accompagnement.">
+          <p class="card-h" aria-hidden="true">Régie · 6 avis</p>
+          <p class="card-r" aria-hidden="true"><span>Formations</span><b>5</b></p>
+          <p class="card-r" aria-hidden="true"><span>Accompagnement</span><b class="lowc">0</b></p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- APERÇU -->
+  <section class="sec apercu gated" aria-labelledby="h-ap">
+    <div class="wrap ap-grid">
+      <div>
+        <h2 id="h-ap" data-in>Ce qui manque dans la voiture.</h2>
+        <p data-in>Une porte gratuite pour YouTube. Et des mails pour ceux qui mettent du temps à passer à l'action.</p>
+      </div>
+      <div class="maquette" data-in role="img" aria-label="Maquette floutée d'une page de formation offerte avec un champ e-mail, suivie de quelques mails.">
+        <p class="t" aria-hidden="true">Formation offerte</p>
+        <p class="st" aria-hidden="true">pour ceux qui viennent de YouTube</p>
+        <div class="flou" aria-hidden="true"><i class="w8"></i><i class="w6"></i><span class="field"></span><span class="cta"></span><span class="mail"></span><span class="mail"></span><span class="mail"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FIN -->
+  <section class="fin gated" aria-labelledby="h-fin">
+    <div class="wrap">
+      <h2 id="h-fin" data-in>Tu sais faire sonner un morceau partout. Maintenant, tu sais où ton tunnel ne passe pas.</h2>
+      <p data-in>On l'écoute ensemble ? Réponds-moi.</p>
+      <p class="sign" data-in>Alexis</p>
+    </div>
+  </section>
+</main>
+
+<footer class="gated">
+  <div class="wrap">
+    Page préparée par Alexis pour Igor Chevalier. Ce n'est pas le site officiel de Strob Studio. Constats du 25/11/2026, revus le 09/12/2026. Strob Journal non lu. Aucun résultat garanti.
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  root.classList.add('locked');
+
+  // Le même morceau sur chaque système : une forme d'onde fixe.
+  var H=[38,62,48,80,55,92,70,44,66,98,74,52,86,60,40,72,94,58,46,82,64,90,50,76,42,68,88,54,36,70,58,30];
+  document.querySelectorAll('.wave').forEach(function(w){
+    H.forEach(function(h,i){var b=document.createElement('i');b.style.setProperty('--h',h+'%');b.style.setProperty('--d',(i*0.028).toFixed(3)+'s');w.appendChild(b);});
+  });
+
+  var inEls=document.querySelectorAll('[data-in]');
+  if(!('IntersectionObserver' in window)||reduce){inEls.forEach(function(el){el.classList.add('in');});}
+  else{
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px',threshold:.1});
+    inEls.forEach(function(el){io.observe(el);});
+  }
+
+  var items=document.querySelectorAll('.sys'),count=0,cnt=document.getElementById('cnt'),unlock=document.getElementById('unlock');
+  items.forEach(function(li){
+    var b=li.querySelector('.sys-btn');
+    b.addEventListener('click',function(){
+      if(li.classList.contains('on'))return;
+      li.classList.add('on','play');b.setAttribute('aria-expanded','true');
+      count++;cnt.textContent=count;
+      if(count===items.length){
+        setTimeout(function(){
+          unlock.hidden=false;root.classList.remove('locked');
+          unlock.scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'});
+        },reduce?0:900);
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

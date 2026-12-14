@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Aurélien, l'info s'est perdue à la relève</title>
+<meta name="description" content="Petit audit pour Aurélien : la feuille de transmissions de son parcours, de son Instagram à sa page Coaching Essentiel.">
+<meta property="og:title" content="Aurélien, l'info s'est perdue à la relève">
+<meta property="og:description" content="Ta meilleure preuve est une infirmière. Elle n'est pas sur ta page à 990 €.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Questrial&family=Lexend:wght@300;400;600&family=Gochi+Hand&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0e3049; --navy-2:#16405f; --gold:#c29242; --gold-lt:#eac34c; --gold-dk:#8a6420;
+  --paper:#f7f1e3; --paper-2:#efe6d1; --ink:#14212e; --muted:#4c5a66; --line:#d9cdb2;
+  --ok:#1f6b4f; --lost:#a8261c; --pending:#5d6872;
+  --font-title:'Questrial', system-ui, sans-serif; --font-body:'Lexend', system-ui, sans-serif; --font-hand:'Gochi Hand', cursive;
+  --maxw:1080px; --gutter:20px; --ease:cubic-bezier(.2,.7,.2,1); --dur:.7s;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:300 17px/1.65 var(--font-body);overflow-x:hidden}
+img,svg{max-width:100%;display:block}
+h1,h2,h3{font-family:var(--font-title);font-weight:400;line-height:1.15;margin:0 0 .5em;text-wrap:balance}
+h2{font-size:clamp(1.8rem,5vw,2.7rem)}
+h3{font-size:1.25rem}
+p{margin:0 0 1em}
+strong{font-weight:600}
+a{color:inherit}
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 var(--gutter)}
+.narrow{max-width:720px}
+section{padding:64px 0}
+.visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--gold-lt);outline-offset:3px}
+button,.btn{font:inherit;min-height:48px;min-width:48px;cursor:pointer}
+.skip{position:absolute;left:8px;top:-60px;z-index:10;background:var(--ink);color:#fff;padding:10px 14px}
+.skip:focus{top:8px}
+.kicker{font-family:var(--font-title);text-transform:uppercase;letter-spacing:.14em;font-size:.78rem;color:var(--gold-dk);margin-bottom:.8em}
+.src{font-size:.8rem;color:var(--muted)}
+.src a{overflow-wrap:anywhere}
+
+.js.motion [data-reveal]{opacity:0;transform:translateY(16px);transition:opacity var(--dur) var(--ease),transform var(--dur) var(--ease)}
+.js.motion [data-reveal].is-in{opacity:1;transform:none}
+.js.motion [data-reveal][data-delay="1"]{transition-delay:.12s}
+.js.motion [data-reveal][data-delay="2"]{transition-delay:.24s}
+
+/* ---------- Hero ---------- */
+#hero{background:var(--navy);color:#f4efe2;padding:56px 0 72px;position:relative;overflow:hidden}
+#hero .kicker{color:var(--gold-lt)}
+#hero h1{font-size:clamp(2.2rem,7vw,4rem);color:#fff;margin-bottom:.4em}
+#hero h1 em{font-style:normal;color:var(--gold-lt)}
+.hook{font-family:var(--font-title);font-size:clamp(1.25rem,3.4vw,1.7rem);line-height:1.3;color:#fff;border-left:3px solid var(--gold);padding-left:16px;margin:0 0 .9em}
+#hero .src{color:#c9d3dc}
+#hero .src a{color:#e8dcc0}
+.hero-grid{display:grid;gap:36px;align-items:center}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:24px}
+.btn-gold{display:inline-flex;align-items:center;gap:.5em;background:var(--gold-lt);color:var(--navy);text-decoration:none;font-weight:600;padding:0 22px;border-radius:999px;border:0}
+.btn-gold:hover{background:#f3d36e}
+.meta{font-size:.88rem;color:#c9d3dc}
+.clip{width:100%;max-width:340px;margin:0 auto}
+.clip svg{width:100%;height:auto;transform:rotate(-2.5deg)}
+
+/* ---------- Feuille de transmissions ---------- */
+#releve{background:var(--paper)}
+.legend{display:flex;flex-wrap:wrap;gap:10px 18px;font-size:.88rem;color:var(--muted);margin:0 0 22px;padding:0;list-style:none}
+.legend span{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.lg-ok{background:var(--ok)} .lg-pend{border:2px dashed var(--pending)} .lg-lost{background:var(--lost)}
+.sheet{background:#fffdf7;border:1px solid var(--line);box-shadow:0 18px 40px -24px rgba(14,48,73,.45);position:relative}
+.sheet::before{content:"";position:absolute;left:52px;top:0;bottom:0;width:1px;background:#e7b9b2}
+.sheet-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:16px 18px 14px 68px;border-bottom:2px solid var(--navy);font-family:var(--font-title)}
+.sheet-head b{font-weight:400;font-size:1.15rem;color:var(--navy)}
+.sheet-head small{color:var(--muted);font-size:.85rem}
+.rows{list-style:none;margin:0;padding:0}
+.row{display:grid;grid-template-columns:1fr;gap:6px 18px;padding:16px 18px 16px 68px;border-bottom:1px solid var(--line);position:relative;
+  background-image:repeating-linear-gradient(transparent 0 31px,#eee4cf 31px 32px)}
+.row:last-child{border-bottom:0}
+.row .num{position:absolute;left:14px;top:16px;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--navy);display:grid;place-items:center;font-family:var(--font-title);font-size:.9rem;color:var(--navy)}
+.who b{display:block;font-family:var(--font-title);font-weight:400;font-size:1.1rem;color:var(--navy)}
+.who small{display:block;font-size:.84rem;color:var(--muted)}
+.said{font-family:var(--font-hand);font-size:1.32rem;line-height:1.35;color:#1d3a8a}
+.said .void{display:block;border-bottom:2px dashed var(--lost);height:1.4em;margin-bottom:6px}
+.said small{display:block;font-family:var(--font-body);font-size:.82rem;color:var(--muted)}
+.row[data-state="lost"] .said{color:var(--lost)}
+.stamp{justify-self:start;align-self:start;font-family:var(--font-title);text-transform:uppercase;letter-spacing:.1em;font-size:.78rem;padding:4px 10px;border:2px solid currentColor;border-radius:4px;transform:rotate(-4deg)}
+.row[data-state="ok"] .stamp{color:var(--ok)}
+.row[data-state="pending"] .stamp{color:var(--pending);border-style:dashed}
+.row[data-state="lost"] .stamp{color:var(--lost)}
+.read{display:none}
+/* Avec JS : chaque ligne se lit au clic */
+.js .read{display:inline-flex;align-items:center;justify-self:start;gap:.4em;background:var(--navy);color:#fff;border:0;border-radius:999px;padding:0 18px;font-size:.92rem}
+.js .row:not(.is-read) .said,.js .row:not(.is-read) .stamp{display:none}
+.js .row.is-read .read{display:none}
+.js.motion .row.is-read .said{animation:ink .9s var(--ease) both}
+.js.motion .row.is-read .stamp{animation:stamp .45s .7s var(--ease) both}
+@keyframes ink{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes stamp{from{opacity:0;transform:scale(1.6) rotate(-4deg)}to{opacity:1;transform:scale(1) rotate(-4deg)}}
+.progress{margin:16px 0 0;font-size:.92rem;color:var(--muted)}
+.progress b{color:var(--navy)}
+
+/* Suite verrouillée tant que les 4 lignes ne sont pas lues (visible sans JS) */
+.js #suite.locked{display:none}
+.js.motion #suite.opening{animation:open .8s var(--ease) both}
+@keyframes open{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+
+/* ---------- Récit + preuve ---------- */
+.preuve{margin:24px 0 0;padding:16px 18px;background:#fffdf7;border-left:4px solid var(--lost)}
+.preuve q{font-style:italic}
+.preuve cite{display:block;font-style:normal;font-size:.8rem;color:var(--muted);margin-top:8px;overflow-wrap:anywhere}
+.quote-perso{background:var(--navy);color:#f4efe2}
+.quote-perso blockquote{margin:0;font-family:var(--font-title);font-size:clamp(1.35rem,3.6vw,1.9rem);line-height:1.35}
+.quote-perso footer{border:0;padding:16px 0 0;color:var(--gold-lt);font-family:var(--font-hand);font-size:1.5rem}
+
+/* ---------- Maquette ---------- */
+#maquette{background:var(--paper-2)}
+.toggle{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px;margin:8px 0 22px}
+.toggle button{border:0;background:transparent;border-radius:999px;padding:0 18px;color:var(--ink)}
+.toggle button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.browser{background:#f7f8fa;border:1px solid #cfd5dd;border-radius:10px;overflow:hidden;box-shadow:0 24px 50px -30px rgba(14,48,73,.5)}
+.bar{display:flex;align-items:center;gap:6px;padding:8px 12px;background:#e6e9ee;font-size:.75rem;color:#4b5563}
+.bar i{width:9px;height:9px;border-radius:50%;background:#c3c9d1;display:inline-block}
+.bar span{margin-left:8px;background:#fff;border-radius:6px;padding:2px 10px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.mock{display:grid;gap:18px;padding:18px;color:#19202d;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:400;font-size:.92rem;line-height:1.55}
+.banner{background:#0b0f3a;color:#eac34c;border-radius:10px;padding:16px;font-family:var(--font-title)}
+.banner b{display:block;color:#fff;font-weight:400;font-size:1.1rem}
+.banner small{color:#d5d8e6}
+.mock h3{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:700;font-size:1.3rem;margin:0}
+.mock p{margin:0;color:#4b5563}
+.price{background:#fff;border:1px solid #e2e6ec;border-radius:12px;padding:14px;display:grid;gap:10px;align-content:start}
+.opt{border:1px solid #e2e6ec;border-radius:8px;padding:8px 12px}
+.opt.sel{border:2px solid #e08a12;background:#fff8ee}
+.opt small{display:block;color:#6b7280;font-size:.75rem}
+.opt b{font-size:1.15rem}
+.go{background:#f39c12;color:#fff;font-weight:700;text-align:center;border-radius:8px;padding:10px}
+.av{display:none}
+.mock[data-mode="avec"] .av{display:block}
+.mock[data-mode="avec"] .ajd{display:none}
+.pin{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--gold);color:var(--navy);font-weight:700;font-size:.85rem;margin-right:8px;font-family:var(--font-title);flex:none}
+.blk{border:1.5px dashed var(--gold);border-radius:10px;padding:12px;background:#fffdf7}
+.blk-h{display:flex;align-items:center;font-weight:600;color:var(--navy);margin-bottom:8px}
+.bars span{display:block;height:12px;border-radius:6px;background:#9aa6b4;margin:7px 0;filter:blur(3px)}
+.bars span:nth-child(2){width:80%}.bars span:nth-child(3){width:55%}
+.coach{display:flex;gap:12px;align-items:center}
+.coach .face{width:48px;height:48px;border-radius:50%;background:var(--navy);color:var(--gold-lt);display:grid;place-items:center;font-family:var(--font-title);flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:var(--navy);color:#fff;border-radius:999px;padding:4px 12px;font-size:.82rem}
+.temoin{font-style:italic;color:#1f2937!important}
+.temoin small{display:block;font-style:normal;color:#6b7280;margin-top:4px}
+.changes{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:12px}
+.changes li{display:flex;align-items:flex-start;gap:6px}
+.note{font-size:.84rem;color:var(--muted);margin-top:14px}
+
+/* ---------- Simulateur ---------- */
+#calcul{background:var(--paper)}
+.sim{display:grid;gap:22px}
+.card{background:#fffdf7;border:1px solid var(--line);border-radius:14px;padding:20px}
+.card h3{color:var(--navy)}
+.tag{display:inline-block;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;background:var(--paper-2);color:var(--gold-dk);border-radius:4px;padding:2px 8px;margin-left:6px;vertical-align:2px;font-family:var(--font-title)}
+.ctl{margin:18px 0 0}
+.ctl label,.ctl .lbl{display:flex;justify-content:space-between;gap:12px;font-weight:600;color:var(--ink)}
+.ctl output{font-family:var(--font-title);font-size:1.2rem;color:var(--navy);white-space:nowrap}
+.ctl .base{font-size:.84rem;color:var(--muted);margin:4px 0 0}
+input[type=range]{width:100%;height:48px;margin:2px 0;accent-color:var(--navy);cursor:pointer}
+.seg{display:flex;gap:8px;margin-top:8px}
+.seg button{flex:1;border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:10px}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.sub{margin:16px 0 0;padding-top:12px;border-top:1px dashed var(--line);font-size:.95rem}
+.sub b{font-family:var(--font-title);font-weight:400;font-size:1.2rem;color:var(--navy)}
+.result{background:var(--navy);color:#f4efe2;border-radius:14px;padding:22px}
+.result dl{display:grid;grid-template-columns:1fr auto;gap:8px 16px;margin:0}
+.result dt{color:#c9d3dc}
+.result dd{margin:0;text-align:right;font-family:var(--font-title);font-size:1.15rem;color:#fff}
+.result .big{display:block;border-top:1px solid rgba(255,255,255,.2);padding-top:14px;margin-top:6px}
+.result .big strong{display:block;font-family:var(--font-title);font-weight:400;font-size:clamp(2rem,7vw,2.8rem);color:var(--gold-lt);line-height:1.1}
+.result .big span{color:#c9d3dc;font-size:.92rem}
+.result .fin{margin:14px 0 0;font-family:var(--font-hand);font-size:1.35rem;color:#fff}
+.result .warn{margin:12px 0 0;font-size:.82rem;color:#c9d3dc}
+
+/* ---------- Point gardé, options, CTA ---------- */
+.garde{background:var(--paper-2);border-left:4px solid var(--gold);padding:18px 20px;border-radius:4px}
+.opts{display:grid;gap:16px;margin-top:20px}
+.opts article{background:#fffdf7;border:1px solid var(--line);border-radius:14px;padding:20px}
+.opts article.reco{border:2px solid var(--navy);box-shadow:0 18px 36px -26px rgba(14,48,73,.6)}
+.opts .reco-tag{display:inline-block;background:var(--navy);color:#fff;font-size:.75rem;border-radius:999px;padding:2px 10px;margin-bottom:8px}
+#cta{background:var(--navy);color:#f4efe2;text-align:left}
+#cta h2{color:#fff}
+.reply{display:inline-block;background:var(--gold-lt);color:var(--navy);font-weight:600;border-radius:999px;padding:12px 22px;margin:8px 0 18px}
+.ps{border-top:1px solid rgba(255,255,255,.2);padding-top:16px;color:#e3e8ee}
+.signature{font-family:var(--font-hand);font-size:2.2rem;color:var(--gold-lt);margin:26px 0 0;line-height:1}
+.presentation{color:#c9d3dc;font-size:.92rem;margin-top:6px}
+.site-foot{padding:28px 0;font-size:.8rem;color:var(--muted);border-top:1px solid var(--line);background:var(--paper)}
+
+@media (min-width:720px){
+  body{font-size:18px}
+  section{padding:96px 0}
+  #hero{padding:80px 0 96px}
+  .hero-grid{grid-template-columns:1.25fr .75fr}
+  .row{grid-template-columns:1.05fr 1.6fr auto;align-items:start}
+  .mock{grid-template-columns:1.6fr 1fr;align-items:start;padding:24px}
+  .mock .col{display:grid;gap:14px}
+  .sim{grid-template-columns:1.1fr .9fr;align-items:start}
+  .result{position:sticky;top:20px}
+  .opts{grid-template-columns:repeat(3,1fr)}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#releve">Aller à la feuille de transmissions</a>
+
+<main>
+  <!-- 1. HERO -->
+  <section id="hero" aria-labelledby="h-hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="kicker" data-reveal>Petit audit rien que pour Aurélien</p>
+        <h1 id="h-hero" data-reveal>Aurélien, l'info s'est perdue <em>à la relève.</em></h1>
+        <p class="hook" data-reveal data-delay="1">Ta meilleure preuve est une infirmière. Et elle n'a jamais été transmise à ta page à 990 €.</p>
+        <p data-reveal data-delay="1">Fabienne, 35 ans, infirmière, « génère désormais 300 € supplémentaires par mois ». Elle est sur ton accueil. Sur la page où l'on paie, il n'y a aucun témoignage.</p>
+        <p class="src" data-reveal data-delay="1">Sources : <a href="https://www.secrets-pour-investir.fr/">ton accueil</a> et <a href="https://secrets-pour-investir.schoolmaker.co/offers/81c96b28-2681-4624-8b2c-8b31fa404d52">ta page Coaching Essentiel</a>, relevés le 27/11/2026.</p>
+        <p data-reveal data-delay="2">Ton guide est clair, tu publies chaque matin, et tes élèves ont des résultats. Il manque une seule consigne, au bon endroit.</p>
+        <div class="cta-row" data-reveal data-delay="2">
+          <a class="btn btn-gold" href="#releve">Lire les transmissions <span aria-hidden="true">↓</span></a>
+          <span class="meta">4 minutes · une feuille à lire, un simulateur à toucher</span>
+        </div>
+      </div>
+      <div class="clip" data-reveal data-delay="2">
+        <svg viewBox="0 0 300 380" role="img" aria-label="Une planchette de transmissions : quatre lignes, la dernière est vide et marquée d'un point d'interrogation rouge.">
+          <rect x="8" y="22" width="284" height="350" rx="14" fill="#16405f"/>
+          <rect x="28" y="48" width="244" height="306" rx="4" fill="#fffdf7"/>
+          <line x1="56" y1="48" x2="56" y2="354" stroke="#e7b9b2"/>
+          <rect x="104" y="8" width="92" height="40" rx="8" fill="#c29242"/>
+          <rect x="124" y="18" width="52" height="10" rx="5" fill="#0e3049"/>
+          <text x="66" y="82" font-family="Questrial, sans-serif" font-size="15" fill="#0e3049">Transmissions</text>
+          <line x1="36" y1="94" x2="264" y2="94" stroke="#0e3049" stroke-width="2"/>
+          <g font-family="Gochi Hand, cursive" font-size="16" fill="#1d3a8a">
+            <text x="36" y="130" font-family="Questrial, sans-serif" font-size="12" fill="#0e3049">1</text><text x="66" y="130">salarié ou soignant</text>
+            <text x="36" y="182" font-family="Questrial, sans-serif" font-size="12" fill="#0e3049">2</text><text x="66" y="182">soignants, pompiers</text>
+            <text x="36" y="234" font-family="Questrial, sans-serif" font-size="12" fill="#0e3049">3</text><text x="66" y="234" fill="#5d6872">… non lu</text>
+            <text x="36" y="286" font-family="Questrial, sans-serif" font-size="12" fill="#0e3049">4</text>
+          </g>
+          <line x1="66" y1="290" x2="230" y2="290" stroke="#a8261c" stroke-width="2" stroke-dasharray="6 5"/>
+          <text x="238" y="294" font-family="Gochi Hand, cursive" font-size="30" fill="#a8261c">?</text>
+          <g stroke="#eee4cf"><line x1="36" y1="144" x2="264" y2="144"/><line x1="36" y1="196" x2="264" y2="196"/><line x1="36" y1="248" x2="264" y2="248"/><line x1="36" y1="300" x2="264" y2="300"/></g>
+          <text x="66" y="334" font-family="Questrial, sans-serif" font-size="11" fill="#4c5a66">page à 990 € : consigne absente</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. TOUT EST DÉJÀ LÀ : la scène à débloquer -->
+  <section id="releve" aria-labelledby="h-releve">
+    <div class="wrap">
+      <p class="kicker">La feuille de transmissions</p>
+      <h2 id="h-releve">Tout est déjà là. Sauf une étape.</h2>
+      <div class="narrow">
+        <p>Tu le sais mieux que moi : une info qui n'est pas transmise n'existe plus pour l'équipe suivante. Ton parcours marche pareil. Quatre équipes, quatre relèves. Lis chaque ligne.</p>
+      </div>
+      <ul class="legend" aria-label="Légende">
+        <li><span class="lg-ok"></span>Transmise : la consigne passe</li>
+        <li><span class="lg-pend"></span>Non vérifiée : je n'ai pas pu la lire</li>
+        <li><span class="lg-lost"></span>Perdue : la ligne est vide</li>
+      </ul>
+
+      <div class="sheet">
+        <div class="sheet-head"><b>Transmissions · Les Secrets pour Investir</b><small>Relevé le 27/11/2026</small></div>
+        <ol class="rows">
+          <li class="row" data-state="ok">
+            <span class="num" aria-hidden="true">1</span>
+            <div class="who"><b>5 h 30 · Ton Instagram</b><small>1 975 abonnés, un post chaque matin</small></div>
+            <button class="read" type="button" aria-controls="said-1">Lire la ligne 1</button>
+            <p class="said" id="said-1">« Salarié ou soignant ? Réussis ton 1er investissement. » Et dans ta bio : « Infirmier ».<small><a href="https://www.instagram.com/les_secrets_pour_investir/">Ta bio Instagram</a>, 27/11/2026</small></p>
+            <span class="stamp">Transmise</span>
+          </li>
+          <li class="row" data-state="ok">
+            <span class="num" aria-hidden="true">2</span>
+            <div class="who"><b>Le guide gratuit</b><small>« + de 500 personnes » l'ont téléchargé, d'après ton site</small></div>
+            <button class="read" type="button" aria-controls="said-2">Lire la ligne 2</button>
+            <p class="said" id="said-2">« J'ai formé et accompagné des soignants et des sapeurs-pompiers. » Et tu tutoies.<small><a href="https://www.secrets-pour-investir.fr/guide">La page du guide</a>, 27/11/2026</small></p>
+            <span class="stamp">Transmise</span>
+          </li>
+          <li class="row" data-state="pending">
+            <span class="num" aria-hidden="true">3</span>
+            <div class="who"><b>Les mails après le guide</b><small>Promis : « des conseils pour mes projets immobiliers »</small></div>
+            <button class="read" type="button" aria-controls="said-3">Lire la ligne 3</button>
+            <p class="said" id="said-3">Je ne me suis pas inscrit. Je ne sais pas ce qu'ils transmettent.<small>Non lu</small></p>
+            <span class="stamp">Non vérifiée</span>
+          </li>
+          <li class="row" data-state="lost">
+            <span class="num" aria-hidden="true">4</span>
+            <div class="who"><b>La page Coaching Essentiel</b><small>990 €, là où l'on paie</small></div>
+            <button class="read" type="button" aria-controls="said-4">Lire la ligne 4</button>
+            <p class="said" id="said-4"><span class="void" aria-hidden="true"></span>0 « soignant ». 0 « infirmier ». 0 témoignage. Et on passe au « vous ».<small><a href="https://secrets-pour-investir.schoolmaker.co/offers/81c96b28-2681-4624-8b2c-8b31fa404d52">La page Coaching Essentiel</a>, 27/11/2026</small></p>
+            <span class="stamp">Perdue</span>
+          </li>
+        </ol>
+      </div>
+      <p class="progress" id="progress" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <div id="suite">
+    <!-- Ce que vit son client à la ligne 4 -->
+    <section id="recit" aria-labelledby="h-recit">
+      <div class="wrap narrow">
+        <p class="kicker">Ligne 4</p>
+        <h2 id="h-recit">Ce que vit ton infirmière à cet endroit</h2>
+        <p>Prends une infirmière qui te suit. Elle a lu « Salarié ou soignant ? ». Elle a téléchargé ton guide. Elle s'est dit : enfin quelqu'un qui connaît mes horaires.</p>
+        <p>Puis elle clique sur le coaching. Elle tombe sur « un investisseur chevronné ». Plus un mot sur les soignants. Plus de « tu ». Aucun visage comme le sien.</p>
+        <p>À 990 €, elle ne se dit pas non. Elle se dit « je verrai après mes gardes ». Et après, c'est souvent jamais.</p>
+        <blockquote class="preuve">
+          <q>La meilleure des solutions pour réussir son 1er investissement en toute sécurité : être accompagné dès vos débuts et à chaque étape par un investisseur chevronné, et expert en pédagogie !</q>
+          <cite>Première phrase de <a href="https://secrets-pour-investir.schoolmaker.co/offers/81c96b28-2681-4624-8b2c-8b31fa404d52">ta page Coaching Essentiel</a>, relevée le 27/11/2026. Sur toute la page : 0 « soignant », 0 « infirmier », 0 « pompier », 0 témoignage.</cite>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- 3. La phrase perso -->
+    <section class="quote-perso" aria-label="Un mot d'Alexis">
+      <div class="wrap narrow">
+        <figure style="margin:0">
+          <blockquote>C'est trop dommage, Aurélien. Tu as passé plus de 20 ans à transmettre à des soignants. Ce sont eux qui te font confiance au premier regard. Certains auraient signé tout de suite. D'autres après une dernière nuit de réflexion.</blockquote>
+          <footer>Alexis</footer>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 4. Simulation de la pièce corrigée -->
+    <section id="maquette" aria-labelledby="h-maquette">
+      <div class="wrap">
+        <p class="kicker">La simulation</p>
+        <h2 id="h-maquette">Ta page à 990 €, avec la consigne transmise</h2>
+        <div class="narrow">
+          <p>Voici le haut de ta page Coaching Essentiel. Bascule pour voir la différence. Je te montre le quoi. Les mots, on les trouve ensemble.</p>
+        </div>
+        <div class="toggle" role="group" aria-label="Version de la page">
+          <button type="button" data-mode="ajd" aria-pressed="true">Aujourd'hui</button>
+          <button type="button" data-mode="avec" aria-pressed="false">Avec ta page</button>
+        </div>
+        <div class="browser">
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>secrets-pour-investir.schoolmaker.co/offers/…</span></div>
+          <div class="mock" id="mock" data-mode="ajd" aria-live="polite">
+            <div class="col">
+              <div class="ajd banner">Les Secrets pour Investir<b>Coaching ESSENTIEL</b><small>12 mois d'accompagnement personnalisé pour un 1er projet sécurisé</small></div>
+              <h3 class="ajd">Les Secrets pour Investir - Le Coaching Essentiel</h3>
+              <p class="ajd">La meilleure des solutions pour réussir son 1er investissement en toute sécurité : être accompagné dès vos débuts et à chaque étape par un investisseur chevronné, et expert en pédagogie !</p>
+              <p class="ajd">Passez de l'intention à un investissement immobilier rentable, maîtrisé et sécurisé…</p>
+
+              <div class="av blk"><div class="blk-h"><span class="pin">1</span>Le titre</div><div class="bars" aria-label="Texte flouté : un titre pour le salarié et le soignant"><span></span><span></span></div></div>
+              <div class="av blk"><div class="blk-h"><span class="pin">2</span>Qui t'accompagne</div>
+                <div class="coach"><span class="face" aria-hidden="true">AB</span><p>Aurélien, infirmier et investisseur. Plus de 20 ans à former des soignants et des sapeurs-pompiers.</p></div></div>
+              <div class="av blk"><div class="blk-h"><span class="pin">3</span>Ce que le coaching règle pour toi</div>
+                <div class="chips"><span>Tes horaires</span><span>Ton temps</span><span>Ton dossier à la banque</span></div>
+                <div class="bars" aria-label="Texte flouté"><span></span><span></span></div></div>
+            </div>
+            <div class="col">
+              <div class="av blk"><div class="blk-h"><span class="pin">4</span>Une élève comme toi</div>
+                <p class="temoin">« … J'ai réalisé mon premier investissement sereinement et je génère désormais 300 € supplémentaires par mois. »<small>Fabienne, 35 ans, infirmière (déjà sur ton accueil)</small></p></div>
+              <div class="price">
+                <div class="opt sel"><small>Paiement en une fois</small><b>990 €</b></div>
+                <div class="opt"><small>Paiement en plusieurs fois</small><b>3 × 350 €</b></div>
+                <div class="go">Continuer →</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="note">Simulation : les textes sont floutés, le vrai texte se construit avec toi. Le témoignage est celui de <a href="https://www.secrets-pour-investir.fr/">ton accueil</a>. Les prix sont les tiens.</p>
+        <ol class="changes">
+          <li><span class="pin">1</span><span><strong>Le titre.</strong> Il dit tout de suite à qui il parle : le salarié et le soignant. En tutoyant, comme sur Instagram.</span></li>
+          <li><span class="pin">2</span><span><strong>Qui t'accompagne.</strong> Un infirmier investisseur, pas « un investisseur chevronné ». C'est ta vraie différence.</span></li>
+          <li><span class="pin">3</span><span><strong>Ce que le coaching règle pour eux.</strong> Le temps, les horaires décalés, le dossier à la banque.</span></li>
+          <li><span class="pin">4</span><span><strong>Une élève comme eux.</strong> Fabienne, juste avant le bouton. Elle est déjà chez toi.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 5. Simulateur -->
+    <section id="calcul" aria-labelledby="h-calcul">
+      <div class="wrap">
+        <p class="kicker">Fais le calcul avec moi</p>
+        <h2 id="h-calcul">Combien se perd à la relève ?</h2>
+        <div class="narrow"><p>Je ne connais pas tes vrais chiffres, alors j'ai fait une estimation prudente. Bouge les curseurs avec les tiens.</p></div>
+        <div class="sim">
+          <div>
+            <div class="card">
+              <h3>Aujourd'hui <span class="tag">mon estimation</span></h3>
+              <div class="ctl">
+                <label for="visits">Visiteurs de ta page coaching, par mois <output id="o-visits" for="visits">60</output></label>
+                <input type="range" id="visits" min="10" max="500" step="5" value="60">
+                <p class="base">Ma base : 1 975 abonnés, un post par jour, plus de 500 guides téléchargés. Ton vrai trafic, toi seul le connais.</p>
+              </div>
+              <div class="ctl">
+                <label for="c-now">Visiteurs qui achètent aujourd'hui <output id="o-c-now" for="c-now">1 %</output></label>
+                <input type="range" id="c-now" min="0" max="5" step="0.1" value="1">
+                <p class="base">Mon hypothèse : une page sans un seul témoignage, ni un mot pour les soignants.</p>
+              </div>
+              <div class="ctl">
+                <span class="lbl" id="l-basket">Coaching choisi <output id="o-basket">990 €</output></span>
+                <div class="seg" role="group" aria-labelledby="l-basket">
+                  <button type="button" data-basket="990" aria-pressed="true">Essentiel · 990 €</button>
+                  <button type="button" data-basket="2995" aria-pressed="false">Premium · 2 995 €</button>
+                </div>
+                <p class="base">Tes vrais prix, sur <a href="https://www.secrets-pour-investir.fr/formations-investissement-immobilier">ta page des coachings</a>.</p>
+              </div>
+              <p class="sub">Aujourd'hui : <b id="r-now-inline">594 €</b> par mois</p>
+            </div>
+            <div class="card" style="margin-top:18px">
+              <h3>Le levier : ta page <span class="tag">mon estimation</span></h3>
+              <div class="ctl">
+                <label for="c-with">Visiteurs qui achètent avec la page <output id="o-c-with" for="c-with">2 %</output></label>
+                <input type="range" id="c-with" min="0" max="8" step="0.1" value="2">
+                <p class="base">Mon hypothèse prudente : on double un chiffre bas, grâce à ton parcours d'infirmier et à une élève qui leur ressemble. Aucun repère extérieur ne prédit ton résultat, alors je n'en cite pas.</p>
+              </div>
+            </div>
+          </div>
+          <div class="result" aria-live="polite">
+            <dl>
+              <dt>Aujourd'hui</dt><dd id="r-now">594 €</dd>
+              <dt>Avec ta page</dt><dd id="r-with">1 188 €</dd>
+              <dt>Ce qui se perd à la relève, par mois</dt><dd id="r-gap-m">594 €</dd>
+            </dl>
+            <div class="big"><span>Sur un an</span><strong id="r-gap-y">7 128 €</strong><span id="r-formula">60 visiteurs × 1 % → 2 % × 990 €</span></div>
+            <p class="fin" id="r-fin">Tout ça pour une consigne qui n'a pas passé la relève.</p>
+            <p class="warn">Ces chiffres sont des estimations : ajuste-les avec les tiens. Une projection, pas une promesse.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Point gardé pour l'appel -->
+    <section aria-labelledby="h-garde" style="padding-top:0">
+      <div class="wrap narrow">
+        <div class="garde">
+          <h2 id="h-garde" style="font-size:1.4rem">Une autre transmission, pour l'appel</h2>
+          <p style="margin:0">Il y a un autre point, qui n'est même pas dans le calcul : ce qui sépare vraiment ton Essentiel de ton Premium. Celui-là, je te le garde pour l'appel.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Trois possibilités -->
+    <section id="options" aria-labelledby="h-options" style="background:var(--paper-2)">
+      <div class="wrap">
+        <p class="kicker">Et maintenant ?</p>
+        <h2 id="h-options">Trois façons de faire la relève</h2>
+        <div class="opts">
+          <article>
+            <h3>Tu ne changes rien</h3>
+            <p>La page continue de parler à tout le monde, donc à personne. Et le soignant qui hésite repart avec ton guide, pas avec ton coaching.</p>
+          </article>
+          <article>
+            <h3>Tu le fais seul</h3>
+            <p>Franchement, tu peux. Tu as déjà Fabienne, ton parcours, tes mots. Mais trouver les bons angles pour quelqu'un qui sort de garde, et les placer au bon endroit, c'est un autre métier.</p>
+          </article>
+          <article class="reco">
+            <span class="reco-tag">Ce que je te conseille</span>
+            <h3>On le fait ensemble</h3>
+            <p>Je réécris ta page Coaching Essentiel pour le salarié et le soignant : ton parcours d'infirmier, leurs objections (le temps, les gardes, l'apport), deux ou trois études de cas d'élèves tirées d'entretiens. Tu coaches. Je trouve les mots.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. CTA -->
+    <section id="cta" aria-labelledby="h-cta">
+      <div class="wrap narrow">
+        <h2 id="h-cta">Aurélien, on en parle 20 minutes ?</h2>
+        <p>J'ai pris le temps de regarder parce que ton histoire est rare : un infirmier qui apprend aux soignants à investir. Peu de gens peuvent le dire. Ta page la plus chère devrait le dire en premier.</p>
+        <p class="reply">Réponds simplement au message qui t'a mené ici.</p>
+        <p class="ps"><strong>P.S.</strong> Même si on ne travaille pas ensemble : si SchoolMaker te le permet, colle le témoignage de Fabienne juste au-dessus du bouton « Continuer ». Cinq minutes, et ta page à 990 € a enfin une preuve.</p>
+        <p class="signature">Alexis</p>
+        <p class="presentation">Copywriter. Avant, vente et conseil bancaire à La Poste. Comme toi, un premier métier où l'on explique des choses sérieuses à des gens qui n'ont pas le temps.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    Page préparée par Alexis pour Aurélien Berger (Les Secrets pour Investir). Ce n'est pas son site officiel.<br>
+    Constats relevés le 27/11/2026 · Les chiffres du simulateur sont des estimations · Aucun résultat garanti.<br>
+    Tout investissement comporte un risque de perte en capital.
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+  root.classList.add('js');
+  if(!reduce.matches) root.classList.add('motion');
+
+  /* Révélation au scroll */
+  var els=document.querySelectorAll('[data-reveal]');
+  if(!('IntersectionObserver' in window) || reduce.matches){
+    els.forEach(function(el){el.classList.add('is-in');});
+  }else{
+    var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -10% 0px',threshold:.15});
+    els.forEach(function(el){io.observe(el);});
+  }
+
+  /* Scène : la feuille de transmissions, lue ligne par ligne */
+  var rows=[].slice.call(document.querySelectorAll('.row'));
+  var suite=document.getElementById('suite');
+  var progress=document.getElementById('progress');
+  suite.classList.add('locked');
+  function update(){
+    var n=rows.filter(function(r){return r.classList.contains('is-read');}).length;
+    if(n<rows.length){progress.innerHTML='Lignes lues : <b>'+n+' / '+rows.length+'</b>. La suite s’ouvre quand la relève est lue.';}
+    else{
+      progress.innerHTML='Relève lue. La ligne 4 est vide : c’est là que tout se joue. La suite s’ouvre juste en dessous.';
+      if(suite.classList.contains('locked')){
+        suite.classList.remove('locked');
+        if(!reduce.matches){suite.classList.add('opening');}
+      }
+    }
+  }
+  rows.forEach(function(r,i){
+    var b=r.querySelector('.read');
+    b.addEventListener('click',function(){
+      r.classList.add('is-read');
+      update();
+      var said=r.querySelector('.said');
+      said.setAttribute('tabindex','-1');
+      said.focus({preventScroll:true});
+    });
+  });
+  update();
+
+  /* Maquette : bascule aujourd'hui / avec */
+  var mock=document.getElementById('mock');
+  var tbtn=document.querySelectorAll('.toggle button');
+  tbtn.forEach(function(b){
+    b.addEventListener('click',function(){
+      mock.setAttribute('data-mode',b.getAttribute('data-mode'));
+      tbtn.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+    });
+  });
+
+  /* Simulateur */
+  var eur=new Intl.NumberFormat('fr-FR',{maximumFractionDigits:0});
+  var pct=new Intl.NumberFormat('fr-FR',{maximumFractionDigits:1});
+  var $=function(id){return document.getElementById(id);};
+  var basket=990;
+  function money(v){return eur.format(Math.round(v))+' €';}
+  function calc(){
+    var v=+$('visits').value, cn=+$('c-now').value, cw=+$('c-with').value;
+    var now=v*cn/100*basket, wth=v*cw/100*basket, gap=Math.max(0,wth-now);
+    $('o-visits').textContent=eur.format(v);
+    $('o-c-now').textContent=pct.format(cn)+' %';
+    $('o-c-with').textContent=pct.format(cw)+' %';
+    $('o-basket').textContent=money(basket);
+    $('r-now').textContent=money(now);
+    $('r-now-inline').textContent=money(now);
+    $('r-with').textContent=money(wth);
+    $('r-gap-m').textContent=money(gap);
+    $('r-gap-y').textContent=money(gap*12);
+    $('r-formula').textContent=eur.format(v)+' visiteurs × '+pct.format(cn)+' % → '+pct.format(cw)+' % × '+money(basket);
+    $('r-fin').textContent= gap>0 ? 'Tout ça pour une consigne qui n’a pas passé la relève.' : 'Avec ces réglages, la relève ne perd rien. Bouge un curseur pour voir.';
+  }
+  ['visits','c-now','c-with'].forEach(function(id){$(id).addEventListener('input',calc);});
+  document.querySelectorAll('[data-basket]').forEach(function(b){
+    b.addEventListener('click',function(){
+      basket=+b.getAttribute('data-basket');
+      document.querySelectorAll('[data-basket]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+      calc();
+    });
+  });
+  calc();
+})();
+</script>
+</body>
+</html>

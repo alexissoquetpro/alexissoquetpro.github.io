@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Christelle, l'état des lieux de sortie de votre parcours</title>
+<meta name="description" content="Un petit audit pour Christelle Félix : ceux qui écrivent « FICHE » repartent sans laisser d'adresse. La fiche, la maquette et le calcul.">
+<meta property="og:title" content="Christelle, l'état des lieux de sortie de votre parcours">
+<meta property="og:description" content="Ceux qui écrivent « FICHE » repartent sans laisser d'adresse. La fiche, la maquette et le calcul.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Courier+Prime:wght@400;700&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#fbf7ec; --paper2:#f3ecd8; --ink:#10282d; --muted:#4a5a5c; --line:#d9cfb4;
+  --teal:#00333c; --teal2:#0d5361; --mustard:#e2b52c; --mustard-soft:#f6e4a6;
+  --ok:#2c6a3c; --alert:#a23a26; --wear:#8a5a00;
+  --font-title:"Montserrat",system-ui,sans-serif; --font-body:"Montserrat",system-ui,sans-serif;
+  --font-form:"Courier Prime","Courier New",monospace; --font-hand:"Nanum Pen Script","Comic Sans MS",cursive;
+  --maxw:1080px; --gutter:20px; --ease:cubic-bezier(.2,.7,.2,1); --dur:.7s;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.65 var(--font-body);overflow-x:hidden}
+img,svg{max-width:100%;display:block}
+h1,h2,h3{font-family:var(--font-title);line-height:1.15;margin:0 0 .5em;text-wrap:balance;font-weight:800;letter-spacing:-.01em}
+h2{font-size:clamp(1.6rem,4.6vw,2.5rem)}
+h3{font-size:1.15rem}
+p{margin:0 0 1em}
+a{color:var(--teal2);text-underline-offset:3px}
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 var(--gutter)}
+.narrow{max-width:720px}
+section{padding:64px 0}
+.visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--teal2);outline-offset:3px}
+button,.btn{font:inherit;min-height:48px;min-width:48px;cursor:pointer}
+.skip{position:absolute;left:8px;top:-60px;z-index:10;background:var(--ink);color:#fff;padding:10px 14px}
+.skip:focus{top:8px}
+.eyebrow{font:700 .78rem/1.3 var(--font-body);text-transform:uppercase;letter-spacing:.14em;color:var(--teal2);margin-bottom:14px}
+.src{font-size:.82rem;color:var(--muted);overflow-wrap:anywhere}
+
+.js.motion [data-reveal]{opacity:0;transform:translateY(16px);transition:opacity var(--dur) var(--ease),transform var(--dur) var(--ease)}
+.js.motion [data-reveal].is-in{opacity:1;transform:none}
+.js.motion [data-reveal][data-delay="1"]{transition-delay:.12s}
+.js.motion [data-reveal][data-delay="2"]{transition-delay:.24s}
+
+/* ---------- Hero ---------- */
+#hero{background:var(--teal);color:#fff;padding:56px 0 64px;position:relative;overflow:hidden}
+#hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:repeating-linear-gradient(90deg,var(--mustard) 0 28px,transparent 28px 40px)}
+#hero .eyebrow{color:var(--mustard)}
+.hero-grid{display:grid;gap:36px;align-items:center}
+#hero h1{font-size:clamp(1.85rem,5.6vw,3.2rem);margin-bottom:.45em}
+#hero h1 em{font-style:normal;background:var(--mustard);color:var(--teal);padding:0 .18em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hero-lead{font-size:1.12rem;max-width:36em}
+.hero-good{border-left:4px solid var(--mustard);padding-left:14px;color:#e6eef0;max-width:36em}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:26px}
+.btn-main{display:inline-flex;align-items:center;gap:8px;background:var(--mustard);color:var(--teal);font-weight:800;text-decoration:none;padding:0 22px;border-radius:6px;border:0}
+.btn-main:hover{background:#efc94a}
+.hero-time{font-size:.9rem;color:#cfe0e3}
+.clip{max-width:330px;margin:0 auto;transform:rotate(2deg)}
+.clip svg{width:100%;height:auto;filter:drop-shadow(0 18px 30px rgba(0,0,0,.35))}
+
+/* ---------- Fiche d'état des lieux ---------- */
+#edl{background:var(--paper)}
+.edl-intro{max-width:720px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.88rem;color:var(--muted);margin:8px 0 26px}
+.legend b{font-family:var(--font-form)}
+.sheet{background:#fffdf6;border:1px solid var(--line);box-shadow:0 2px 0 var(--line),0 14px 34px rgba(16,40,45,.08);max-width:860px;margin:0 auto;position:relative}
+.sheet-head{background:var(--teal);color:#fff;padding:14px 18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 18px;font-family:var(--font-form);font-size:.88rem}
+.sheet-head strong{font-family:var(--font-title);font-size:1rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mustard)}
+.sheet-meta{display:grid;gap:4px;padding:12px 18px;border-bottom:1px dashed var(--line);font-family:var(--font-form);font-size:.86rem;color:var(--muted)}
+.rooms{list-style:none;margin:0;padding:0}
+.room{border-bottom:1px solid var(--line)}
+.room-btn{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:center;width:100%;text-align:left;background:none;border:0;padding:14px 18px;color:var(--ink)}
+.room-btn:hover{background:var(--paper2)}
+.box{width:40px;height:40px;border:2px solid var(--teal);border-radius:4px;background:#fff;display:grid;place-items:center}
+.box svg{width:30px;height:30px}
+.box path{fill:none;stroke:var(--teal2);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40}
+.room.checked .box path{stroke-dashoffset:0;transition:stroke-dashoffset .45s var(--ease)}
+.room[data-etat="wear"].checked .box path,.room[data-etat="redo"].checked .box path{stroke:var(--alert)}
+.room-name{font-weight:700;display:block}
+.room-name small{display:block;font-weight:500;font-size:.85rem;color:var(--muted)}
+.room-hint{font-family:var(--font-form);font-size:.8rem;color:var(--teal2)}
+.room.checked .room-hint{display:none}
+.room-result{padding:0 18px 16px 76px;display:grid;gap:4px}
+.js .room:not(.checked) .room-result{display:none}
+.etat{font-family:var(--font-form);font-weight:700;font-size:.85rem;text-transform:uppercase;letter-spacing:.06em}
+.etat.ok{color:var(--ok)} .etat.wear{color:var(--wear)} .etat.redo{color:var(--alert)}
+.obs{font-family:var(--font-hand);font-size:1.45rem;line-height:1.2;color:#1d3f8a}
+.addr{padding:18px;display:grid;gap:6px;position:relative;background:var(--mustard-soft)}
+.addr-label{font-family:var(--font-form);font-weight:700;font-size:.92rem}
+.addr-line{height:34px;border-bottom:2px dashed var(--alert)}
+.stamp{position:absolute;right:18px;top:12px;border:3px solid var(--alert);color:var(--alert);font:800 .9rem/1 var(--font-title);text-transform:uppercase;letter-spacing:.1em;padding:8px 10px;transform:rotate(-8deg);background:rgba(255,253,246,.7)}
+.js .sheet:not(.done) .stamp{opacity:0}
+.js.motion .sheet.done .stamp{animation:stampin .35s var(--ease) both}
+@keyframes stampin{from{opacity:0;transform:rotate(-8deg) scale(1.6)}to{opacity:1;transform:rotate(-8deg) scale(1)}}
+.counter{font-family:var(--font-form);font-size:.9rem;text-align:center;margin:16px 0 0;color:var(--muted)}
+.after{max-width:720px;margin:34px auto 0}
+.proofs{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+.proofs li{border-left:3px solid var(--mustard);padding:2px 0 2px 12px;font-size:.95rem}
+
+/* Verrou : la suite apparaît quand la fiche est remplie (visible sans JS) */
+.js .locked{display:none}
+.js.motion .unlocked-anim{animation:fadein .6s var(--ease) both}
+@keyframes fadein{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* ---------- Citation ---------- */
+#perso{background:var(--mustard);color:var(--teal)}
+#perso blockquote{margin:0;font:700 clamp(1.3rem,3.6vw,1.9rem)/1.35 var(--font-title)}
+#perso cite{display:block;margin-top:16px;font:400 2rem/1 var(--font-hand);font-style:normal}
+
+/* ---------- Maquette ---------- */
+#maquette{background:var(--paper2)}
+.toggle{display:inline-flex;border:2px solid var(--teal);border-radius:999px;overflow:hidden;margin:6px 0 26px;background:#fff}
+.toggle button{border:0;background:none;padding:0 18px;font-weight:700;color:var(--teal)}
+.toggle button[aria-pressed="true"]{background:var(--teal);color:#fff}
+.mock-grid{display:grid;gap:30px;align-items:start}
+.phone{width:100%;max-width:320px;margin:0 auto;border:10px solid #142a2f;border-radius:34px;background:#fff;min-height:560px;overflow:hidden;box-shadow:0 18px 40px rgba(16,40,45,.18)}
+.phone-bar{height:26px;background:#142a2f;display:flex;justify-content:center;align-items:flex-start}
+.phone-bar span{width:90px;height:14px;background:#000;border-radius:0 0 12px 12px}
+.screen{padding:14px;font-size:.86rem}
+.js .screen[hidden]{display:none}
+.ig-post{background:var(--teal);color:#fff;border-radius:8px;padding:12px;font-weight:700;font-size:.85rem}
+.ig-post small{display:block;font-weight:500;color:#cfe0e3;margin-top:4px}
+.comment{display:flex;gap:8px;align-items:center;margin:10px 0}
+.avatar{width:26px;height:26px;border-radius:50%;background:var(--line);flex:none}
+.bubble{background:#eef0f1;border-radius:14px;padding:8px 12px;max-width:85%}
+.bubble.me{background:var(--teal2);color:#fff;margin-left:auto}
+.msgs{display:grid;gap:8px;margin-top:12px}
+.pdf{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:8px;background:#fff;color:var(--ink);font-weight:600}
+.pdf i{font-style:normal;background:var(--alert);color:#fff;font-size:.7rem;padding:3px 5px;border-radius:3px}
+.silence{margin-top:18px;border:2px dashed var(--alert);border-radius:8px;padding:12px;color:var(--alert);font-weight:700;text-align:center}
+.lp{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:10px}
+.lp-top{background:var(--mustard);color:var(--teal);padding:12px}
+.lp-top b{display:block;font-size:1rem;line-height:1.25}
+.lp-body{padding:12px;display:grid;gap:8px}
+.press{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.ghost{height:8px;border-radius:4px;background:var(--line)}
+.ghost.s{width:70%}
+.field{border:1px solid var(--line);border-radius:6px;padding:8px;color:var(--muted);background:#fff}
+.fake-btn{background:var(--teal);color:#fff;text-align:center;border-radius:6px;padding:10px;font-weight:700}
+.pin{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--alert);color:#fff;font:800 .78rem/1 var(--font-title);flex:none;vertical-align:middle;margin-right:4px}
+.changes{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.changes li{display:flex;gap:12px;align-items:flex-start}
+.changes .pin{width:30px;height:30px;font-size:.9rem;margin-top:2px}
+.plan{margin-top:30px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px}
+.plan ol{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:12px}
+.plan li{display:grid;gap:2px;border-left:4px solid var(--mustard);padding-left:12px}
+.plan .when{font-family:var(--font-form);font-size:.82rem;color:var(--teal2);font-weight:700}
+.note{font-size:.85rem;color:var(--muted);margin-top:12px}
+
+/* ---------- Simulateur ---------- */
+#calcul{background:var(--paper)}
+.sim{display:grid;gap:24px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px}
+.panel h3{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.tag{font:700 .72rem/1 var(--font-body);text-transform:uppercase;letter-spacing:.1em;background:var(--mustard-soft);color:var(--teal);padding:6px 8px;border-radius:4px;align-self:center}
+.ctrl{margin-top:18px}
+.ctrl label,.ctrl .lbl{display:flex;justify-content:space-between;gap:12px;font-weight:700;font-size:.95rem}
+.ctrl output{font-family:var(--font-form);color:var(--teal2);white-space:nowrap}
+.ctrl input[type=range]{width:100%;height:48px;accent-color:var(--teal2);margin:2px 0;cursor:pointer}
+.base{font-size:.84rem;color:var(--muted);margin:0}
+.paniers{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 6px}
+.paniers label{display:inline-flex;align-items:center;min-height:48px;border:2px solid var(--teal);border-radius:8px;padding:0 14px;font-family:var(--font-form);font-weight:700;cursor:pointer;color:var(--teal)}
+.paniers input{position:absolute;opacity:0;width:1px;height:1px}
+.paniers input:checked+span{color:#fff}
+.paniers label:has(input:checked){background:var(--teal)}
+.paniers input:focus-visible+span{outline:3px solid var(--mustard);outline-offset:6px}
+.res-today{margin-top:16px;padding-top:12px;border-top:1px dashed var(--line);font-weight:700}
+.result{background:var(--teal);color:#fff;border-radius:12px;padding:22px}
+.result dl{margin:0;display:grid;gap:12px}
+.result dt{font-size:.85rem;color:#cfe0e3}
+.result dd{margin:0;font:800 1.5rem/1.2 var(--font-title)}
+.result .big dd{font-size:clamp(1.9rem,6vw,2.6rem);color:var(--mustard)}
+.result .metaphor{font-family:var(--font-hand);font-size:1.6rem;line-height:1.2;margin:18px 0 6px;color:#fff}
+.result .disc{font-size:.85rem;color:#cfe0e3;margin:10px 0 0}
+.formula{font-size:.84rem;color:var(--muted);margin-top:14px}
+
+/* ---------- Point gardé, options, CTA ---------- */
+#garde{background:var(--teal);color:#fff;padding:52px 0}
+#garde p{font-size:1.15rem;margin:0}
+#garde strong{color:var(--mustard)}
+.options{display:grid;gap:18px;margin-top:22px}
+.opt{border:1px solid var(--line);border-radius:12px;padding:20px;background:#fff}
+.opt.reco{border:3px solid var(--teal);position:relative}
+.opt .reco-tag{position:absolute;top:-14px;left:18px;background:var(--mustard);color:var(--teal);font:800 .75rem/1 var(--font-body);text-transform:uppercase;letter-spacing:.1em;padding:7px 10px;border-radius:4px}
+.opt p:last-child{margin:0}
+#cta{background:var(--paper2);text-align:center}
+#cta .reply{display:inline-block;background:var(--mustard);color:var(--teal);font-weight:800;padding:14px 22px;border-radius:6px;margin:6px 0 22px}
+.ps{text-align:left;max-width:640px;margin:22px auto 0;background:#fff;border:1px dashed var(--teal2);border-radius:10px;padding:16px 18px}
+.signature{font:400 3rem/1 var(--font-hand);color:var(--teal);margin:26px 0 4px}
+.sig-line{font-size:.92rem;color:var(--muted);max-width:560px;margin:0 auto}
+footer{padding:28px 0;font-size:.8rem;color:#d5e2e4;background:var(--ink)}
+
+@media (min-width:720px){
+  body{font-size:18px}
+  section{padding:96px 0}
+  .hero-grid{grid-template-columns:1.35fr 1fr}
+  .mock-grid{grid-template-columns:340px 1fr;gap:48px}
+  .sim{grid-template-columns:1fr 1fr}
+  .sim .result{grid-column:1/-1}
+  .result dl{grid-template-columns:repeat(4,1fr)}
+  .options{grid-template-columns:repeat(3,1fr)}
+  .sheet-meta{grid-template-columns:repeat(3,1fr)}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .clip{transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#edl">Aller à l'état des lieux</a>
+
+<main>
+  <!-- 1. HERO -->
+  <section id="hero" aria-labelledby="h-hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow" data-reveal>Petit audit rien que pour Christelle</p>
+        <h1 id="h-hero" data-reveal>Christelle, chez vous, le seul cadeau qui demande une adresse e-mail, c'est <em>une check-list de ménage.</em></h1>
+        <p class="hero-lead" data-reveal data-delay="1">Pas votre fiche DGFiP. Pas un guide LMNP. Le ménage de fin de bail. Et ceux qui écrivent « FICHE » sous vos posts sortent sans laisser d'adresse.</p>
+        <p class="hero-good" data-reveal data-delay="2">Le fond est là : plus de 45 000 abonnés, des posts qui font réagir, Capital et Le Parisien dans votre menu presse, des formations avec leurs avis. Il manque juste une case sur la fiche.</p>
+        <div class="hero-cta" data-reveal data-delay="2">
+          <a class="btn btn-main" href="#edl">Faire l'état des lieux ↓</a>
+          <span class="hero-time">4 minutes · une fiche à cocher, un simulateur à toucher</span>
+        </div>
+      </div>
+      <div class="clip" data-reveal data-delay="1">
+        <svg viewBox="0 0 300 380" role="img" aria-label="Une fiche d'état des lieux sur un porte-documents : cinq pièces cochées, la ligne « nouvelle adresse » reste vide.">
+          <rect x="10" y="20" width="280" height="350" rx="14" fill="#7a5a2e"/>
+          <rect x="26" y="40" width="248" height="316" rx="4" fill="#fffdf6"/>
+          <rect x="105" y="8" width="90" height="38" rx="8" fill="#c9ced0"/>
+          <rect x="120" y="16" width="60" height="10" rx="5" fill="#8b9497"/>
+          <text x="42" y="78" font-family="Courier Prime, monospace" font-weight="700" font-size="13" fill="#00333c">ÉTAT DES LIEUX DE SORTIE</text>
+          <line x1="42" y1="88" x2="258" y2="88" stroke="#e2b52c" stroke-width="3"/>
+          <g font-family="Courier Prime, monospace" font-size="12" fill="#10282d">
+            <rect x="42" y="104" width="16" height="16" fill="none" stroke="#00333c" stroke-width="2"/><path d="M45 112l4 4 7-9" stroke="#0d5361" stroke-width="3" fill="none"/><text x="68" y="117">Entrée</text>
+            <rect x="42" y="134" width="16" height="16" fill="none" stroke="#00333c" stroke-width="2"/><path d="M45 142l4 4 7-9" stroke="#a23a26" stroke-width="3" fill="none"/><text x="68" y="147">Couloir</text>
+            <rect x="42" y="164" width="16" height="16" fill="none" stroke="#00333c" stroke-width="2"/><path d="M45 172l4 4 7-9" stroke="#0d5361" stroke-width="3" fill="none"/><text x="68" y="177">Salon</text>
+            <rect x="42" y="194" width="16" height="16" fill="none" stroke="#00333c" stroke-width="2"/><path d="M45 202l4 4 7-9" stroke="#a23a26" stroke-width="3" fill="none"/><text x="68" y="207">Boîte aux lettres</text>
+            <rect x="42" y="224" width="16" height="16" fill="none" stroke="#00333c" stroke-width="2"/><path d="M45 232l4 4 7-9" stroke="#0d5361" stroke-width="3" fill="none"/><text x="68" y="237">Suite</text>
+          </g>
+          <rect x="34" y="262" width="232" height="78" fill="#f6e4a6"/>
+          <text x="42" y="284" font-family="Courier Prime, monospace" font-weight="700" font-size="12" fill="#10282d">Nouvelle adresse</text>
+          <text x="42" y="299" font-family="Courier Prime, monospace" font-weight="700" font-size="12" fill="#10282d">du locataire :</text>
+          <line x1="42" y1="326" x2="256" y2="326" stroke="#a23a26" stroke-width="2" stroke-dasharray="6 5"/>
+          <g transform="rotate(-10 205 292)"><rect x="160" y="276" width="96" height="30" fill="none" stroke="#a23a26" stroke-width="3"/><text x="208" y="296" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="11" fill="#a23a26">VIDE</text></g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. LA SCÈNE À DÉBLOQUER : l'état des lieux -->
+  <section id="edl" aria-labelledby="h-edl">
+    <div class="wrap">
+      <div class="edl-intro">
+        <p class="eyebrow">L'état des lieux de sortie</p>
+        <h2 id="h-edl">Tout est déjà là. Sauf une étape.</h2>
+        <p>Vous connaissez l'exercice mieux que moi. On passe pièce par pièce, on coche, on note. Faisons-le sur le parcours de vos futurs élèves. Cochez chaque pièce.</p>
+      </div>
+      <p class="legend"><span><b>Bon état</b> : ça marche</span><span><b>Usure</b> : à surveiller</span><span><b>À reprendre</b> : ça fuit</span></p>
+
+      <div class="sheet" id="sheet">
+        <div class="sheet-head"><strong>État des lieux de sortie</strong><span>Relevé le 27/11/2026</span></div>
+        <div class="sheet-meta"><span>Bailleur : Christelle Félix</span><span>Logement : votre parcours</span><span>Sortant : votre futur élève</span></div>
+        <ol class="rooms">
+          <li class="room" data-etat="ok">
+            <button class="room-btn" type="button" aria-pressed="false" aria-controls="r1">
+              <span class="box" aria-hidden="true"><svg viewBox="0 0 30 30"><path d="M6 16l6 6 12-14"/></svg></span>
+              <span><span class="room-name">L'entrée<small>Instagram</small></span><span class="room-hint">Cocher la pièce</span></span>
+            </button>
+            <div class="room-result" id="r1"><span class="etat ok">Bon état</span><span class="obs">Plus de 45 000 abonnés. On y entre facilement.</span></div>
+          </li>
+          <li class="room" data-etat="wear">
+            <button class="room-btn" type="button" aria-pressed="false" aria-controls="r2">
+              <span class="box" aria-hidden="true"><svg viewBox="0 0 30 30"><path d="M6 16l6 6 12-14"/></svg></span>
+              <span><span class="room-name">Le couloir<small>Votre Linktree</small></span><span class="room-hint">Cocher la pièce</span></span>
+            </button>
+            <div class="room-result" id="r2"><span class="etat wear">Usure</span><span class="obs">Il mène aux formations, au pack gestion locative, à la check-list. Aucune porte vers une fiche LMNP.</span></div>
+          </li>
+          <li class="room" data-etat="ok">
+            <button class="room-btn" type="button" aria-pressed="false" aria-controls="r3">
+              <span class="box" aria-hidden="true"><svg viewBox="0 0 30 30"><path d="M6 16l6 6 12-14"/></svg></span>
+              <span><span class="room-name">Le salon<small>Le mot « FICHE »</small></span><span class="room-hint">Cocher la pièce</span></span>
+            </button>
+            <div class="room-result" id="r3"><span class="etat ok">Bon état</span><span class="obs">29 commentaires le 11/10, 27 le 30/10. La pièce la plus vivante de la maison.</span></div>
+          </li>
+          <li class="room" data-etat="redo">
+            <button class="room-btn" type="button" aria-pressed="false" aria-controls="r4">
+              <span class="box" aria-hidden="true"><svg viewBox="0 0 30 30"><path d="M6 16l6 6 12-14"/></svg></span>
+              <span><span class="room-name">La boîte aux lettres<small>Votre liste e-mail</small></span><span class="room-hint">Cocher la pièce</span></span>
+            </button>
+            <div class="room-result" id="r4"><span class="etat redo">À reprendre</span><span class="obs">Une seule entrée : la check-list de ménage. La fiche part en message privé. On ne voit aucune page qui récupère l'adresse.</span></div>
+          </li>
+          <li class="room" data-etat="ok">
+            <button class="room-btn" type="button" aria-pressed="false" aria-controls="r5">
+              <span class="box" aria-hidden="true"><svg viewBox="0 0 30 30"><path d="M6 16l6 6 12-14"/></svg></span>
+              <span><span class="room-name">La suite<small>Vos formations</small></span><span class="room-hint">Cocher la pièce</span></span>
+            </button>
+            <div class="room-result" id="r5"><span class="etat ok">Bon état</span><span class="obs">LMNP à 1 190 €, LMNP / LMP à 1 890 €, Division à 2 990 €. Des pages, des avis, un bouton « Je réserve ».</span></div>
+          </li>
+        </ol>
+        <div class="addr">
+          <span class="addr-label">Nouvelle adresse du locataire :</span>
+          <span class="addr-line" aria-hidden="true"></span>
+          <span class="stamp">Non renseignée</span>
+        </div>
+      </div>
+      <p class="counter" id="counter" aria-live="polite"></p>
+
+      <div class="after locked" id="after">
+        <h3>C'est là que ça fuit. Entre le salon et la boîte aux lettres.</h3>
+        <p>Votre loueur a vu le post. Il a écrit « FICHE ». Il a reçu son PDF, il l'a peut-être lu. Puis la vie a repris.</p>
+        <p>Six mois plus tard, il hésite entre micro-BIC et réel. Il a besoin de vous. Mais rien ne lui rappelle votre nom, sauf l'algorithme, s'il veut bien.</p>
+        <p class="src"><strong>Les preuves, relevées le 27/11/2026 :</strong></p>
+        <ul class="proofs">
+          <li>« Écrivez « FICHE » en commentaire et je vous l'enverrai ! », reel du 11/10/2026, 29 commentaires. <a href="https://www.instagram.com/reel/DeWT7Vgxn8I/" target="_blank" rel="noopener">Voir le reel</a></li>
+          <li>« Écrivez « FICHE » en commentaire ou contactez-moi en message privé. Je vous la transmettrai gratuitement. », post du 30/10/2026, 27 commentaires. <a href="https://www.instagram.com/p/DfIOVMIF2il/" target="_blank" rel="noopener">Voir le post</a></li>
+          <li>Le Linktree ne propose aucune fiche LMNP. <a href="https://linktr.ee/christellefelix" target="_blank" rel="noopener">linktr.ee/christellefelix</a></li>
+          <li>Le seul formulaire e-mail observé : la « Check-list de ménage EDL de sortie ». <a href="https://christellefelix-accompagnement.systeme.io/check-list-menage" target="_blank" rel="noopener">Voir la page</a></li>
+        </ul>
+        <p class="note">Je n'ai pas lu vos messages privés. Si vous demandez déjà l'adresse e-mail en privé, tant mieux : le calcul plus bas se règle en conséquence.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="locked" id="suite">
+  <!-- 3. LA PHRASE PERSO -->
+  <section id="perso" aria-label="Un mot d'Alexis">
+    <div class="wrap narrow">
+      <blockquote>« C'est trop dommage, Christelle. Ces personnes ont levé la main d'elles-mêmes. Ce sont exactement les loueurs en meublé que vous formez. Certains auraient réservé tout de suite. D'autres dans six mois, au moment de leur déclaration. »</blockquote>
+      <cite>Alexis</cite>
+    </div>
+  </section>
+
+  <!-- 4. LA SIMULATION DE LA PIÈCE CORRIGÉE -->
+  <section id="maquette" aria-labelledby="h-maq">
+    <div class="wrap">
+      <p class="eyebrow">La pièce à refaire</p>
+      <h2 id="h-maq">Et si « FICHE » ouvrait une page ?</h2>
+      <p class="narrow">Même post, même mot-clé, même fiche. Une seule différence : avant de recevoir le PDF, on passe par une page qui garde le contact.</p>
+      <div class="toggle" role="group" aria-label="Comparer les deux versions">
+        <button type="button" id="t-today" aria-pressed="true" aria-controls="s-today s-with">Aujourd'hui</button>
+        <button type="button" id="t-with" aria-pressed="false" aria-controls="s-today s-with">Avec votre page FICHE</button>
+      </div>
+      <div class="mock-grid">
+        <div class="phone" aria-live="polite">
+          <div class="phone-bar" aria-hidden="true"><span></span></div>
+          <div class="screen" id="s-today" aria-label="Aujourd'hui">
+            <div class="ig-post">Écrivez « FICHE » en commentaire<small>@christellefelix.accompagnement</small></div>
+            <div class="comment"><span class="avatar" aria-hidden="true"></span><span class="bubble">FICHE</span></div>
+            <div class="comment"><span class="avatar" aria-hidden="true"></span><span class="bubble">FICHE</span></div>
+            <div class="msgs">
+              <span class="bubble me">Bonjour, voici la fiche.</span>
+              <span class="pdf"><i>PDF</i> Fiche DGFiP</span>
+              <span class="bubble">Merci !</span>
+            </div>
+            <div class="silence">Puis plus rien qu'on puisse voir. Aucune adresse gardée.</div>
+            <p class="note">Reconstitution : les messages privés n'ont pas été lus.</p>
+          </div>
+          <div class="screen" id="s-with" aria-label="Avec votre page FICHE" hidden>
+            <div class="msgs">
+              <span class="bubble me"><span class="pin">1</span>Voici le lien pour recevoir votre fiche.</span>
+            </div>
+            <div class="lp">
+              <div class="lp-top"><span class="pin">2</span><b>Savoir en 2 minutes si la facture électronique vous concerne</b></div>
+              <div class="lp-body">
+                <span class="press"><span class="pin">3</span>Vu dans Capital · Le Parisien · avis d'élèves</span>
+                <span class="ghost"></span><span class="ghost s"></span>
+                <span class="field"><span class="pin">4</span>Votre prénom</span>
+                <span class="field">Votre e-mail</span>
+                <span class="fake-btn">Recevoir ma fiche</span>
+                <span class="note" style="margin:0">Puis une lettre par semaine sur la fiscalité du meublé.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <h3>Les 4 changements</h3>
+          <ol class="changes">
+            <li><span class="pin">1</span><span><strong>Le mot-clé envoie un lien</strong>, automatiquement. Vous n'avez plus à répondre à la main.</span></li>
+            <li><span class="pin">2</span><span><strong>Un titre qui nomme le gain</strong>, pas le document. Ici, un exemple d'angle.</span></li>
+            <li><span class="pin">3</span><span><strong>Vos preuves</strong> : la presse et vos élèves, déjà sur votre site.</span></li>
+            <li><span class="pin">4</span><span><strong>Prénom et e-mail</strong>, avec la promesse de la suite. C'est la case « nouvelle adresse », enfin remplie.</span></li>
+          </ol>
+          <div class="plan">
+            <h3>Puis, une newsletter pour ceux qui mettent du temps à passer à l'action</h3>
+            <ol>
+              <li><span class="when">Tout de suite</span><strong>« Votre fiche DGFiP »</strong><span>La fiche, et ce qu'il faut regarder en premier.</span></li>
+              <li><span class="when">2 jours après</span><strong>« Exonéré ou non assujetti : la nuance qui coûte cher »</strong><span>Une confusion fréquente, expliquée simplement.</span></li>
+              <li><span class="when">5 jours après</span><strong>Le cas d'un élève</strong><span>Et la formation LMNP, pour ceux qui veulent aller plus loin.</span></li>
+            </ol>
+            <p class="note">Ensuite, une lettre par semaine, nourrie par vos posts. Je vous montre le quoi. Les mots, ce sera la mission.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. LE SIMULATEUR -->
+  <section id="calcul" aria-labelledby="h-calc">
+    <div class="wrap">
+      <p class="eyebrow">Le décompte</p>
+      <h2 id="h-calc">Faites le calcul avec moi</h2>
+      <p class="narrow">Je ne connais pas vos vrais chiffres, alors j'ai fait une estimation prudente. Bougez les curseurs avec les vôtres.</p>
+      <div class="sim">
+        <div class="panel">
+          <h3>Aujourd'hui <span class="tag">Mon estimation</span></h3>
+          <div class="ctrl">
+            <label for="c-people">Personnes qui écrivent le mot-clé, par mois <output id="o-people" for="c-people">55</output></label>
+            <input type="range" id="c-people" min="10" max="200" step="1" value="55">
+            <p class="base">Observé : 29 et 27 commentaires sur deux posts d'octobre, environ deux posts mot-clé par mois.</p>
+          </div>
+          <div class="ctrl">
+            <label for="c-now">Part qui laisse son e-mail aujourd'hui <output id="o-now" for="c-now">0 %</output></label>
+            <input type="range" id="c-now" min="0" max="30" step="1" value="0">
+            <p class="base">Hypothèse : la fiche part en privé, aucune page observée. Si vous demandez déjà l'adresse, montez-le.</p>
+          </div>
+          <div class="ctrl">
+            <label for="c-buy">Part des inscrits qui achètent une formation <output id="o-buy" for="c-buy">3 %</output></label>
+            <input type="range" id="c-buy" min="0" max="10" step="0.5" value="3">
+            <p class="base">Hypothèse prudente, la même dans les deux cas.</p>
+          </div>
+          <p class="res-today">Ventes via cette porte aujourd'hui : <span id="r-today-inline">0 € par mois</span></p>
+        </div>
+        <div class="panel">
+          <h3>Avec la page FICHE <span class="tag">Les leviers</span></h3>
+          <div class="ctrl">
+            <label for="c-with">Part qui laisse son e-mail avec la page <output id="o-with" for="c-with">50 %</output></label>
+            <input type="range" id="c-with" min="0" max="90" step="1" value="50">
+            <p class="base">Hypothèse : ces personnes ont demandé la fiche elles-mêmes. Il ne leur reste qu'un champ à remplir.</p>
+          </div>
+          <div class="ctrl">
+            <span class="lbl" id="l-panier">Formation achetée (panier)</span>
+            <div class="paniers" role="radiogroup" aria-labelledby="l-panier">
+              <label><input type="radio" name="panier" value="1190" checked><span>1 190 €</span></label>
+              <label><input type="radio" name="panier" value="1890"><span>1 890 €</span></label>
+              <label><input type="radio" name="panier" value="2990"><span>2 990 €</span></label>
+            </div>
+            <p class="base">Vos prix TTC, relevés sur votre site. Par défaut, la formation LMNP, la moins chère.</p>
+          </div>
+        </div>
+        <div class="result" aria-live="polite">
+          <dl>
+            <div><dt>Aujourd'hui, par mois</dt><dd id="r-today">0 €</dd></div>
+            <div><dt>Avec la page, par mois</dt><dd id="r-with">982 €</dd></div>
+            <div><dt>Ce qui reste sur le palier, par mois</dt><dd id="r-gap">982 €</dd></div>
+            <div class="big"><dt>Ce qui reste sur le palier, par an</dt><dd id="r-year">11 781 €</dd></div>
+          </dl>
+          <p class="metaphor">Sur une fiche d'état des lieux, ça s'appellerait une retenue. Sauf qu'ici, c'est vous qui la payez.</p>
+          <p class="disc">Ces chiffres sont des estimations : ajustez-les avec les vôtres. Une projection, pas une promesse.</p>
+        </div>
+      </div>
+      <p class="formula">Calcul : personnes par mois × part qui laisse son e-mail × part qui achète × panier. Seulement les ventes passées par cette porte, sans compter les autres achats d'un même inscrit.</p>
+    </div>
+  </section>
+
+  <!-- 6. LE POINT GARDÉ POUR L'APPEL -->
+  <section id="garde" aria-label="Le point gardé pour l'appel">
+    <div class="wrap narrow">
+      <p>Il y a un autre point, qui n'est même pas dans le calcul. Il concerne votre page la plus chère, <strong>celle de la Division à 2 990 €</strong>. Celui-là, je vous le garde pour l'appel.</p>
+    </div>
+  </section>
+
+  <!-- 7. TROIS POSSIBILITÉS -->
+  <section id="options" aria-labelledby="h-opt">
+    <div class="wrap">
+      <h2 id="h-opt">Trois possibilités</h2>
+      <div class="options">
+        <article class="opt">
+          <h3>Vous ne faites rien</h3>
+          <p>Rien ne casse. Vos posts continuent de faire écrire « FICHE ». Et chaque mois, des dizaines de loueurs repartent avec un PDF, sans laisser d'adresse.</p>
+        </article>
+        <article class="opt">
+          <h3>Vous le faites seule</h3>
+          <p>Franchement, vous pouvez. Une page, un formulaire, un lien automatique. Mais trouver l'angle qui donne envie de laisser son adresse, puis écrire des lettres qu'on attend chaque semaine, c'est un autre métier que la fiscalité.</p>
+        </article>
+        <article class="opt reco">
+          <span class="reco-tag">Ce que je vous conseille</span>
+          <h3>On le fait ensemble</h3>
+          <p>J'écris la page FICHE et la newsletter, à partir de vos posts et de vos formations. Vous et Erwann gardez la formation. Moi, je trouve les mots.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. CTA -->
+  <section id="cta" aria-labelledby="h-cta">
+    <div class="wrap narrow">
+      <h2 id="h-cta">Christelle, on en parle 20 minutes ?</h2>
+      <p>J'ai pris le temps de regarder parce que votre parcours me parle. On ne quitte pas l'Éducation nationale pour diviser des maisons sans un sacré sens du concret. Et vos « FICHE » montrent que votre audience vous écoute.</p>
+      <p class="reply">Répondez simplement au message qui vous a menée ici.</p>
+      <div class="ps"><strong>P.S.</strong> Même si on ne travaille pas ensemble : au prochain « FICHE », demandez l'adresse e-mail avant d'envoyer le PDF, si ce n'est pas déjà le cas. Une ligne dans le message, et vous pourrez leur réécrire au moment de leur déclaration.</div>
+      <p class="signature">Alexis</p>
+      <p class="sig-line">Copywriter formé à l'Académie de Copywriting, ancien conseiller bancaire à La Poste. Vous avez quitté l'Éducation nationale pour l'immobilier, moi la banque pour les mots : on sait tous les deux ce que demande un poste sûr qu'on laisse derrière soi.</p>
+    </div>
+  </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Page préparée par Alexis pour Christelle Félix. Ce n'est pas son site officiel.<br>
+    Constats relevés le 27/11/2026, revus le 09/12/2026 · Les chiffres du simulateur sont des estimations · Aucun résultat garanti.<br>
+    Tout investissement comporte un risque de perte en capital.
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+  root.classList.add('js');
+  if(!reduce.matches) root.classList.add('motion');
+  if(!('IntersectionObserver' in window) || reduce.matches){
+    document.querySelectorAll('[data-reveal]').forEach(function(el){el.classList.add('is-in');});
+  }else{
+    var reveal=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){e.target.classList.add('is-in');reveal.unobserve(e.target);} });
+    },{rootMargin:'0px 0px -10% 0px',threshold:.15});
+    document.querySelectorAll('[data-reveal]').forEach(function(el){reveal.observe(el);});
+  }
+  reduce.addEventListener && reduce.addEventListener('change',function(m){
+    if(m.matches){root.classList.remove('motion');document.querySelectorAll('[data-reveal]').forEach(function(el){el.classList.add('is-in');});}
+  });
+})();
+
+/* Fiche d'état des lieux : cocher les 5 pièces débloque la suite */
+(function(){
+  var rooms=[].slice.call(document.querySelectorAll('.room'));
+  var sheet=document.getElementById('sheet');
+  var counter=document.getElementById('counter');
+  var total=rooms.length;
+  function count(){return rooms.filter(function(r){return r.classList.contains('checked');}).length;}
+  function update(){
+    var n=count();
+    if(n<total){counter.textContent=n+' pièce'+(n>1?'s':'')+' cochée'+(n>1?'s':'')+' sur '+total+'.';return;}
+    counter.textContent='Les 5 pièces sont cochées. Reste une case.';
+    if(sheet.classList.contains('done')) return;
+    sheet.classList.add('done');
+    ['after','suite'].forEach(function(id){var el=document.getElementById(id);el.classList.remove('locked');el.classList.add('unlocked-anim');});
+  }
+  rooms.forEach(function(r){
+    var b=r.querySelector('.room-btn');
+    b.addEventListener('click',function(){
+      if(r.classList.contains('checked')) return;
+      r.classList.add('checked');b.setAttribute('aria-pressed','true');
+      update();
+    });
+  });
+  update();
+})();
+
+/* Maquette : bascule aujourd'hui / avec */
+(function(){
+  var tToday=document.getElementById('t-today'),tWith=document.getElementById('t-with');
+  var sToday=document.getElementById('s-today'),sWith=document.getElementById('s-with');
+  function set(withPage){
+    tToday.setAttribute('aria-pressed',withPage?'false':'true');
+    tWith.setAttribute('aria-pressed',withPage?'true':'false');
+    sToday.hidden=withPage; sWith.hidden=!withPage;
+  }
+  tToday.addEventListener('click',function(){set(false);});
+  tWith.addEventListener('click',function(){set(true);});
+})();
+
+/* Simulateur */
+(function(){
+  var nf=new Intl.NumberFormat('fr-FR',{maximumFractionDigits:0});
+  var pf=new Intl.NumberFormat('fr-FR',{maximumFractionDigits:1});
+  function $(id){return document.getElementById(id);}
+  function eur(v){return nf.format(Math.round(v))+' €';}
+  function calc(){
+    var people=+$('c-people').value, now=+$('c-now').value/100, buy=+$('c-buy').value/100, withp=+$('c-with').value/100;
+    var panier=+document.querySelector('input[name=panier]:checked').value;
+    $('o-people').textContent=nf.format(people);
+    $('o-now').textContent=pf.format(now*100)+' %';
+    $('o-buy').textContent=pf.format(buy*100)+' %';
+    $('o-with').textContent=pf.format(withp*100)+' %';
+    var today=people*now*buy*panier, avec=people*withp*buy*panier, gap=Math.max(0,avec-today);
+    $('r-today').textContent=eur(today);
+    $('r-today-inline').textContent=eur(today)+' par mois';
+    $('r-with').textContent=eur(avec);
+    $('r-gap').textContent=eur(gap);
+    $('r-year').textContent=eur(gap*12);
+    window.SIM={today:today,avec:avec,gap:gap,year:gap*12};
+  }
+  ['c-people','c-now','c-buy','c-with'].forEach(function(id){$(id).addEventListener('input',calc);});
+  document.querySelectorAll('input[name=panier]').forEach(function(r){r.addEventListener('change',calc);});
+  calc();
+})();
+</script>
+</body>
+</html>

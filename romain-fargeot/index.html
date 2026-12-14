@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Romain, tes 16 guides sont derrière une vitre</title>
+<meta name="description" content="Petit audit pour Romain Fargeot : le coffre de Call to Invest, et le code qui manque à ceux qui viennent de ta bio.">
+<meta property="og:title" content="Romain, tes 16 guides sont derrière une vitre">
+<meta property="og:description" content="Et le code est dans tes vidéos. Un petit audit, 5 minutes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Lexend:wght@300;400;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --steel:#101318; --steel-2:#1a1f27; --steel-3:#262c36; --plate:#d9dde3; --plate-2:#c3c9d1;
+  --paper:#f4f3ef; --ink:#14171c; --muted:#4b525e; --line:#d4d6da;
+  --gold:#ffcc2f; --gold-ink:#6b5310; --navy:#0c1e74;
+  --alert:#b3261e; --ok:#1d6b4f;
+  --font-title:"Montserrat",system-ui,sans-serif; --font-body:"Lexend",system-ui,sans-serif; --font-mono:"IBM Plex Mono",ui-monospace,monospace;
+  --maxw:1080px; --gutter:20px; --ease:cubic-bezier(.2,.7,.2,1); --dur:.7s;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:300 17px/1.65 var(--font-body);overflow-x:hidden}
+img,svg{max-width:100%;display:block}
+h1,h2,h3{font-family:var(--font-title);line-height:1.12;margin:0 0 .5em;text-wrap:balance;font-weight:800}
+p{margin:0 0 1em}
+strong,b{font-weight:600}
+a{color:inherit}
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 var(--gutter)}
+section{padding:64px 0}
+.visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+button,.btn{font:inherit;min-height:48px;min-width:48px;cursor:pointer}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:0 22px;border-radius:999px;border:0;background:var(--gold);color:var(--steel);font-family:var(--font-title);font-weight:700;text-decoration:none}
+.btn:hover{filter:brightness(1.05)}
+.kicker{font-family:var(--font-mono);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;margin:0 0 14px}
+.src{display:block;font-size:.78rem;color:var(--muted);margin-top:6px;overflow-wrap:anywhere}
+.src a{color:inherit}
+.skip{position:absolute;left:8px;top:-60px;z-index:60;background:var(--ink);color:#fff;padding:10px 14px}
+.skip:focus{top:8px}
+
+/* révélation */
+.js.motion [data-reveal]{opacity:0;transform:translateY(16px);transition:opacity var(--dur) var(--ease),transform var(--dur) var(--ease)}
+.js.motion [data-reveal].is-in{opacity:1;transform:none}
+.js.motion [data-reveal][data-delay="1"]{transition-delay:.12s}
+.js.motion [data-reveal][data-delay="2"]{transition-delay:.24s}
+
+/* ---------- Intro : la vraie porte de coffre ---------- */
+.intro{display:none}
+.intro-on .intro{display:flex;position:fixed;inset:0;z-index:50;align-items:center;justify-content:flex-end;flex-direction:column;padding:24px 24px 9vh;gap:18px;background:#0b0d10;isolation:isolate;text-align:center}
+.intro-on body{overflow:hidden}
+.intro .intro-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .8s var(--ease),opacity .8s var(--ease)}
+.intro::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(8,10,14,.25) 0%,rgba(8,10,14,.2) 45%,rgba(8,10,14,.88) 100%)}
+.intro-msg{color:#fff;font-family:var(--font-title);font-weight:800;font-size:clamp(1.4rem,4.6vw,2.2rem);margin:0;line-height:1.15;text-shadow:0 2px 14px rgba(0,0,0,.6);max-width:20ch}
+.intro-sub{color:#e9ebee;margin:0;font-size:.95rem;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.intro .turn{background:var(--gold);color:var(--steel);border:0;border-radius:999px;padding:0 24px 0 14px;display:inline-flex;align-items:center;gap:12px;font-family:var(--font-title);font-weight:800;font-size:1rem;min-height:56px}
+.intro .turn img{width:34px;height:34px;transition:transform .7s var(--ease)}
+.intro .skip-intro{position:absolute;top:14px;right:14px;color:#fff;background:rgba(10,12,16,.6);border-radius:999px;padding:12px 16px;min-height:48px;font-weight:600;text-decoration:none;font-size:.9rem}
+.intro .credit{position:absolute;left:14px;top:18px;color:#cfd3d9;font-size:.7rem;margin:0;text-shadow:0 1px 6px #000}
+.intro.opening .turn img{transform:rotate(-200deg)}
+.intro.opening .intro-bg{transform:scale(1.12);opacity:.15}
+.intro.opening{transition:opacity .4s .45s;opacity:0}
+
+/* ---------- Hero ---------- */
+.hero{background:radial-gradient(120% 90% at 80% 10%,var(--steel-3),var(--steel) 60%);color:#f1f2f4;padding:56px 0 64px;position:relative;overflow:hidden}
+.hero .kicker{color:var(--gold)}
+.hero h1{font-size:clamp(2rem,6.4vw,3.6rem);color:#fff;max-width:17ch}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hook{font-size:1.15rem;max-width:40ch;color:#e3e6ea}
+.hook b{color:#fff}
+.compliment{border-left:3px solid var(--gold);padding:6px 0 6px 16px;max-width:52ch;color:#d2d6dc;margin:22px 0 26px}
+.hero-grid{display:grid;gap:34px;align-items:center}
+.vault{width:min(380px,82vw);margin:0 auto;position:relative}
+.vault>img:first-child{border-radius:18px;box-shadow:0 30px 60px rgba(0,0,0,.55),0 0 0 1px #3a414d;filter:contrast(1.05)}
+.vault .vault-wheel{position:absolute;width:37.5%;left:24%;top:49.25%;border-radius:50%;transition:transform 1.4s var(--ease);clip-path:circle(28% at 50% 50%)}
+.vault img{width:100%;height:auto}#h-hero:focus{outline:none}.vault figcaption{font-size:.7rem;color:#9aa1ab;margin-top:8px;text-align:right}
+.dial,.turn img,#sim-wheel,.cta .btn img{border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--gold)}
+
+.meta{font-size:.85rem;color:#b9bfc8;margin-top:12px}
+
+/* ---------- Trois choses ---------- */
+.trois{background:var(--paper)}
+.trois h2{font-size:clamp(1.6rem,4.4vw,2.4rem)}
+.trois ol{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px;counter-reset:c}
+.trois li{counter-increment:c;display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.trois li::before{content:"0" counter(c);font-family:var(--font-mono);font-weight:600;color:var(--gold-ink);background:#fff6d6;border-radius:8px;display:grid;place-items:center;height:44px}
+.trois li span{display:block;color:var(--muted);font-size:.92rem}
+
+/* ---------- Scène : les 3 serrures ---------- */
+.scene{background:var(--steel-2);color:#eef0f3}
+.scene .kicker{color:var(--gold)}
+.scene h2{color:#fff;font-size:clamp(1.6rem,4.4vw,2.4rem)}
+.scene .legend{color:#b9bfc8;font-size:.9rem}
+.locks{display:grid;gap:14px;margin-top:22px}
+.lock{background:var(--steel-3);border:1px solid #3a414d;border-radius:14px;padding:0;color:inherit;text-align:left;width:100%;display:block}
+.lock-head{display:flex;align-items:center;gap:14px;padding:16px 18px;width:100%;background:none;border:0;color:inherit;text-align:left;font:inherit}
+.lock-head .dial{width:44px;height:44px;flex:none;transition:transform .6s var(--ease);filter:grayscale(1) brightness(.9)}.lock.is-open .dial{filter:none}
+.lock-head h3{margin:0;font-size:1.05rem;color:#fff}
+.lock-head small{display:block;font-family:var(--font-mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.locks>*{min-width:0}.lock-body{padding:0 18px 18px;color:#d7dbe0}.lock .quote{overflow-wrap:anywhere}@media (min-width:720px){.lock-body{padding-left:76px}}
+.js .lock:not(.is-open) .lock-body{display:none}
+.lock.is-open{border-color:var(--gold)}
+.lock.is-open .dial{transform:rotate(180deg)}
+.lock .quote{font-family:var(--font-mono);background:#0d1014;border-radius:8px;padding:10px 12px;color:#fff;font-size:.88rem;margin:6px 0 4px}
+.lock .quote.err{color:#ffb4ab}
+.lock .src{color:#9aa1ab}
+.progress{margin-top:16px;font-size:.9rem;color:#c9ced5}
+.progress a{color:var(--gold)}
+.js .suite.locked{display:none}
+
+/* ---------- Récit ---------- */
+.recit h2{font-size:clamp(1.6rem,4.4vw,2.4rem)}
+.duo{display:grid;gap:18px;margin-top:18px}
+.duo article{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px}
+.duo h3{font-size:1rem;text-transform:uppercase;letter-spacing:.06em;color:var(--navy)}
+.perso{margin:34px 0 0;padding:22px;border-radius:14px;background:var(--steel);color:#eef0f3;font-size:1.08rem}
+.perso footer{border:0;padding:8px 0 0;color:var(--gold);font-family:var(--font-title);font-weight:700;font-size:1rem}
+
+/* ---------- Maquette ---------- */
+.maq{background:#e9eaec}
+.maq h2{font-size:clamp(1.6rem,4.4vw,2.4rem)}
+.toggle{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px;margin:8px 0 22px}
+.toggle button{border:0;background:none;border-radius:999px;padding:0 18px;font-family:var(--font-title);font-weight:700;color:var(--muted)}
+.toggle button[aria-pressed="true"]{background:var(--steel);color:#fff}
+.maq-grid{display:grid;gap:26px;align-items:start}
+.phone{width:min(340px,100%);margin:0 auto;background:#0e1014;border-radius:34px;padding:12px;box-shadow:0 24px 50px rgba(0,0,0,.25)}
+.screen{background:#fbfaf6;border-radius:24px;overflow:hidden;min-height:560px;font-size:13px;line-height:1.45}
+.bar{background:var(--navy);color:#fff;padding:12px 14px;font-family:var(--font-title);font-weight:800;letter-spacing:.06em;font-size:12px;display:flex;justify-content:space-between}
+.bar span{color:var(--gold)}
+.scr{padding:14px}
+.scr h4{font-family:var(--font-title);font-size:19px;line-height:1.15;margin:4px 0 8px}
+.scr h4 mark{background:var(--gold);padding:0 3px}
+.fld{border:1px solid #c9cbd0;border-radius:8px;padding:9px 10px;background:#fff;color:#7a808a;margin:6px 0;font-family:var(--font-mono);font-size:12px}
+.fld.err{border-color:var(--alert);color:var(--alert)}
+.cta-mini{background:var(--gold);border-radius:8px;text-align:center;padding:10px;font-weight:700;font-family:var(--font-title);margin:8px 0}
+.covers{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.cov{border-radius:6px;background:var(--navy);color:#fff;padding:8px 6px;font-family:var(--font-title);font-weight:700;font-size:10px;line-height:1.15;min-height:62px;position:relative}
+.cov i{display:block;font-style:normal;color:var(--gold);font-size:8px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px}
+.v-ajd .cov{opacity:.45;filter:grayscale(.6)}
+.v-ajd .cov::after{content:"";position:absolute;right:5px;bottom:5px;width:9px;height:9px;border:2px solid #fff;border-radius:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chip{border:1px solid var(--navy);color:var(--navy);border-radius:999px;padding:5px 9px;font-weight:600;font-size:11px}
+.chip.on{background:var(--navy);color:#fff}
+.v-avec .cov{outline:2px solid transparent}
+.v-avec .cov.pick{outline-color:var(--gold)}
+.small{font-size:11px;color:#6b717b}
+.num{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--alert);color:#fff;font-size:11px;font-weight:700;font-family:var(--font-mono);margin-right:4px;vertical-align:middle}
+.v-avec .num{background:var(--ok)}
+.notes{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.notes li{background:#fff;border-radius:12px;padding:14px 16px;border:1px solid var(--line)}
+.notes b{font-family:var(--font-title)}
+[data-view] [data-only="avec"]{display:none}
+[data-view="avec"] [data-only="ajd"]{display:none}
+[data-view="avec"] [data-only="avec"]{display:block}
+.sim-note{font-size:.82rem;color:var(--muted);margin-top:10px}
+
+/* ---------- Simulateur ---------- */
+.sim{background:var(--steel);color:#eef0f3}
+.sim h2{color:#fff;font-size:clamp(1.6rem,4.4vw,2.4rem)}
+.sim .kicker{color:var(--gold)}
+.sliders{display:grid;gap:16px;margin:20px 0}
+.sl{background:var(--steel-3);border-radius:12px;padding:14px 16px}
+.sl label{display:flex;justify-content:space-between;gap:10px;font-weight:600;color:#fff}
+.sl output{font-family:var(--font-mono);color:var(--gold);white-space:nowrap}
+.sl input{width:100%;accent-color:var(--gold);height:48px}
+.sl small{display:block;color:#aab1bb;font-size:.82rem}
+.res{display:grid;gap:12px;margin-top:8px}
+.res .box{border-radius:12px;padding:16px;background:#20262f;border:1px solid #39404c}
+.res .box.big{background:var(--gold);color:var(--steel);border:0}
+.res .box p{margin:0;font-size:.85rem}
+.res .box strong{display:block;font-family:var(--font-title);font-weight:800;font-size:1.9rem;line-height:1.1}
+.res-wheel{display:flex;align-items:center;gap:14px;margin-top:18px;color:#d7dbe0}
+.res-wheel img{width:56px;height:56px;flex:none;transition:transform .5s var(--ease)}
+.warn{font-size:.82rem;color:#aab1bb;margin-top:14px}
+
+/* ---------- Chose 2, cadenas, possibilités ---------- */
+.chose2 h2,.poss h2,.cadenas h2{font-size:clamp(1.5rem,4vw,2.2rem)}
+.porte{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.porte span{font-family:var(--font-mono);font-size:.8rem;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px}
+.porte span.one{border-color:var(--navy);color:var(--navy);font-weight:600}
+.porte span.no{border-style:dashed;color:var(--muted)}
+.cadenas{background:#e9eaec}
+.lockcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;max-width:560px;position:relative}
+.lockcard h3{font-size:1.1rem}
+.bars{display:grid;gap:8px;margin:10px 0 12px;filter:blur(3px);opacity:.55}
+.bars span{display:block;height:10px;border-radius:4px;background:#9aa0a8}
+.bars span:nth-child(2){width:82%}.bars span:nth-child(3){width:58%}
+.padlock{display:flex;align-items:center;gap:10px;font-weight:600}
+.padlock svg{width:22px;height:22px}
+.opts{display:grid;gap:14px;margin-top:18px}
+.opt{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+.opt.reco{border:2px solid var(--steel);background:#fffdf3}
+.opt h3{font-size:1.05rem}
+.opt .tag{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-ink)}
+.projection{margin-top:28px;padding:20px;border-radius:14px;background:var(--steel-2);color:#e7e9ec;font-size:1.05rem}
+
+/* ---------- CTA ---------- */
+.cta{background:radial-gradient(120% 90% at 20% 0%,var(--steel-3),var(--steel) 65%);color:#eef0f3;text-align:center}
+.cta h2{color:#fff;font-size:clamp(1.8rem,5vw,2.8rem)}
+.cta .btn{margin:10px auto 0}
+.cta .btn img{width:26px;height:26px}
+.ps{max-width:56ch;margin:30px auto 0;text-align:left;color:#d7dbe0;border-top:1px solid #39404c;padding-top:18px}
+.signature{font-family:var(--font-title);font-weight:800;font-size:1.6rem;margin:26px 0 2px;color:#fff}
+.sig-line{color:#b9bfc8;font-size:.9rem}
+footer.site{padding:28px 0;font-size:.8rem;color:var(--muted);border-top:1px solid var(--line);background:var(--paper)}
+
+@media (min-width:720px){
+  body{font-size:18px}
+  section{padding:92px 0}
+  .hero{padding:80px 0 90px}
+  .hero-grid{grid-template-columns:1.25fr .75fr}
+  .duo{grid-template-columns:1fr 1fr}
+  .maq-grid{grid-template-columns:360px 1fr}
+  .sliders{grid-template-columns:repeat(3,1fr)}
+  .res{grid-template-columns:repeat(3,1fr)}
+  .opts{grid-template-columns:repeat(3,1fr)}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#trois">Aller directement aux 3 choses</a>
+
+<div class="intro" id="intro" role="dialog" aria-modal="true" aria-labelledby="intro-msg">
+  <img class="intro-bg" src="img/coffre.jpg" alt="Porte de coffre de banque en acier, avec sa grande roue de verrouillage, en noir et blanc">
+  <p class="credit">Photo : Jason Dent, Unsplash</p>
+  <a href="#hero" class="skip-intro" id="skip-intro">Passer l'intro</a>
+  <p class="intro-msg" id="intro-msg">Romain, ton coffre est plein.</p>
+  <p class="intro-sub">Seize guides. Une seule question : qui a le code ?</p>
+  <button type="button" class="turn" id="turn">
+    <img src="img/roue.jpg" alt="" width="34" height="34">
+    Tourner la roue
+  </button>
+</div>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="hero" aria-labelledby="h-hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="kicker" data-reveal>Petit audit rien que pour Romain</p>
+        <h1 id="h-hero" tabindex="-1" data-reveal>Romain, tes 16 guides sont derrière une vitre. <em>Et le code est dans tes vidéos.</em></h1>
+        <p class="hook" data-reveal data-delay="1">Ton visiteur le plus curieux, c'est <b>celui qui arrive sans mot-clé</b>. Et c'est le seul à qui ta page ne peut rien donner.</p>
+        <p class="compliment" data-reveal data-delay="2">Ton nouveau site est superbe. Ta page merci avec la vidéo, Jean-Pierre et Pascal, tes 16 couvertures : j'adore ta manière de faire.</p>
+        <a class="btn" href="#trois" data-reveal data-delay="2">Voir les 3 choses ↓</a>
+        <p class="meta" data-reveal data-delay="2">5 minutes · trois serrures à ouvrir, un calcul à faire</p>
+      </div>
+      <figure class="vault" data-reveal data-delay="1"><img src="img/coffre.jpg" alt="Vraie porte de coffre de banque en acier, roue de verrouillage au centre" width="1600" height="1600"><img class="vault-wheel" id="hero-wheel" src="img/roue.jpg" alt="" width="400" height="400"><figcaption>Photo : Jason Dent, Unsplash</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- LES 3 CHOSES -->
+  <section class="trois" id="trois" aria-labelledby="h-trois">
+    <div class="wrap">
+      <p class="kicker" data-reveal>Tout est déjà là. Sauf le code.</p>
+      <h2 id="h-trois" data-reveal>Mais j'ai remarqué 3 choses.</h2>
+      <ol>
+        <li data-reveal><div><b>Celui qui vient de ta bio voit tes guides, et n'en reçoit aucun.</b><span>La plus coûteuse. Je te la montre, je te la simule, on la chiffre.</span></div></li>
+        <li data-reveal data-delay="1"><div><b>Ton accueil n'a qu'une porte : l'appel.</b><span>Courte, plus bas.</span></div></li>
+        <li data-reveal data-delay="2"><div><b>Ce qui arrive après l'e-mail.</b><span>Celle-là, je te la garde pour l'appel.</span></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- SCÈNE : 3 serrures -->
+  <section class="scene" id="scene" aria-labelledby="h-scene">
+    <div class="wrap">
+      <p class="kicker" data-reveal>Chose 1 · le chemin depuis ta bio</p>
+      <h2 id="h-scene" data-reveal>Trois serrures entre ton profil et ton guide.</h2>
+      <p class="legend" data-reveal>Ouvre-les une par une. Chacune est une étape réelle, relevée le 9 décembre 2026.</p>
+      <div class="locks">
+        <div class="lock" data-lock>
+          <button type="button" class="lock-head" aria-expanded="false" aria-controls="l1">
+            <img class="dial" src="img/roue.jpg" alt="" width="44" height="44">
+            <span><small>Serrure 1</small><h3>Ta bio promet un test</h3></span>
+          </button>
+          <div class="lock-body" id="l1">
+            <p class="quote">⬇️ I Quel investisseur est-tu vraiment ?</p>
+            <p>La flèche pointe vers le seul lien visible : <b>romainfargeot.com/ressources</b>. Ton quiz, lui, est rangé derrière « et 2 de plus ».</p>
+            <span class="src">Source : <a href="https://www.instagram.com/romain.financemc/">ta bio Instagram</a>, 37 168 abonnés, relevée le 09/12/2026</span>
+          </div>
+        </div>
+        <div class="lock" data-lock>
+          <button type="button" class="lock-head" aria-expanded="false" aria-controls="l2">
+            <img class="dial" src="img/roue.jpg" alt="" width="44" height="44">
+            <span><small>Serrure 2</small><h3>La vitrine se regarde, elle ne s'ouvre pas</h3></span>
+          </button>
+          <div class="lock-body" id="l2">
+            <p>Seize couvertures : le PEA, la méthode, les 15 ETF… Aucune n'est cliquable, aucune n'affiche son mot-clé. Ton propre code le dit :</p>
+            <p class="quote">« Sans mot-clé : la vitrine de toutes les ressources (titres seulement, les mots-clés restent dans les vidéos). »</p>
+            <span class="src">Source : <a href="https://www.romainfargeot.com/ressources/">ta page Ressources</a> et son script, relevés le 09/12/2026</span>
+          </div>
+        </div>
+        <div class="lock" data-lock>
+          <button type="button" class="lock-head" aria-expanded="false" aria-controls="l3">
+            <img class="dial" src="img/roue.jpg" alt="" width="44" height="44">
+            <span><small>Serrure 3</small><h3>Et même avec un code…</h3></span>
+          </button>
+          <div class="lock-body" id="l3">
+            <p>Ton post TREND du 11 septembre a fait 450 commentaires. Tape TREND sur ta page :</p>
+            <p class="quote err">Mot-clé pas encore reconnu : vérifie l'orthographe.</p>
+            <p>Pareil pour BOURSE. Le guide existe pourtant : il répond à MEGATRENDS ou TENDANCES, pas à TREND.</p>
+            <span class="src">Source : <a href="https://www.romainfargeot.com/ressources/">ta page Ressources</a> et son catalogue, testés le 09/12/2026 · <a href="https://www.instagram.com/p/DdJzmqNsDk8/">post du 11/09</a></span>
+          </div>
+        </div>
+      </div>
+      <p class="progress" id="progress" aria-live="polite">Ouvre les trois serrures pour lire la suite.</p>
+    </div>
+  </section>
+
+  <div class="suite" id="suite">
+  <!-- RÉCIT -->
+  <section class="recit" id="recit" aria-labelledby="h-recit">
+    <div class="wrap">
+      <h2 id="h-recit" data-reveal>Ta page capte très bien ceux qui ont le code. Les autres repartent.</h2>
+      <div class="duo">
+        <article data-reveal>
+          <h3>Ce que vit ton visiteur</h3>
+          <p>Il est tombé sur toi par une story, un ami, la page Explorer. Il lit « Quel investisseur es-tu vraiment ? », il touche le lien. Il voit le guide du PEA, celui qu'il cherchait depuis des mois. Il clique dessus. Rien. On lui demande un mot-clé qu'il n'a pas. Il ne va pas fouiller 538 publications pour le trouver.</p>
+        </article>
+        <article data-reveal data-delay="1">
+          <h3>Ce que ça te coûte</h3>
+          <p>Celui qui commente MÉTHODE sous un reel reçoit son guide. Celui qui arrive par ton profil, le plus curieux de tous, ne laisse rien. Pas d'e-mail, pas de « e-mails pédagogiques », pas de Pascal ni de Jean-Pierre sur ta page merci. Ta plus grosse porte, la bio, ne prend aucune adresse à qui n'a pas le code.</p>
+        </article>
+      </div>
+      <blockquote class="perso" data-reveal>
+        C'est trop dommage, Romain. Ces gens-là ont déjà fait le plus dur : ils sont venus jusqu'à toi. Certains auraient lu le guide du PEA le soir même. D'autres auraient réservé l'appel dans trois mois, après tes e-mails.
+        <footer>Alexis</footer>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- MAQUETTE -->
+  <section class="maq" id="maquette" aria-labelledby="h-maq">
+    <div class="wrap">
+      <p class="kicker" data-reveal>La pièce corrigée</p>
+      <h2 id="h-maq" data-reveal>Ta page Ressources, avec la vitrine ouverte.</h2>
+      <div class="toggle" role="group" aria-label="Choisir la version de la page">
+        <button type="button" aria-pressed="true" data-set="ajd">Aujourd'hui</button>
+        <button type="button" aria-pressed="false" data-set="avec">Avec la vitrine ouverte</button>
+      </div>
+      <div class="maq-grid" id="maq" data-view="ajd">
+        <div class="phone">
+          <div class="screen" aria-live="polite">
+            <div class="bar">CALL TO INVEST <span>Ressources</span></div>
+            <div class="scr v-ajd" data-only="ajd">
+              <p class="small">🎁 RESSOURCES OFFERTES</p>
+              <h4>Récupère ta <mark>ressource gratuite</mark></h4>
+              <p class="small"><span class="num">1</span>Entre celui indiqué dans ma vidéo ou mon post.</p>
+              <div class="fld err">TREND</div>
+              <p class="small" style="color:var(--alert)">Mot-clé pas encore reconnu : vérifie l'orthographe.</p>
+              <div class="fld">Ton prénom</div>
+              <div class="fld">prenom@exemple.com</div>
+              <div class="cta-mini">Recevoir ma ressource</div>
+              <p class="small"><span class="num">2</span>16 ressources, une par mot-clé :</p>
+              <div class="covers">
+                <div class="cov"><i>Guide</i>Le PEA</div><div class="cov"><i>Guide</i>La méthode</div><div class="cov"><i>Liste</i>Les 15 ETF</div>
+                <div class="cov"><i>Guide</i>Le PER</div><div class="cov"><i>Guide</i>Assurance vie</div><div class="cov"><i>Guide</i>200 € par mois</div>
+              </div>
+            </div>
+            <div class="scr v-avec" data-only="avec">
+              <p class="small">TU AS VU MA BIO ? COMMENCE ICI</p>
+              <h4><span class="num">1</span>Quel investisseur es-tu ? <mark>Choisis ton guide.</mark></h4>
+              <p class="small"><span class="num">2</span>Par où tu veux commencer :</p>
+              <div class="chips"><span class="chip on">Je débute</span><span class="chip">J'ai déjà un PEA</span><span class="chip">Je prépare ma retraite</span></div>
+              <div class="covers">
+                <div class="cov pick"><i>Guide</i>200 € par mois</div><div class="cov pick"><i>Guide</i>9 ETF pour démarrer</div><div class="cov pick"><i>Guide</i>5 min par mois</div>
+              </div>
+              <div class="fld" style="margin-top:10px">Ton prénom</div>
+              <div class="fld">prenom@exemple.com</div>
+              <div class="cta-mini">Recevoir mon guide</div>
+              <p class="small"><span class="num">3</span>Tu as un mot-clé de ma vidéo ? <u>Tape-le ici</u>.</p>
+              <div class="fld">TREND <span style="color:var(--ok)">✓ Les mégatendances</span></div>
+              <p class="small"><span class="num">4</span>Ou passe le test « Quel investisseur es-tu ? » (3 minutes).</p>
+            </div>
+          </div>
+        </div>
+        <div>
+          <ul class="notes" data-only="ajd">
+            <li><b>1 · Le code d'abord.</b> Sans mot-clé, la page ne peut rien te donner.</li>
+            <li><b>2 · La vitrine.</b> Seize guides en photo, aucun à prendre.</li>
+          </ul>
+          <ul class="notes" data-only="avec">
+            <li><b>1 · Une promesse qui répond à ta bio.</b> Celui qui vient du profil se sent attendu.</li>
+            <li><b>2 · Le guide se choisit en un clic,</b> selon où il en est. Plus besoin de code.</li>
+            <li><b>3 · Le mot-clé reste,</b> en raccourci, pour ceux qui viennent d'un post. TREND et BOURSE compris.</li>
+            <li><b>4 · Le test garde sa place,</b> comme seconde porte, au lieu d'être caché dans « et 2 de plus ».</li>
+          </ul>
+          <p class="sim-note">Simulation : je montre le quoi. Les textes, l'ordre des guides et les mots exacts, on les écrit ensemble.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIMULATEUR -->
+  <section class="sim" id="calcul" aria-labelledby="h-sim">
+    <div class="wrap">
+      <p class="kicker" data-reveal>Fais le calcul avec moi</p>
+      <h2 id="h-sim" data-reveal>Combien d'adresses restent devant la vitre ?</h2>
+      <p data-reveal>Je ne connais pas tes vrais chiffres, alors j'ai fait une estimation prudente. Bouge les curseurs avec les tiens. Je compte en e-mails et en appels : ton prix n'est pas affiché, je n'en invente pas.</p>
+      <div class="sliders">
+        <div class="sl">
+          <label for="s-v">Visiteurs sans mot-clé, par mois <output id="o-v" for="s-v">600</output></label>
+          <input type="range" id="s-v" min="100" max="3000" step="50" value="600">
+          <small>Mon estimation : environ 1,6 % de tes 37 168 abonnés touchent le lien sans venir d'un post précis.</small>
+        </div>
+        <div class="sl">
+          <label for="s-t">Part qui laisse son e-mail, avec la vitrine ouverte <output id="o-t" for="s-t">25 %</output></label>
+          <input type="range" id="s-t" min="5" max="45" step="1" value="25">
+          <small>Mon estimation, prudente. Aujourd'hui, sans code, cette part est de 0 %.</small>
+        </div>
+        <div class="sl">
+          <label for="s-a">Inscrits qui réservent l'appel dans les 3 mois <output id="o-a" for="s-a">2 %</output></label>
+          <input type="range" id="s-a" min="0.5" max="6" step="0.5" value="2">
+          <small>Hypothèse, après quelques semaines de tes e-mails.</small>
+        </div>
+      </div>
+      <div class="res" aria-live="polite">
+        <div class="box"><p>Aujourd'hui, par mois</p><strong id="r-ajd">0 e-mail</strong><p>Pas de code, pas d'adresse.</p></div>
+        <div class="box"><p>Avec la vitrine ouverte, par mois</p><strong id="r-mois">150 e-mails</strong><p id="r-mois-a">soit 3 appels</p></div>
+        <div class="box big"><p>Ce qui reste devant la vitre, sur un an</p><strong id="r-an">1 800 e-mails</strong><p id="r-an-a">et 36 appels découverte</p></div>
+      </div>
+      <div class="res-wheel"><img id="sim-wheel" src="img/roue.jpg" alt="" width="56" height="56"><p id="r-phrase" style="margin:0">De quoi remplir ta liste plus vite que ton PEA.</p></div>
+      <p class="warn">Ces chiffres sont des estimations : ajuste-les avec les tiens. Une projection, pas une promesse.</p>
+    </div>
+  </section>
+
+  <!-- CHOSE 2 -->
+  <section class="chose2" id="chose2" aria-labelledby="h-c2">
+    <div class="wrap">
+      <p class="kicker" data-reveal>Chose 2 · ton accueil</p>
+      <h2 id="h-c2" data-reveal>Une seule porte sur ton accueil : l'appel de 30 à 45 minutes.</h2>
+      <div class="porte" data-reveal>
+        <span class="one">Réserver mon appel</span><span class="one">Réserver mon appel découverte</span><span class="one">Je réserve mon appel découverte</span><span class="no">Newsletter : absente</span><span class="no">Ressources : absentes</span>
+      </div>
+      <p data-reveal>Ce que vit ton visiteur : il aime ce qu'il lit, mais parler de son argent à un inconnu, pas encore. Il cherche une porte plus douce. Il n'y en a pas. Ta newsletter existe pourtant, je ne l'ai trouvée qu'en pied de page de ta page Méthode.</p>
+      <p data-reveal>Ce que ça te coûte : les tièdes de ton site repartent sans adresse. Ce sont souvent les élèves de dans six mois.</p>
+      <span class="src">Source : tous les liens de <a href="https://www.romainfargeot.com/">ton accueil</a> et de <a href="https://www.romainfargeot.com/newsletter">ta page newsletter</a>, relevés le 09/12/2026</span>
+    </div>
+  </section>
+
+  <!-- CADENAS -->
+  <section class="cadenas" id="cadenas" aria-labelledby="h-cad">
+    <div class="wrap">
+      <p class="kicker" data-reveal>Chose 3</p>
+      <h2 id="h-cad" data-reveal>Il y a un autre point, qui n'est même pas dans le calcul.</h2>
+      <div class="lockcard" data-reveal>
+        <h3>Ce qui arrive après l'e-mail</h3>
+        <div class="bars" aria-hidden="true"><span></span><span></span><span></span></div>
+        <p class="padlock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2" fill="#14171c"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="#14171c" stroke-width="2"/></svg>Celui-là, je te le montre en direct.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- POSSIBILITÉS -->
+  <section class="poss" id="possibilites" aria-labelledby="h-poss">
+    <div class="wrap">
+      <h2 id="h-poss" data-reveal>Trois possibilités. Aucune n'est mauvaise.</h2>
+      <div class="opts">
+        <article class="opt" data-reveal><p class="tag">1 · Tu ne fais rien</p><h3>Le coffre reste plein</h3><p>Tes posts continuent de capter ceux qui ont le code. Ceux qui viennent du profil continuent de repartir, chaque mois, sans bruit.</p></article>
+        <article class="opt" data-reveal data-delay="1"><p class="tag">2 · Tu le fais seul</p><h3>Franchement, tu peux</h3><p>Tu as construit ce site, tu sais coder un catalogue. Mais trouver la promesse qui répond à ta bio et les bons mots par profil, c'est un autre métier.</p></article>
+        <article class="opt reco" data-reveal data-delay="2"><p class="tag">3 · On le fait ensemble</p><h3>Tu expliques la bourse. Je trouve les mots.</h3><p>Je réécris ton lien en bio et ta page Ressources, puis la newsletter pour ceux qui mettent du temps à passer à l'action, jusqu'à l'appel. Tu gardes ta voix, ta méthode, tes guides.</p></article>
+      </div>
+      <p class="projection" data-reveal>Dans un mois, un dimanche soir, quelqu'un tombe sur ton profil par hasard. Il touche le lien, clique sur « Je débute », reçoit ton guide des 200 € par mois. Il ne te connaissait pas à 21 h. À 21 h 04, il est dans ta liste.</p>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta" id="cta" aria-labelledby="h-cta">
+    <div class="wrap">
+      <h2 id="h-cta" data-reveal>Romain, on en parle 20 minutes ?</h2>
+      <p data-reveal>J'ai pris le temps de regarder parce que ton contenu est rare : un ex-banquier privé qui explique sans vendre de produit maison, ça ne court pas les rues. Il ne manque que le code.</p>
+      <p class="btn" data-reveal>
+        <img src="img/roue.jpg" alt="" width="26" height="26">
+        Réponds simplement à mon message
+      </p>
+      <p class="ps" data-reveal><strong>P.S.</strong> Même si on ne travaille pas ensemble : ajoute TREND et BOURSE à ton catalogue. Ton post TREND a fait 450 commentaires, et aujourd'hui ceux qui tapent ce mot sur ta page lisent « vérifie l'orthographe ». Deux lignes, et cette serrure-là s'ouvre.</p>
+      <p class="signature" data-reveal>Alexis</p>
+      <p class="sig-line" data-reveal>Copywriter formé à l'Académie de Copywriting. Avant ça, conseiller bancaire à La Poste. La banque, on la connaît tous les deux de l'intérieur.</p>
+    </div>
+  </section>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    Page préparée par Alexis pour Romain Fargeot (Call to Invest). Ce n'est pas son site officiel.<br>
+    Constats relevés le 09/12/2026 · Les chiffres du simulateur sont des estimations · Aucun résultat garanti.<br>
+    Tout investissement comporte un risque de perte en capital.<br>
+    Photo du coffre : Jason Dent, <a href="https://unsplash.com/fr/photos/roue-verrouillable-de-porte-de-coffre-de-banque-en-acier-3wPJxh-piRw">Unsplash</a> (Licence Unsplash).
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+  root.classList.add('js');
+  if(!reduce.matches) root.classList.add('motion');
+
+  /* Intro : tourner la roue */
+  var intro=document.getElementById('intro'), h1=document.getElementById('h-hero');
+  var heroWheel=document.getElementById('hero-wheel');
+  function closeIntro(animated){
+    if(!root.classList.contains('intro-on')) return;
+    function done(){root.classList.remove('intro-on');intro.setAttribute('hidden','');h1.focus({preventScroll:true});if(heroWheel&&!reduce.matches)heroWheel.style.transform='rotate(-120deg)';}
+    if(animated){intro.classList.add('opening');setTimeout(done,850);}else{done();}
+  }
+  if(!reduce.matches){root.classList.add('intro-on');document.getElementById('turn').focus();}
+  document.getElementById('turn').addEventListener('click',function(){closeIntro(true);});
+  document.getElementById('skip-intro').addEventListener('click',function(e){e.preventDefault();closeIntro(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeIntro(false);});
+
+  /* Révélation */
+  var els=document.querySelectorAll('[data-reveal]');
+  if(!('IntersectionObserver' in window)||reduce.matches){els.forEach(function(el){el.classList.add('is-in');});}
+  else{var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -10% 0px',threshold:.12});els.forEach(function(el){io.observe(el);});}
+
+  /* Scène : 3 serrures */
+  var locks=[].slice.call(document.querySelectorAll('[data-lock]'));
+  var suite=document.getElementById('suite'), progress=document.getElementById('progress');
+  suite.classList.add('locked');
+  function upd(){
+    var n=locks.filter(function(l){return l.dataset.seen;}).length;
+    if(n<locks.length){progress.innerHTML='Serrures ouvertes : <b>'+n+' / 3</b>. La suite s’ouvre avec la dernière.';return;}
+    progress.innerHTML='Trois serrures ouvertes. Toi, tu avais le code. Ton visiteur, non. <a href="#recit">Lire la suite ↓</a>';
+    suite.classList.remove('locked');
+  }
+  locks.forEach(function(l){
+    var b=l.querySelector('.lock-head');
+    b.addEventListener('click',function(){var open=!l.classList.contains('is-open');l.classList.toggle('is-open',open);b.setAttribute('aria-expanded',open);l.dataset.seen='1';upd();});
+  });
+  upd();
+
+  /* Maquette : bascule */
+  var maq=document.getElementById('maq');
+  document.querySelectorAll('.toggle button').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      maq.setAttribute('data-view',btn.dataset.set);
+      document.querySelectorAll('.toggle button').forEach(function(b){b.setAttribute('aria-pressed',b===btn);});
+    });
+  });
+
+  /* Simulateur */
+  var nf=new Intl.NumberFormat('fr-FR',{maximumFractionDigits:1});
+  function fmt(n){return nf.format(n).replace(/ | /g,' ');}
+  var sv=document.getElementById('s-v'), st=document.getElementById('s-t'), sa=document.getElementById('s-a');
+  var wheel=document.getElementById('sim-wheel');
+  function calc(){
+    var v=+sv.value, t=+st.value/100, a=+sa.value/100;
+    var mails=Math.round(v*t), appels=mails*a, an=mails*12, appelsAn=Math.round(appels*12);
+    document.getElementById('o-v').textContent=fmt(v);
+    document.getElementById('o-t').textContent=fmt(+st.value)+' %';
+    document.getElementById('o-a').textContent=fmt(+sa.value)+' %';
+    document.getElementById('r-mois').textContent=fmt(mails)+(mails>1?' e-mails':' e-mail');
+    document.getElementById('r-mois-a').textContent='soit '+fmt(Math.round(appels*10)/10)+' appel'+(appels>=2?'s':'')+' par mois';
+    document.getElementById('r-an').textContent=fmt(an)+' e-mails';
+    document.getElementById('r-an-a').textContent='et '+fmt(appelsAn)+' appel'+(appelsAn>1?'s':'')+' découverte';
+    document.getElementById('r-phrase').textContent= an>=5000 ? 'Plus d’adresses en un an que de lignes dans ton Hub Financier.' : 'De quoi remplir ta liste plus vite que ton PEA.';
+    if(!reduce.matches) wheel.style.transform='rotate('+(-mails*0.6)+'deg)';
+  }
+  [sv,st,sa].forEach(function(s){s.addEventListener('input',calc);});
+  calc();
+})();
+</script>
+</body>
+</html>

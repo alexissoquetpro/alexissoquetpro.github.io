@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Etienne, il manque la sauce</title>
+<meta name="description" content="Cinq bouchées de La Machine à Mixer : où la sauce est déjà là, et les trois endroits où elle reste à côté de l'assiette.">
+<meta property="og:title" content="Etienne, il manque la sauce">
+<meta property="og:description" content="Cinq bouchées de La Machine à Mixer, relevées le 25 novembre et revues le 14 décembre 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Extra+Condensed:wght@600;800&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FBF6EC; --counter:#F1E6D2; --ink:#2A1A12; --muted:#5E4B3E; --line:#D9C7AC;
+  --red:#B5302C; --red-dark:#8E2420; --blue:#2D3F8C;
+  --gravy:#6A3518; --gravy-hi:#8C4A24; --fry:#E5AE45; --fry-dark:#C88A26; --curd:#F7F1DF;
+  --font-title:"Fira Sans Extra Condensed", "Arial Narrow", sans-serif;
+  --font-body:"Quicksand", system-ui, sans-serif;
+  --maxw:1080px; --gutter:20px; --ease:cubic-bezier(.2,.7,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:500 17px/1.6 var(--font-body);overflow-x:hidden}
+img,svg{max-width:100%;display:block}
+h1,h2,h3{font-family:var(--font-title);font-weight:800;line-height:1.05;margin:0 0 .45em;text-wrap:balance;letter-spacing:.005em}
+p{margin:0 0 1em}
+a{color:inherit}
+q{quotes:"« " " »" "« " " »"}
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 var(--gutter)}
+section{padding:56px 0}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+button{font:inherit;cursor:pointer}
+.src{display:inline-flex;align-items:center;min-height:44px;margin-right:14px;font-size:.9em;font-weight:700;color:var(--red-dark);text-underline-offset:3px}
+
+/* Arrivées au scroll */
+.js.motion [data-in]{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.js.motion [data-in].in{opacity:1;transform:none}
+.js.motion [data-in][data-d="1"]{transition-delay:.12s}
+.js.motion [data-in][data-d="2"]{transition-delay:.24s}
+.locked .gated{display:none}
+
+/* ---------- Bandeau ---------- */
+.top{background:var(--red);color:#fff}
+.top .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 16px;min-height:52px}
+.top p{margin:0;font:600 1rem/1.3 var(--font-title);letter-spacing:.08em;text-transform:uppercase}
+.top a{color:#fff;font-weight:700;min-height:44px;display:inline-flex;align-items:center}
+
+/* ---------- Hero + scène ---------- */
+.hero{padding-top:40px;background:
+  repeating-linear-gradient(90deg, transparent 0 46px, rgba(181,48,44,.05) 46px 48px), var(--paper)}
+.kicker{font:600 1rem/1.2 var(--font-title);letter-spacing:.12em;text-transform:uppercase;color:var(--red-dark);margin-bottom:.6em}
+.hero h1{font-size:clamp(2.6rem,9vw,5.2rem);color:var(--ink)}
+.hero h1 em{font-style:normal;color:var(--red)}
+.lead{font-size:1.08rem;max-width:40em}
+.lead q{font-weight:700}
+.how{font:800 1.35rem/1.2 var(--font-title);color:var(--blue);margin:.4em 0 .8em}
+.how span{color:var(--ink)}
+
+.scene{position:relative;max-width:700px;margin:0 auto;aspect-ratio:640/420}
+.scene svg.plate{width:100%;height:100%}
+.pt{position:absolute;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;
+  border:3px solid #fff;background:var(--blue);color:#fff;font:800 1.35rem/1 var(--font-title);
+  box-shadow:0 3px 0 var(--ink),0 0 0 4px rgba(45,63,140,.25);display:grid;place-items:center;transition:transform .25s var(--ease),background .25s}
+.pt:hover{transform:translate(-50%,-50%) scale(1.08)}
+.pt.on{background:var(--paper);color:var(--ink);border-color:var(--ink);box-shadow:0 2px 0 var(--ink)}
+.pt.on[data-s="nappe"]{background:var(--gravy);color:#fff;border-color:#fff}
+.pt.on[data-s="cote"]{background:#fff;color:var(--red-dark);border-color:var(--red)}
+.pt.on[data-s="muet"]{background:var(--curd);color:var(--ink);border-color:var(--muted)}
+.js .drop{opacity:0}
+.js .drop.on{opacity:1}
+.js.motion .drop{transform:translateY(-46px);transform-box:fill-box;transition:opacity .25s ease,transform .55s cubic-bezier(.5,0,.6,1.4)}
+.js.motion .drop.on{transform:none}
+.nojs-hide{display:none}
+.js .nojs-hide{display:block}
+.counter{text-align:center;font:800 1.2rem/1 var(--font-title);margin:12px 0 4px;letter-spacing:.04em}
+.legend{text-align:center;font-size:.9rem;color:var(--muted);margin:0 auto 18px;max-width:46em}
+.legend b{color:var(--ink)}
+
+.stops{list-style:none;margin:0 auto;padding:0;display:grid;gap:8px;max-width:820px}
+.stop{background:#fff;border:2px solid var(--line);border-radius:6px;padding:10px 14px;display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:baseline}
+.stop .n{font:800 1.4rem/1 var(--font-title);color:var(--blue)}
+.stop h3{font-size:1.2rem;margin:0}
+.stop p{grid-column:2;margin:0;font-size:.95rem}
+.tag{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:20px;font:700 .72rem/1.6 var(--font-body);text-transform:uppercase;letter-spacing:.06em;vertical-align:middle}
+.tag.nappe{background:var(--gravy);color:#fff}
+.tag.cote{background:#fff;color:var(--red-dark);border:2px solid var(--red)}
+.tag.muet{background:var(--curd);color:var(--ink);border:2px solid var(--muted)}
+.js .stop .tag,.js .stop p{display:none}
+.js .stop.on .tag{display:inline-block}
+.js .stop.on p{display:block}
+.js .stop{opacity:.55}
+.js .stop.on{opacity:1;border-color:var(--ink)}
+.unlock{max-width:820px;margin:18px auto 0;background:var(--ink);color:var(--paper);border-radius:6px;padding:20px 22px}
+.js .unlock[hidden]{display:none}
+.unlock .big{font:800 1.5rem/1.2 var(--font-title);margin:0 0 .3em}
+.unlock a{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;margin-top:6px;background:var(--red);color:#fff;font-weight:700;text-decoration:none;border-radius:4px}
+
+/* ---------- Forces ---------- */
+.forces{background:var(--counter)}
+.f-list{display:grid;gap:22px}
+.f-item q{display:block;font:800 1.6rem/1.1 var(--font-title);color:var(--gravy);margin-bottom:.3em;quotes:"« " " »"}
+.f-item p{margin:0}
+
+/* ---------- Soucis ---------- */
+.souci{border-top:6px solid var(--red)}
+.souci.alt{background:#fff}
+.grid2{display:grid;gap:28px;align-items:center}
+.stamp{display:inline-flex;align-items:center;gap:8px;font:800 1rem/1 var(--font-title);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.8em}
+.stamp i{width:16px;height:16px;border-radius:50%;display:inline-block}
+.stamp.cote{color:var(--red-dark)}.stamp.cote i{border:3px solid var(--red)}
+.stamp.muet{color:var(--muted)}.stamp.muet i{background:var(--curd);border:3px solid var(--muted)}
+.souci h2{font-size:clamp(2rem,6vw,3.1rem)}
+.lab{font:800 .95rem/1 var(--font-title);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:1.2em 0 .4em}
+.quote q{font-weight:700}
+.cost{font-weight:700;border-left:5px solid var(--red);padding-left:14px}
+.change{background:var(--counter);padding:14px 16px;border-radius:6px}
+.change .lab{margin-top:0}
+.lock{display:flex;align-items:center;gap:14px;margin-top:16px;color:var(--muted);font-size:.95rem}
+.lock .bars{display:grid;gap:6px;width:110px;filter:blur(3px)}
+.lock .bars span{display:block;height:8px;background:var(--line);border-radius:4px}
+.lock .bars span+span{width:70%}
+
+/* visuels des soucis */
+.card{background:#fff;border:2px solid var(--ink);border-radius:8px;padding:18px;box-shadow:6px 6px 0 var(--counter)}
+.reel{max-width:300px;margin:0 auto}
+.reel .screen{background:var(--ink);color:var(--paper);border-radius:14px;padding:18px;aspect-ratio:9/12;display:flex;flex-direction:column;justify-content:flex-end}
+.reel .views{font:800 2.6rem/1 var(--font-title)}
+.reel .cap{font-size:.85rem;opacity:.85;margin:.4em 0 0}
+.reel .then{margin:12px 0 0;text-align:center;font:800 1.1rem/1.2 var(--font-title);color:var(--red-dark)}
+.price{max-width:340px;margin:0 auto;text-align:center}
+.price .box{position:relative;display:inline-block;background:var(--counter);border:2px solid var(--ink);border-radius:6px;padding:30px 52px 18px 26px;font:800 1.2rem/1.1 var(--font-title)}
+.price .badge{position:absolute;right:-22px;top:-22px;width:64px;height:64px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font:800 1.2rem/1 var(--font-title)}
+.price .p{font:800 2.8rem/1 var(--font-title);margin:16px 0 4px}
+.price .miss{font-size:.9rem;color:var(--muted);margin:10px 0 0}
+.price .miss s{color:var(--red-dark)}
+.curds{max-width:340px;margin:0 auto}
+.curds ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.curds li{background:var(--curd);border:2px solid var(--line);border-radius:30px 26px 34px 22px;padding:10px 16px;font-size:.92rem}
+.curds li.loud{border-color:var(--gravy);background:#fff}
+.curds .where{display:block;font:800 .8rem/1.4 var(--font-title);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.lt{max-width:340px;margin:0 auto;text-align:center}
+.lt .head{font:800 1.15rem/1 var(--font-title);margin:0 0 4px}
+.lt .sub{font:800 .8rem/1.4 var(--font-title);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:10px 0 6px}
+.lt ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.lt li{background:var(--counter);border:2px solid var(--ink);border-radius:30px;padding:9px 14px;font-weight:700;font-size:.92rem}
+.lt li.gap{background:transparent;border:2px dashed var(--red);color:var(--red-dark)}
+
+/* ---------- Aperçu ---------- */
+.apercu{background:var(--counter)}
+.ap-grid{display:grid;gap:24px;align-items:center}
+.inbox{background:#fff;border:2px solid var(--ink);border-radius:8px;max-width:460px;margin:0 auto;overflow:hidden}
+.inbox .h{background:var(--red);color:#fff;font:800 1rem/1 var(--font-title);letter-spacing:.08em;text-transform:uppercase;padding:12px 16px}
+.inbox .row{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;padding:12px 16px;border-top:1px solid var(--line)}
+.inbox .from{font-weight:700;font-size:.85rem}
+.inbox .j{grid-row:span 2;font:800 1rem/1 var(--font-title);color:var(--blue);align-self:center}
+.inbox .flou{display:block;height:9px;border-radius:5px;background:var(--line);filter:blur(3px);width:80%}
+.inbox .row:nth-child(odd) .flou{width:62%}
+
+/* ---------- Fin ---------- */
+.fin{background:var(--ink);color:var(--paper);text-align:center}
+.fin h2{font-size:clamp(2.2rem,7vw,3.6rem)}
+.fin .mini{width:150px;margin:0 auto 18px}
+.sign{font:800 2.2rem/1 var(--font-title);color:var(--fry);margin-top:20px}
+footer{padding:26px 0;font-size:.82rem;color:var(--muted);border-top:1px solid var(--line)}
+
+@media (min-width:720px){
+  body{font-size:18px}
+  section{padding:88px 0}
+  .f-list{grid-template-columns:repeat(2,1fr);gap:48px}
+  .grid2{grid-template-columns:1.25fr 1fr;gap:56px}
+  .souci.alt .grid2>.visual{order:-1}
+  .souci.alt .grid2{grid-template-columns:1fr 1.25fr}
+  .ap-grid{grid-template-columns:1fr 1fr}
+  .stops{grid-template-columns:1fr 1fr}
+  .stops .stop:last-child{grid-column:1/-1}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <p>Pour Etienne Tremblay</p>
+    <a href="https://www.lamachineamixer.com/" target="_blank" rel="noopener">lamachineamixer.com</a>
+  </div>
+</header>
+
+<main>
+  <!-- 1. HERO + SCÈNE -->
+  <section class="hero" aria-labelledby="h-hero">
+    <div class="wrap">
+      <p class="kicker">Relevé le 25/11, revu le 14/12/2026</p>
+      <h1 id="h-hero">Etienne, il manque <em>la sauce.</em></h1>
+      <p class="lead">Votre plugin s'appelle The Poutinizer. Alors parlons poutine. Vos frites croustillent : <q>Comment rouler un fil</q>, 8&nbsp;000 vues. Mais la sauce reste parfois à côté de l'assiette.</p>
+      <p class="how nojs-hide">Piquez les 5 bouchées. <span>La suite s'ouvre ensuite.</span></p>
+
+      <div class="scene">
+        <svg class="plate" viewBox="0 0 640 420" role="img" aria-label="Une barquette de poutine vue de dessus, sur un comptoir. Cinq bouchées numérotées, chacune une étape de La Machine à Mixer.">
+          <!-- comptoir -->
+          <rect x="0" y="0" width="640" height="420" rx="14" fill="#F1E6D2"/>
+          <g stroke="#E3D3B8" stroke-width="2"><path d="M0 70 H640"/><path d="M0 350 H640"/></g>
+          <!-- serviette -->
+          <rect x="520" y="70" width="96" height="200" rx="4" fill="#fff" stroke="#D9C7AC" stroke-width="2" transform="rotate(4 568 170)"/>
+          <!-- fourchette en bois -->
+          <g transform="rotate(8 568 170)">
+            <rect x="562" y="120" width="12" height="130" rx="6" fill="#D7B07A"/>
+            <path d="M556 92 h24 v34 h-24 z" fill="#D7B07A"/>
+            <path d="M562 92 v-22 M568 92 v-22 M574 92 v-22" stroke="#D7B07A" stroke-width="5" stroke-linecap="round"/>
+          </g>
+          <!-- barquette -->
+          <rect x="150" y="48" width="340" height="324" rx="22" fill="#B5302C"/>
+          <rect x="164" y="62" width="312" height="296" rx="14" fill="#F7EEDB"/>
+          <!-- frites -->
+          <g fill="#E5AE45" stroke="#C88A26" stroke-width="2">
+            <rect x="180" y="92" width="120" height="16" rx="6" transform="rotate(-14 240 100)"/>
+            <rect x="300" y="80" width="130" height="16" rx="6" transform="rotate(9 365 88)"/>
+            <rect x="190" y="160" width="110" height="16" rx="6" transform="rotate(22 245 168)"/>
+            <rect x="330" y="150" width="120" height="16" rx="6" transform="rotate(-18 390 158)"/>
+            <rect x="240" y="200" width="150" height="16" rx="6" transform="rotate(4 315 208)"/>
+            <rect x="180" y="250" width="120" height="16" rx="6" transform="rotate(-8 240 258)"/>
+            <rect x="320" y="250" width="130" height="16" rx="6" transform="rotate(14 385 258)"/>
+            <rect x="200" y="310" width="140" height="16" rx="6" transform="rotate(6 270 318)"/>
+            <rect x="330" y="318" width="120" height="16" rx="6" transform="rotate(-10 390 326)"/>
+            <rect x="260" y="120" width="120" height="16" rx="6" transform="rotate(-30 320 128)"/>
+            <rect x="200" y="280" width="100" height="16" rx="6" transform="rotate(40 250 288)"/>
+            <rect x="350" y="200" width="110" height="16" rx="6" transform="rotate(-40 405 208)"/>
+          </g>
+          <!-- un peu de sauce déjà là, au centre -->
+          <path d="M268 196 C276 176 330 172 352 186 C372 198 368 228 340 236 C312 244 262 230 268 196 Z" fill="#6A3518" opacity=".9"/>
+          <!-- grains de fromage -->
+          <g fill="#F7F1DF" stroke="#CDBB98" stroke-width="2">
+            <path d="M226 130 c6 -10 22 -8 24 4 c2 12 -14 18 -22 12 c-6 -4 -6 -10 -2 -16z"/>
+            <path d="M372 112 c8 -8 22 -2 22 8 c0 12 -16 16 -22 8 c-4 -4 -4 -12 0 -16z"/>
+            <path d="M300 156 c6 -8 20 -6 22 4 c2 10 -12 16 -20 10 c-6 -4 -6 -10 -2 -14z"/>
+            <path d="M206 214 c6 -10 22 -6 22 6 c0 10 -14 14 -20 8 c-4 -4 -6 -10 -2 -14z"/>
+            <path d="M404 222 c8 -8 22 -4 22 8 c0 10 -14 16 -22 8 c-4 -4 -4 -12 0 -16z"/>
+            <path d="M262 290 c6 -10 20 -8 22 4 c2 10 -12 16 -20 10 c-6 -4 -6 -10 -2 -14z"/>
+            <path d="M440 292 c6 -8 20 -6 22 4 c2 12 -14 16 -20 10 c-6 -4 -6 -10 -2 -14z"/>
+            <path d="M398 312 c6 -10 22 -8 22 4 c0 12 -14 16 -22 8 c-4 -4 -4 -8 0 -12z"/>
+            <path d="M330 270 c6 -8 18 -6 20 4 c2 10 -12 14 -18 8 c-6 -4 -6 -8 -2 -12z"/>
+          </g>
+          <!-- louches de sauce révélées au clic -->
+          <!-- 1 : à côté, sur le comptoir à gauche -->
+          <g class="drop" data-p="1">
+            <path d="M48 100 C56 76 112 74 126 96 C138 116 116 142 86 140 C58 138 42 120 48 100 Z" fill="#6A3518"/>
+            <path d="M66 98 c8 -8 22 -10 30 -4" stroke="#8C4A24" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <path d="M128 112 L178 122" stroke="#8E2420" stroke-width="3" stroke-dasharray="5 6" fill="none"/>
+          </g>
+          <!-- 2 : nappé -->
+          <g class="drop" data-p="2">
+            <path d="M372 96 C384 78 438 82 446 104 C454 128 424 146 396 140 C370 134 360 112 372 96 Z" fill="#6A3518"/>
+            <path d="M388 100 c8 -8 24 -8 32 -2" stroke="#8C4A24" stroke-width="4" fill="none" stroke-linecap="round"/>
+          </g>
+          <!-- 3 : nappé -->
+          <g class="drop" data-p="3">
+            <path d="M282 200 C292 180 348 180 360 200 C372 222 350 244 320 244 C292 244 272 222 282 200 Z" fill="#6A3518"/>
+            <path d="M298 202 c8 -8 26 -8 34 -2" stroke="#8C4A24" stroke-width="4" fill="none" stroke-linecap="round"/>
+          </g>
+          <!-- 4 : à côté, sur le comptoir à gauche, en bas -->
+          <g class="drop" data-p="4">
+            <path d="M40 300 C46 276 104 272 120 294 C134 314 112 342 80 340 C50 338 34 320 40 300 Z" fill="#6A3518"/>
+            <path d="M58 298 c8 -8 22 -10 30 -4" stroke="#8C4A24" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <path d="M122 308 L190 302" stroke="#8E2420" stroke-width="3" stroke-dasharray="5 6" fill="none"/>
+          </g>
+          <!-- 5 : grains muets -->
+          <g class="drop" data-p="5">
+            <circle cx="462" cy="262" r="22" fill="#fff" stroke="#5E4B3E" stroke-width="2"/>
+            <path d="M446 278 l-8 12 l16 -6" fill="#fff" stroke="#5E4B3E" stroke-width="2" stroke-linejoin="round"/>
+            <g fill="#5E4B3E"><circle cx="452" cy="262" r="3"/><circle cx="462" cy="262" r="3"/><circle cx="472" cy="262" r="3"/></g>
+          </g>
+          <text x="320" y="400" text-anchor="middle" font-family="Fira Sans Extra Condensed, sans-serif" font-weight="800" font-size="20" letter-spacing="3" fill="#8E2420">POUTINE MAISON</text>
+        </svg>
+        <button class="pt" type="button" data-p="1" data-s="cote" style="left:33%;top:26%" aria-label="Bouchée 1 : vos reels">1</button>
+        <button class="pt" type="button" data-p="2" data-s="nappe" style="left:64%;top:26%" aria-label="Bouchée 2 : EQ 101 et l'infolettre">2</button>
+        <button class="pt" type="button" data-p="3" data-s="nappe" style="left:50%;top:50%" aria-label="Bouchée 3 : votre accueil">3</button>
+        <button class="pt" type="button" data-p="4" data-s="cote" style="left:35%;top:73%" aria-label="Bouchée 4 : votre Linktree">4</button>
+        <button class="pt" type="button" data-p="5" data-s="muet" style="left:63%;top:73%" aria-label="Bouchée 5 : les mots de vos élèves">5</button>
+      </div>
+
+      <p class="counter nojs-hide" aria-live="polite"><span id="cnt">0</span> / 5 bouchées</p>
+      <p class="legend"><b>Nappé</b> : tout tient. <b>Sauce à côté</b> : elle existe, mais ailleurs. <b>Grains muets</b> : bon fromage, qui ne couine pas.</p>
+
+      <ol class="stops">
+        <li class="stop" data-p="1"><span class="n">1</span><h3>Vos reels <span class="tag cote">Sauce à côté</span></h3><p>8&nbsp;000 vues, puis rien vers la suite.</p></li>
+        <li class="stop" data-p="2"><span class="n">2</span><h3>EQ 101 et l'infolettre <span class="tag nappe">Nappé</span></h3><p>Une vraie formation, offerte.</p></li>
+        <li class="stop" data-p="3"><span class="n">3</span><h3>Votre accueil <span class="tag nappe">Nappé</span></h3><p>Parcours, prix, garantie, avis d'élèves : tout y est.</p></li>
+        <li class="stop" data-p="4"><span class="n">4</span><h3>Votre Linktree <span class="tag cote">Sauce à côté</span></h3><p>Six liens. Pas EQ 101.</p></li>
+        <li class="stop" data-p="5"><span class="n">5</span><h3>Les mots de vos élèves <span class="tag muet">Grains muets</span></h3><p>Ils parlent de vous, pas de leurs mixs.</p></li>
+      </ol>
+
+      <div class="unlock" id="unlock" hidden>
+        <p class="big">2 nappées, 2 sauces à côté, 1 grain muet.</p>
+        <p>La recette est bonne. Trois bouchées restent à lier.</p>
+        <a href="#forces">Voir les 3 bouchées</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. DÉJÀ NAPPÉ -->
+  <section class="forces gated" id="forces" aria-labelledby="h-forces">
+    <div class="wrap">
+      <h2 id="h-forces" data-in>D'abord, ce qui est déjà nappé.</h2>
+      <div class="f-list">
+        <div class="f-item" data-in>
+          <q>Les bases du mix, offertes.</q>
+          <p>EQ 101, deux guides, deux multipistes. Et pas de prince saoudien. <a class="src" href="https://www.lamachineamixer.com/pl/277862" target="_blank" rel="noopener">Votre page d'inscription</a></p>
+        </div>
+        <div class="f-item" data-in data-d="1">
+          <q>Du premier fader au master final.</q>
+          <p>Un parcours en 3 étapes, des prix écrits, 30 jours pour changer d'avis. Et des élèves qui racontent. <a class="src" href="https://www.lamachineamixer.com/" target="_blank" rel="noopener">Votre accueil</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="gated" id="soucis">
+    <!-- Bouchée 1 : vos reels -->
+    <section class="souci" id="b1" aria-labelledby="h-b1">
+      <div class="wrap grid2">
+        <div>
+          <p class="stamp cote" data-in><i aria-hidden="true"></i>Bouchée 1 · Sauce à côté</p>
+          <h2 id="h-b1" data-in>8&nbsp;000 vues. Et après&nbsp;?</h2>
+          <div data-in>
+            <p class="lab">Ce que j'ai vu</p>
+            <p class="quote"><q>La base de la base de la base. Comment rouler un fil.</q> Une ligne, cinq hashtags. Aucune invitation vers la suite.</p>
+            <a class="src" href="https://www.instagram.com/p/DgAnt1vOxGV/" target="_blank" rel="noopener">Le reel du 21/11</a><a class="src" href="https://linktr.ee/lamachineamixer" target="_blank" rel="noopener">Votre Linktree</a>
+          </div>
+          <p class="cost" data-in>On aime, on enregistre, on repart. Personne ne lui a dit qu'il existait 3 h 31 de formation offerte.</p>
+          <div class="change" data-in><p class="lab">Ce qui change</p>Chaque reel dit, en une ligne, où trouver EQ 101. Votre infolettre accompagne ensuite ceux qui mettent du temps à se décider.</div>
+          <div class="lock" data-in><span class="bars" aria-hidden="true"><span></span><span></span></span><span>Le comment, si vous voulez.</span></div>
+        </div>
+        <div class="visual" data-in>
+          <div class="reel" role="img" aria-label="Votre reel du 21 novembre : 8 000 vues, une ligne de légende, aucun renvoi vers EQ 101.">
+            <div class="screen" aria-hidden="true">
+              <span class="views">8 000 vues</span>
+              <p class="cap">Comment rouler un fil. #homestudio #mao…</p>
+            </div>
+            <p class="then" aria-hidden="true">vers EQ 101 : aucun chemin</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bouchée 4 : le Linktree -->
+    <section class="souci alt" id="b4" aria-labelledby="h-b4">
+      <div class="wrap grid2">
+        <div>
+          <p class="stamp cote" data-in><i aria-hidden="true"></i>Bouchée 4 · Sauce à côté</p>
+          <h2 id="h-b4" data-in>Six liens. Pas EQ 101.</h2>
+          <div data-in>
+            <p class="lab">Ce que j'ai vu</p>
+            <p class="quote">Votre bio dit <q>TOUS MES LIENS</q>. Le Linktree propose votre formation à Marseille, votre vidéo sur Ableton Live, The Poutinizer, vos vidéos récentes, votre service de mix et votre service de mastering. EQ 101, vos guides et vos multipistes offerts n'y sont pas. On ne les trouve que sur votre site. Relevé le 14/12/2026.</p>
+            <a class="src" href="https://linktr.ee/lamachineamixer" target="_blank" rel="noopener">Votre Linktree</a><a class="src" href="https://www.lamachineamixer.com/pl/277862" target="_blank" rel="noopener">Votre page EQ 101</a>
+          </div>
+          <p class="cost" data-in>Celui qui vous découvre n'a pas encore besoin d'un mix. Il cherche à apprendre. Il ne trouve rien de gratuit, et repart sans laisser d'adresse.</p>
+          <div class="change" data-in><p class="lab">Ce qui change</p>Le premier lien du Linktree ouvre EQ 101. Chaque reel qui tourne remplit votre infolettre.</div>
+          <div class="lock" data-in><span class="bars" aria-hidden="true"><span></span><span></span></span><span>Le comment, si vous voulez.</span></div>
+        </div>
+        <div class="visual" data-in>
+          <div class="lt card" role="img" aria-label="Votre Linktree le 14 décembre 2026 : six liens, et aucun vers EQ 101 ni vers vos guides gratuits.">
+            <p class="head" aria-hidden="true">@lamachineamixer</p>
+            <ul aria-hidden="true">
+              <li>Formation Mix et Production musicale à Marseille</li><li>J'ai fait une folie...</li>
+              <li>The Poutinizer</li>
+              <li>Vidéos récentes</li>
+            </ul>
+            <p class="sub" aria-hidden="true">Tous mes liens</p>
+            <ul aria-hidden="true">
+              <li>Service de mix</li>
+              <li>Service de mastering</li>
+              <li class="gap">EQ 101 et guides gratuits : absents</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bouchée 5 : les mots des élèves -->
+    <section class="souci" id="b5" aria-labelledby="h-b5">
+      <div class="wrap grid2">
+        <div>
+          <p class="stamp muet" data-in><i aria-hidden="true"></i>Bouchée 5 · Grains muets</p>
+          <h2 id="h-b5" data-in>Vos élèves parlent de vous. Pas de leurs mixs.</h2>
+          <div data-in>
+            <p class="lab">Ce que j'ai vu</p>
+            <p class="quote">Sur la page à 349&nbsp;€, six témoignages : <q>clair, sympa</q>, <q>une vraie mine d'or</q>. Aucun résultat. Les deux qui en racontent un sont sur l'accueil.</p>
+            <a class="src" href="https://www.lamachineamixer.com/mixmasterclass" target="_blank" rel="noopener">La page Mix Masterclass</a><a class="src" href="https://www.lamachineamixer.com/" target="_blank" rel="noopener">Votre accueil</a>
+          </div>
+          <p class="cost" data-in>Le lecteur sait que vous êtes bon pédagogue. Pas si lui y arrivera, dans son home studio.</p>
+          <div class="change" data-in><p class="lab">Ce qui change</p>Là où l'on décide de payer 349&nbsp;€, des élèves montrent ce qu'ils ont produit.</div>
+          <div class="lock" data-in><span class="bars" aria-hidden="true"><span></span><span></span></span><span>Le comment, si vous voulez.</span></div>
+        </div>
+        <div class="visual" data-in>
+          <div class="curds">
+            <ul>
+              <li class="loud"><span class="where">Accueil seulement</span>« Maintenant je produis des albums »</li>
+              <li class="loud"><span class="where">Accueil seulement</span>« je commence à vendre mes premières prestations de mixage et mastering »</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- APERÇU -->
+  <section class="apercu gated" aria-labelledby="h-ap">
+    <div class="wrap ap-grid">
+      <div>
+        <h2 id="h-ap" data-in>La louche qui manque.</h2>
+        <p data-in>Une newsletter pour ceux qui mettent du temps à passer à l'action. Dans votre voix.</p>
+      </div>
+      <div class="inbox" data-in role="img" aria-label="Maquette floutée d'une boîte de réception : cinq courriels de La Machine à Mixer après l'inscription à EQ 101.">
+        <div class="h" aria-hidden="true">Boîte de réception</div>
+        <div class="row" aria-hidden="true"><span class="j">J+1</span><span class="flou"></span><span class="flou"></span></div>
+        <div class="row" aria-hidden="true"><span class="j">J+3</span><span class="flou"></span><span class="flou"></span></div>
+        <div class="row" aria-hidden="true"><span class="j">J+6</span><span class="flou"></span><span class="flou"></span></div>
+        <div class="row" aria-hidden="true"><span class="j">J+10</span><span class="flou"></span><span class="flou"></span></div>
+        <div class="row" aria-hidden="true"><span class="j">J+14</span><span class="flou"></span><span class="flou"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FIN -->
+  <section class="fin gated" aria-labelledby="h-fin">
+    <div class="wrap">
+      <svg class="mini" viewBox="0 0 150 90" aria-hidden="true">
+        <path d="M20 40 H96 C112 40 118 56 106 66 C96 74 30 74 22 62 C16 54 14 46 20 40 Z" fill="#E5AE45" stroke="#FBF6EC" stroke-width="3"/>
+        <path d="M96 44 C118 34 132 30 140 24" stroke="#FBF6EC" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M30 40 C40 30 80 30 92 40" fill="#6A3518"/>
+      </svg>
+      <h2 id="h-fin" data-in>Maintenant, vous savez où la sauce manque.</h2>
+      <p data-in>Si vous voulez qu'on regarde ces trois bouchées ensemble, répondez simplement à mon message.</p>
+      <p class="sign" data-in>Alexis</p>
+    </div>
+  </section>
+</main>
+
+<footer class="gated">
+  <div class="wrap">
+    Page préparée par Alexis pour Etienne Tremblay. Ce n'est pas son site officiel. Constats du 25/11/2026, revus le 14/12/2026. Aucun résultat garanti.
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  root.classList.add('js');
+  if(!reduce) root.classList.add('motion');
+  root.classList.add('locked');
+
+  var inEls=document.querySelectorAll('[data-in]');
+  if(!('IntersectionObserver' in window)||reduce){inEls.forEach(function(el){el.classList.add('in');});}
+  else{
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px',threshold:.1});
+    inEls.forEach(function(el){io.observe(el);});
+  }
+
+  /* La barquette : 5 bouchées à piquer, la louche tombe dans l'assiette ou à côté */
+  var pts=document.querySelectorAll('.pt'),count=0,cnt=document.getElementById('cnt'),unlock=document.getElementById('unlock');
+  pts.forEach(function(p){
+    p.setAttribute('aria-pressed','false');
+    p.addEventListener('click',function(){
+      if(p.classList.contains('on'))return;
+      var n=p.getAttribute('data-p');
+      p.classList.add('on');p.setAttribute('aria-pressed','true');
+      var d=document.querySelector('.drop[data-p="'+n+'"]');if(d)d.classList.add('on');
+      var li=document.querySelector('.stop[data-p="'+n+'"]');if(li)li.classList.add('on');
+      count++;cnt.textContent=count;
+      if(count===pts.length){
+        unlock.hidden=false;root.classList.remove('locked');
+        unlock.scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'});
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

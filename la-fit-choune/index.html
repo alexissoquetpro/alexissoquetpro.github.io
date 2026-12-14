@@ -1,0 +1,828 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Maurane, ta première série est à 0 répétition</title>
+<meta name="description" content="Un petit audit pour Maurane : le carnet de suivi de son parcours, la porte qui manque à son lien en bio, et le calcul à faire ensemble.">
+<meta property="og:title" content="Maurane, ta première série est à 0 répétition">
+<meta property="og:description" content="Le bouton qui manque à ton lien en bio, c'est le seul qui ne coûte rien.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;600;700&family=Shadows+Into+Light&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#fbf6ef; --paper-2:#f6e6ee; --ink:#1f1a2e; --muted:#5c5566; --line:#e3d6cf; --rule:#d9e6f2;
+  --pink:#c2185b; --pink-soft:#f7c6d9; --green:#0b6e4f; --green-deep:#08513a; --yellow:#f5c518;
+  --font-title:"Bricolage Grotesque", system-ui, sans-serif;
+  --font-body:"Plus Jakarta Sans", system-ui, sans-serif;
+  --font-hand:"Shadows Into Light", "Comic Sans MS", cursive;
+  --maxw:1120px; --gutter:20px; --ease:cubic-bezier(.2,.7,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--font-body);overflow-x:hidden}
+img,svg{max-width:100%;display:block}
+h1,h2,h3{font-family:var(--font-title);line-height:1.1;margin:0 0 .5em;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:clamp(2.2rem,7vw,4.1rem);font-weight:800}
+h2{font-size:clamp(1.7rem,4.6vw,2.7rem);font-weight:800}
+h3{font-size:1.2rem;font-weight:700}
+p{margin:0 0 1em}
+a{color:var(--green);text-underline-offset:3px}
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 var(--gutter)}
+.narrow{max-width:700px}
+.wrap.narrow{max-width:740px}
+section{padding:64px 0}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+button,.btn{font:inherit;min-height:48px;min-width:48px;cursor:pointer}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:0 22px;border-radius:999px;border:0;font-weight:700;text-decoration:none}
+.btn-pink{background:var(--pink);color:#fff}
+.btn-pink:hover{background:#a3134c}
+.skip{position:absolute;left:8px;top:-60px;z-index:60;background:var(--ink);color:#fff;padding:10px 14px}
+.skip:focus{top:8px}
+.kicker{font-family:var(--font-hand);font-size:1.45rem;color:var(--pink);margin:0 0 .3em;line-height:1.2}
+.src{font-size:.85rem;color:var(--muted)}
+.src a{color:var(--muted)}
+em{font-style:normal;color:var(--pink)}
+
+/* Révélation */
+.js.motion [data-reveal]{opacity:0;transform:translateY(16px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.js.motion [data-reveal].is-in{opacity:1;transform:none}
+.js.motion [data-reveal][data-delay="1"]{transition-delay:.12s}
+.js.motion [data-reveal][data-delay="2"]{transition-delay:.24s}
+
+/* Intro en un geste */
+.intro{display:none}
+.intro-on .intro{display:flex;position:fixed;inset:0;z-index:50;background:var(--green);align-items:center;justify-content:center;padding:24px;flex-direction:column;gap:22px}
+.intro-on body{overflow:hidden}
+.intro .page{background:var(--paper);width:min(360px,88vw);padding:34px 28px 30px;border-radius:6px 14px 14px 6px;box-shadow:0 22px 50px rgba(0,0,0,.28);position:relative;transform-origin:left center;transition:transform .7s var(--ease),opacity .7s var(--ease);
+  background-image:repeating-linear-gradient(to bottom,transparent 0 31px,var(--rule) 31px 32px);background-position:0 18px}
+.intro .page::before{content:"";position:absolute;left:44px;top:0;bottom:0;width:2px;background:var(--pink-soft)}
+.intro .page p{font-family:var(--font-hand);font-size:1.7rem;line-height:32px;margin:0 0 32px 30px;color:var(--ink)}
+.intro .page .lines{margin-left:30px;display:grid;gap:14px}
+.intro .page .lines span{display:block;height:2px;background:transparent}
+.intro .page svg{position:absolute;right:-18px;top:-26px;width:110px;transform:rotate(-14deg)}
+.intro.opening .page{transform:perspective(1200px) rotateY(-80deg);opacity:0}
+.intro.opening{transition:background-color .7s;background:transparent}
+.intro .skip-intro{position:absolute;top:14px;right:16px;color:#fff;font-weight:600;padding:12px 10px;min-height:48px}
+.intro .intro-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.intro.has-bg::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(20,16,26,.35) 0%,rgba(20,16,26,.15) 40%,rgba(20,16,26,.7) 100%)}
+.intro.has-bg{background:#1f1a2e;isolation:isolate}
+.intro .skip-intro{background:rgba(20,16,26,.55);border-radius:999px;padding:12px 16px}
+.intro-msg{color:#fff;font-family:var(--font-title);font-weight:700;font-size:1.25rem;margin:0;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+
+/* Hero */
+#hero{padding-top:44px;background:linear-gradient(180deg,var(--paper-2) 0%,var(--paper) 100%)}
+.hero-grid{display:grid;gap:34px;align-items:center}
+.hook{font-family:var(--font-title);font-weight:700;font-size:clamp(1.25rem,3.2vw,1.6rem);line-height:1.25;color:var(--green-deep);border-left:5px solid var(--yellow);padding-left:14px}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:8px}
+.meta{font-size:.9rem;color:var(--muted)}
+.hero-art{max-width:440px;margin:0 auto;width:100%}
+.hero-art figcaption{font-size:.8rem;color:var(--muted);text-align:center;margin-top:8px}
+
+/* Le carnet (scène) */
+#carnet{background:var(--paper)}
+.legend{list-style:none;padding:0;margin:0 0 20px;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:.92rem;color:var(--muted)}
+.legend li{display:flex;align-items:center;gap:8px}
+.lg-lock{width:16px;height:16px;border-radius:4px;background:var(--ink)}
+.lg-zero{width:16px;height:16px;border-radius:50%;border:3px solid var(--pink)}
+.book{background:#fffdf9;border:1px solid var(--line);border-radius:8px 18px 18px 8px;box-shadow:0 16px 40px rgba(31,26,46,.08);position:relative;padding:18px 16px 10px 16px;overflow:hidden}
+.book::before{content:"";position:absolute;left:46px;top:0;bottom:0;width:2px;background:var(--pink-soft)}
+.book-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;align-items:baseline;padding:0 0 12px 44px;border-bottom:2px solid var(--ink)}
+.book-head b{font-family:var(--font-title);font-size:1.1rem}
+.book-head small{font-family:var(--font-hand);font-size:1.2rem;color:var(--muted)}
+.cols{display:none}
+.rows{list-style:none;margin:0;padding:0}
+.row{display:grid;grid-template-columns:34px 1fr;gap:6px 10px;padding:16px 0;border-bottom:1px solid var(--rule);position:relative}
+.row .num{font-family:var(--font-title);font-weight:800;font-size:1.3rem;color:var(--muted);text-align:center}
+.row .who b{display:block;font-family:var(--font-title);font-size:1.08rem}
+.row .who small{color:var(--muted);font-size:.9rem}
+.row .charge,.row .reps,.row .check,.row .said{grid-column:2}
+.row .charge{font-family:var(--font-hand);font-size:1.35rem;color:var(--ink)}
+.row .charge span{font-family:var(--font-body);font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-right:6px}
+.reps{display:flex;align-items:center;gap:10px;min-height:40px}
+.reps svg{width:150px;height:36px}
+.tally path{stroke:var(--green);stroke-width:3;stroke-linecap:round;fill:none}
+.zero{font-family:var(--font-hand);font-size:1.9rem;color:var(--pink);width:46px;height:46px;border:3px solid var(--pink);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;line-height:1}
+.stamp{white-space:nowrap;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:4px 10px;border-radius:999px;background:#fbe3ec;color:#9c1048}
+.row[data-state="lock"] .stamp{background:#ece8f0;color:var(--ink)}
+.screen-n{font-family:var(--font-hand);font-size:1.5rem;color:var(--pink);border-bottom:3px solid var(--pink);line-height:1.1}
+.lockic{display:inline-flex;width:46px;height:46px;align-items:center;justify-content:center;border:2px solid var(--ink);border-radius:50%}
+.row[data-state="lock"] .said{border-left-color:var(--ink)}
+.compliment{background:var(--ink);color:#fff;padding:56px 0}
+.compliment .big-word{font-family:var(--font-title);font-weight:600;font-size:clamp(1.3rem,3.4vw,1.8rem);line-height:1.35;margin:0 0 .8em}
+.compliment .but{font-family:var(--font-hand);font-size:clamp(1.8rem,5vw,2.4rem);color:var(--pink-soft);margin:0;line-height:1.2}
+#chose2{background:#fff}
+.measure{margin-top:18px;background:var(--paper);border-radius:14px;padding:16px}
+.screens{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;max-width:340px}
+.screens span{aspect-ratio:9/16;border-radius:4px;border:2px solid #cfc3cc;background:#fff}
+.screens .pre{background:#ece3e9}
+.screens .hit{background:var(--pink);border-color:var(--pink);color:#fff;font-weight:800;font-size:.75rem;display:flex;align-items:center;justify-content:center}
+.row[data-state="zero"] .stamp{background:#fbe3ec;color:#9c1048}
+.check{justify-self:start;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:0 18px;font-weight:700;color:var(--ink);display:inline-flex;align-items:center;gap:8px}
+.check:hover{background:var(--paper-2)}
+.check[aria-pressed="true"]{background:var(--ink);color:#fff;cursor:default}
+.said{font-size:.95rem;margin:4px 0 0;background:var(--paper);border-left:3px solid var(--yellow);padding:8px 12px}
+.row[data-state="zero"] .said{border-left-color:var(--pink)}
+.said small{display:block;color:var(--muted);font-size:.8rem;margin-top:4px}
+.said small a{color:var(--muted)}
+/* États de la scène avec JS */
+.js .row:not(.is-done) .reps,.js .row:not(.is-done) .said{display:none}
+.js .row.is-done .tally path{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .35s var(--ease) forwards;animation-delay:calc(var(--i) * 45ms)}
+@keyframes draw{to{stroke-dashoffset:0}}
+.js .row.is-done[data-state="zero"] .zero{animation:pop .5s var(--ease)}
+@keyframes pop{0%{transform:scale(.4);opacity:0}100%{transform:none;opacity:1}}
+.progress{margin:18px 0 0;font-weight:600}
+.progress a{font-weight:700}
+.js #suite.locked{display:none}
+
+/* Récit */
+.preuve{border-left:4px solid var(--pink);padding:6px 0 6px 16px;margin:22px 0 0;font-size:.98rem}
+.preuve cite{display:block;font-style:normal;font-size:.82rem;color:var(--muted);margin-top:6px}
+.cout{background:var(--paper-2);border-radius:14px;padding:18px 20px;margin-top:22px}
+.cout h3{margin-bottom:.35em;color:#9c1048}
+
+/* Citation perso */
+.quote-perso{background:var(--green);color:#fff}
+.quote-perso blockquote{margin:0;font-family:var(--font-title);font-weight:600;font-size:clamp(1.3rem,3.4vw,1.9rem);line-height:1.3}
+.quote-perso figcaption{font-family:var(--font-hand);font-size:1.6rem;margin-top:14px;color:var(--yellow)}
+
+/* Maquette */
+.toggle{display:flex;width:100%;max-width:460px;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:4px;margin:6px 0 24px}
+.toggle button{flex:1;border:0;background:transparent;border-radius:999px;padding:0 10px;font-weight:700;color:var(--ink);font-size:.9rem;line-height:1.2}
+.toggle button[aria-pressed="true"]{background:var(--pink);color:#fff}
+.phones{display:grid;gap:26px;justify-items:center}
+.phone{width:min(290px,100%);background:var(--ink);border-radius:34px;padding:12px;box-shadow:0 18px 40px rgba(31,26,46,.18)}
+.screen{background:linear-gradient(180deg,#fde4ee 0%,#fff6fa 60%);border-radius:24px;min-height:500px;padding:26px 16px 18px;position:relative;overflow:hidden}
+.screen .notch{width:80px;height:8px;border-radius:8px;background:#2d2540;margin:-14px auto 16px}
+.avatar{width:66px;height:66px;border-radius:50%;background:var(--green);color:#fff;font-family:var(--font-title);font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto 8px;font-size:1.1rem}
+.handle{text-align:center;font-weight:700;margin:0}
+.tag-line{text-align:center;font-size:.78rem;color:var(--muted);margin:2px 0 16px}
+.lt{display:block;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:12px;text-align:center;font-weight:700;font-size:.9rem;margin-bottom:10px;position:relative}
+.lt.new{background:var(--green);color:#fff;border-color:var(--green)}
+.lt.new small{display:block;font-weight:400;font-size:.75rem;opacity:.95}
+.pin{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--yellow);color:var(--ink);font-weight:800;font-size:.8rem;flex:none}
+.lt .pin{position:absolute;left:-10px;top:-10px}
+.bars{display:grid;gap:7px;margin:8px 0}
+.bars span{display:block;height:9px;border-radius:5px;background:#d8cdd6}
+.bars span:nth-child(2){width:82%}.bars span:nth-child(3){width:58%}
+.page-h{font-family:var(--font-title);font-weight:800;font-size:1.05rem;line-height:1.2;margin:4px 0 6px}
+.blk{background:#fff;border-radius:12px;padding:10px 12px;margin-bottom:10px;position:relative}
+.blk-h{display:flex;align-items:center;gap:8px;font-weight:700;font-size:.85rem}
+.stars{color:#9c6b00;font-weight:700;font-size:.85rem}
+.field{display:block;border:1.5px solid #cbbfc8;border-radius:10px;padding:9px 10px;font-size:.8rem;color:var(--muted);margin-top:7px;background:#fff}
+.go{display:block;text-align:center;background:var(--pink);color:#fff;border-radius:10px;padding:10px;font-weight:700;font-size:.85rem;margin-top:8px}
+.empty{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:440px;color:var(--muted);gap:12px;font-size:.92rem;padding:0 10px}
+.empty .zero{width:64px;height:64px;font-size:2.4rem}
+.mock .av{display:none}
+.mock[data-mode="avec"] .av{display:block}
+.mock[data-mode="avec"] .ajd{display:none}
+.screen-label{font-size:.8rem;color:var(--muted);text-align:center;margin:10px 0 0;font-weight:600}
+.note{font-size:.85rem;color:var(--muted);margin-top:18px;text-align:center}
+.changes{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:12px}
+.changes li{display:flex;gap:12px;align-items:flex-start}
+.mails{margin-top:40px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 20px}
+.mails ol{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:12px}
+.mails li{display:grid;gap:2px;border-left:3px solid var(--green);padding-left:12px}
+.mails .when{font-size:.78rem;text-transform:uppercase;letter-spacing:.07em;color:var(--green-deep);font-weight:700}
+.mails .obj{font-weight:700}
+
+/* Simulateur */
+#calcul{background:var(--paper-2)}
+.sim{display:grid;gap:22px;margin-top:10px}
+.card{background:#fff;border-radius:16px;padding:20px;border:1px solid var(--line)}
+.card h3{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tag{font-family:var(--font-body);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;background:var(--yellow);color:var(--ink);padding:3px 9px;border-radius:999px}
+.ctl{margin-top:16px}
+.ctl label,.ctl .lbl{display:flex;justify-content:space-between;gap:10px;font-weight:600}
+.ctl output,.ctl .fixed{font-family:var(--font-title);font-weight:800;color:var(--pink);white-space:nowrap}
+input[type=range]{width:100%;height:48px;accent-color:var(--pink);margin:2px 0;cursor:pointer}
+.base{font-size:.86rem;color:var(--muted);margin:0}
+.sub{margin:18px 0 0;padding-top:14px;border-top:1px dashed var(--line);font-weight:600}
+.result{background:var(--ink);color:#fff;border-radius:18px;padding:24px 22px;align-self:start}
+.result dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:10px 14px;font-size:.95rem}
+.result dt{color:#d9d3e3}
+.result dd{margin:0;font-family:var(--font-title);font-weight:800;text-align:right}
+.result .big{margin:20px 0 8px;padding:16px;border-radius:14px;background:#2d2540}
+.result .big span{display:block;font-size:.85rem;color:#d9d3e3}
+.result .big strong{display:block;font-family:var(--font-title);font-size:clamp(2.2rem,6vw,3rem);color:var(--pink-soft);line-height:1.1;margin:4px 0}
+.result-row{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center;margin-top:16px;background:var(--paper);color:var(--ink);border-radius:10px;padding:10px 12px}
+.result-row b{font-family:var(--font-title);font-size:.9rem}
+.result-row small{grid-column:1/-1;color:var(--muted);font-size:.78rem}
+.result-row svg{width:100%;max-width:230px;height:36px}
+.fin{font-family:var(--font-hand);font-size:1.4rem;line-height:1.3;color:var(--yellow);margin:16px 0 8px}
+.warn{font-size:.82rem;color:#d9d3e3;margin:0}
+
+/* Point gardé */
+.locks{display:grid;gap:16px;margin-top:20px}
+.lock{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.lock h3{display:flex;align-items:center;gap:10px}
+.lock .bars span{background:#e4dbe1}
+.lock p{margin:8px 0 0;font-weight:600;color:#9c1048}
+
+/* Trois possibilités */
+#options{background:#fff}
+.opts{display:grid;gap:16px;margin-top:10px}
+.opts article{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--paper)}
+.opts .reco{border:2px solid var(--green);background:#eef7f2;position:relative}
+.reco-tag{display:inline-block;background:var(--green);color:#fff;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:4px 10px;border-radius:999px;margin-bottom:10px}
+
+/* Projection */
+.projection{background:var(--green);color:#fff}
+.projection h2{color:var(--yellow)}
+.projection .msg{background:#fff;color:var(--ink);border-radius:18px 18px 18px 4px;padding:14px 16px;max-width:430px;margin:18px 0;font-weight:600}
+.projection .msg small{display:block;color:var(--muted);font-weight:400;font-size:.78rem;margin-bottom:4px}
+
+/* CTA */
+#cta{background:var(--paper)}
+.reply{display:flex;gap:14px;align-items:center;background:#fff;border:2px dashed var(--pink);border-radius:16px;padding:14px 16px;font-weight:700;margin:20px 0}
+.reply svg{width:70px;flex:none}
+.ps{font-size:.96rem;background:var(--paper-2);padding:14px 16px;border-radius:12px}
+.signature{font-family:var(--font-hand);font-size:2.4rem;margin:26px 0 0;line-height:1;color:var(--ink)}
+.presentation{color:var(--muted);font-size:.95rem;margin-top:6px}
+
+footer.site-foot{padding:28px 0;font-size:.8rem;color:var(--muted);border-top:1px solid var(--line);background:var(--paper)}
+
+@media (min-width:720px){
+  body{font-size:18px}
+  section{padding:96px 0}
+  .hero-grid{grid-template-columns:1.15fr .85fr}
+  .book{padding:22px 26px 12px 26px}
+  .book::before{left:62px}
+  .book-head{padding-left:52px}
+  .cols{display:grid;grid-template-columns:44px 1.5fr .9fr 170px 190px;gap:10px;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);padding:10px 0 2px}
+  .row{grid-template-columns:44px 1.5fr .9fr 170px 190px;align-items:center;gap:6px 10px}
+  .row .charge{grid-column:3}.row .reps{grid-column:4}.row .check{grid-column:5;justify-self:end}
+  .row .charge span{display:none}
+  .row .said{grid-column:2/-1}
+  .phones{grid-template-columns:1fr 1fr;align-items:start}
+  .changes{grid-template-columns:1fr 1fr;gap:16px 28px}
+  .sim{grid-template-columns:1.1fr .9fr}
+  .result{position:sticky;top:20px}
+  .locks{grid-template-columns:1fr 1fr}
+  .opts{grid-template-columns:repeat(3,1fr)}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#carnet">Aller directement au carnet</a>
+
+<!-- Intro en un geste : affichée seulement avec JS et mouvement autorisé -->
+<div class="intro" id="intro" role="dialog" aria-modal="true" aria-labelledby="intro-txt">
+  <img class="intro-bg" src="img/intro-salle.jpg" alt="Salle de sport vide dans la pénombre, un projecteur éclaire des haltères et des barres" onload="this.parentNode.classList.add('has-bg')" onerror="this.remove()">
+  <a href="#hero" class="skip-intro" id="skip-intro">Passer l'intro</a>
+  <div class="page">
+    <svg viewBox="0 0 120 50" aria-hidden="true"><g fill="#1f1a2e"><rect x="8" y="10" width="12" height="30" rx="3"/><rect x="22" y="15" width="8" height="20" rx="2"/><rect x="100" y="10" width="12" height="30" rx="3"/><rect x="90" y="15" width="8" height="20" rx="2"/></g><rect x="30" y="22" width="60" height="6" rx="3" fill="#c2185b"/></svg>
+    <p id="intro-txt">J'ai noté ta séance d'aujourd'hui.</p>
+    <div class="lines" aria-hidden="true"><span></span><span></span></div>
+  </div>
+  <p class="intro-msg">Ta séance du 1er décembre</p>
+  <button type="button" class="btn btn-pink" id="open-book">Ouvrir le carnet</button>
+</div>
+
+<main>
+  <!-- 1. HERO -->
+  <section id="hero" aria-labelledby="h-hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="kicker" data-reveal>Petit audit rien que pour Maurane</p>
+        <h1 id="h-hero" tabindex="-1" data-reveal>Maurane, ta première série est à <em>0 répétition.</em></h1>
+        <p class="hook" data-reveal data-delay="1">Le bouton qui manque à ton lien en bio, c'est le seul qui ne coûte rien.</p>
+        <p data-reveal data-delay="1">Ton post du 1er décembre : 7 660 commentaires sur un appel à écrire « booty ». Dans ton lien en bio, deux portes : le programme à 289 € et la candidature VIP. Pour celle qui n'est pas prête, aucune.</p>
+        <p class="src" data-reveal data-delay="1">Sources : <a href="https://www.instagram.com/p/DgaXPKwtkVE/">ton post du 01/12/2026</a> et <a href="https://linktr.ee/la_fit_choune">ton Linktree</a>, relevés le 02/12/2026.</p>
+        <div class="cta-row" data-reveal data-delay="2">
+          <a class="btn btn-pink" href="#compliment">Ouvrir le carnet <span aria-hidden="true">↓</span></a>
+          <span class="meta">4 minutes · un carnet à cocher, un simulateur à toucher</span>
+        </div>
+      </div>
+      <!-- Image du hero : remplacer ce SVG par img/hero.webp quand Alexis l'aura déposée -->
+      <figure class="hero-art" data-reveal data-delay="2" style="margin:0">
+        <svg viewBox="0 0 440 460" role="img" aria-label="Illustration : une salle de sport en fin de journée. Sur un banc, un carnet de suivi des charges ouvert avec trois séries à reprendre, un téléphone couvert de bulles « booty », une gourde et une paire d'haltères. Au fond, un rack, un miroir et des haltères alignés. Personne dans la salle.">
+          <defs>
+            <linearGradient id="g-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2433"/><stop offset="1" stop-color="#3a3142"/></linearGradient>
+            <linearGradient id="g-floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2a2e"/><stop offset="1" stop-color="#151418"/></linearGradient>
+            <radialGradient id="g-light" cx=".7" cy=".05" r=".8"><stop offset="0" stop-color="#ffd98a" stop-opacity=".55"/><stop offset=".5" stop-color="#ffb3cf" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+            <linearGradient id="g-mirror" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b5566"/><stop offset=".45" stop-color="#3f3a49"/><stop offset=".5" stop-color="#6c6577"/><stop offset=".56" stop-color="#3f3a49"/><stop offset="1" stop-color="#34303d"/></linearGradient>
+            <linearGradient id="g-bench" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2306f"/><stop offset="1" stop-color="#9c1048"/></linearGradient>
+            <linearGradient id="g-steel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8e8a96"/><stop offset=".5" stop-color="#d9d6de"/><stop offset="1" stop-color="#77737f"/></linearGradient>
+            <linearGradient id="g-paper" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffdf8"/><stop offset="1" stop-color="#efe7da"/></linearGradient>
+            <linearGradient id="g-screen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fde4ee"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+            <filter id="f-shadow" x="-20%" y="-20%" width="140%" height="160%"><feGaussianBlur stdDeviation="6"/></filter>
+            <filter id="f-soft"><feGaussianBlur stdDeviation="1.2"/></filter>
+          </defs>
+
+          <!-- Murs et sol -->
+          <rect width="440" height="270" fill="url(#g-wall)"/>
+          <polygon points="0,270 440,270 440,460 0,460" fill="url(#g-floor)"/>
+          <!-- Lignes du sol caoutchouc -->
+          <g stroke="#ffffff" stroke-opacity=".05">
+            <line x1="220" y1="270" x2="-120" y2="460"/><line x1="220" y1="270" x2="60" y2="460"/><line x1="220" y1="270" x2="220" y2="460"/><line x1="220" y1="270" x2="380" y2="460"/><line x1="220" y1="270" x2="560" y2="460"/>
+            <line x1="0" y1="300" x2="440" y2="300"/><line x1="0" y1="345" x2="440" y2="345"/><line x1="0" y1="405" x2="440" y2="405"/>
+          </g>
+          <!-- Bande verte Brésil au mur -->
+          <rect y="200" width="440" height="10" fill="#0b6e4f"/>
+          <rect y="212" width="440" height="3" fill="#f5c518" opacity=".8"/>
+
+          <!-- Miroir -->
+          <rect x="24" y="40" width="190" height="150" rx="3" fill="url(#g-mirror)" stroke="#1d1924" stroke-width="4"/>
+          <g opacity=".35"><rect x="60" y="120" width="12" height="70" fill="#1d1924"/><rect x="150" y="120" width="12" height="70" fill="#1d1924"/><rect x="50" y="132" width="122" height="5" fill="#9a96a3"/></g>
+          <path d="M40 50 L80 50 L44 110 Z" fill="#fff" opacity=".07"/>
+
+          <!-- Rack -->
+          <g>
+            <rect x="262" y="60" width="10" height="212" fill="#1b1820"/><rect x="380" y="60" width="10" height="212" fill="#1b1820"/>
+            <rect x="262" y="60" width="128" height="9" fill="#1b1820"/>
+            <g fill="#3b3644"><rect x="272" y="140" width="8" height="5"/><rect x="372" y="140" width="8" height="5"/></g>
+            <rect x="240" y="132" width="172" height="5" rx="2" fill="url(#g-steel)"/>
+            <g><rect x="244" y="110" width="12" height="50" rx="3" fill="#0b6e4f"/><rect x="232" y="116" width="10" height="38" rx="3" fill="#0b6e4f"/><rect x="396" y="110" width="12" height="50" rx="3" fill="#0b6e4f"/><rect x="410" y="116" width="10" height="38" rx="3" fill="#0b6e4f"/></g>
+          </g>
+
+          <!-- Râtelier d'haltères -->
+          <g>
+            <rect x="20" y="232" width="200" height="8" fill="#1b1820"/>
+            <rect x="28" y="240" width="6" height="34" fill="#1b1820"/><rect x="206" y="240" width="6" height="34" fill="#1b1820"/>
+            <g fill="#141217">
+              <g transform="translate(34 218)"><rect width="9" height="14" rx="2"/><rect x="9" y="5" width="12" height="4" fill="#8e8a96"/><rect x="21" width="9" height="14" rx="2"/></g>
+              <g transform="translate(74 216)"><rect width="10" height="16" rx="2"/><rect x="10" y="6" width="12" height="4" fill="#8e8a96"/><rect x="22" width="10" height="16" rx="2"/></g>
+              <g transform="translate(116 214)"><rect width="11" height="18" rx="2"/><rect x="11" y="7" width="12" height="4" fill="#8e8a96"/><rect x="23" width="11" height="18" rx="2"/></g>
+              <g transform="translate(160 212)"><rect width="12" height="20" rx="2" fill="#c2185b"/><rect x="12" y="8" width="12" height="4" fill="#8e8a96"/><rect x="24" width="12" height="20" rx="2" fill="#c2185b"/></g>
+            </g>
+          </g>
+
+          <!-- Lumière de fin de journée -->
+          <rect width="440" height="460" fill="url(#g-light)"/>
+
+          <!-- Banc au premier plan -->
+          <ellipse cx="220" cy="430" rx="190" ry="18" fill="#000" opacity=".5" filter="url(#f-shadow)"/>
+          <rect x="70" y="384" width="10" height="44" fill="#141217"/><rect x="360" y="384" width="10" height="44" fill="#141217"/>
+          <rect x="58" y="424" width="34" height="6" rx="2" fill="#141217"/><rect x="348" y="424" width="34" height="6" rx="2" fill="#141217"/>
+          <path d="M30 352 Q30 340 44 340 L396 340 Q410 340 410 352 L410 378 Q410 390 396 390 L44 390 Q30 390 30 378 Z" fill="url(#g-bench)"/>
+          <path d="M44 344 L396 344" stroke="#fff" stroke-opacity=".25" stroke-width="2"/>
+
+          <!-- Carnet ouvert sur le banc -->
+          <g transform="translate(76 296) rotate(-4)">
+            <rect x="4" y="6" width="190" height="64" rx="4" fill="#000" opacity=".35" filter="url(#f-shadow)"/>
+            <rect width="94" height="62" rx="3" fill="url(#g-paper)"/><rect x="96" width="94" height="62" rx="3" fill="url(#g-paper)"/>
+            <line x1="95" y1="0" x2="95" y2="62" stroke="#cfc6b8" stroke-width="2"/>
+            <g stroke="#d9e6f2"><line x1="6" y1="20" x2="90" y2="20"/><line x1="6" y1="34" x2="90" y2="34"/><line x1="6" y1="48" x2="90" y2="48"/><line x1="100" y1="20" x2="186" y2="20"/><line x1="100" y1="34" x2="186" y2="34"/><line x1="100" y1="48" x2="186" y2="48"/></g>
+            <text x="8" y="13" font-family="Shadows Into Light, cursive" font-size="10" fill="#1f1a2e">Séries à reprendre</text>
+            <g font-family="Shadows Into Light, cursive" font-size="9.5" fill="#1f1a2e">
+              <text x="8" y="31">1. pas prêtes</text><text x="8" y="45">2. page de vente</text><text x="8" y="59">3. promos</text>
+            </g>
+            <g font-family="Shadows Into Light, cursive" font-size="10">
+              <text x="104" y="31" fill="#c2185b">0 rép.</text>
+              <text x="104" y="45" fill="#1f1a2e">14e écran</text>
+              <g transform="translate(104 50)"><rect y="4" width="9" height="7" rx="1.5" fill="#1f1a2e"/><path d="M2 4V2.5a2.5 2.5 0 0 1 5 0V4" stroke="#1f1a2e" stroke-width="1.4" fill="none"/></g>
+            </g>
+            <ellipse cx="128" cy="27" rx="14" ry="8" fill="none" stroke="#c2185b" stroke-width="1.6"/>
+            <!-- Crayon -->
+            <g transform="translate(150 54) rotate(-20)"><rect width="44" height="6" rx="1" fill="#f5c518"/><rect x="44" width="6" height="6" fill="#f7c6d9"/><path d="M0 0 L-8 3 L0 6 Z" fill="#e9d3b5"/></g>
+          </g>
+
+          <!-- Téléphone appuyé, plein de « booty » -->
+          <g transform="translate(286 236) rotate(6)">
+            <rect x="6" y="8" width="70" height="128" rx="12" fill="#000" opacity=".4" filter="url(#f-shadow)"/>
+            <rect width="70" height="128" rx="12" fill="#141217"/>
+            <rect x="4" y="6" width="62" height="116" rx="9" fill="url(#g-screen)"/>
+            <g font-family="Plus Jakarta Sans, sans-serif" font-size="6.5" font-weight="700" fill="#1f1a2e">
+              <rect x="8" y="14" width="40" height="11" rx="5.5" fill="#fff" stroke="#e6d4de"/><text x="13" y="22">booty</text>
+              <rect x="18" y="29" width="44" height="11" rx="5.5" fill="#fff" stroke="#e6d4de"/><text x="23" y="37">BOOTY</text>
+              <rect x="8" y="44" width="36" height="11" rx="5.5" fill="#fff" stroke="#e6d4de"/><text x="13" y="52">booty</text>
+              <rect x="14" y="59" width="46" height="11" rx="5.5" fill="#fff" stroke="#e6d4de"/><text x="19" y="67">booty !!</text>
+              <rect x="8" y="74" width="40" height="11" rx="5.5" fill="#fff" stroke="#e6d4de"/><text x="13" y="82">booty</text>
+              <rect x="18" y="89" width="40" height="11" rx="5.5" fill="#fff" stroke="#e6d4de"/><text x="23" y="97">BOOTY</text>
+            </g>
+            <text x="35" y="115" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="7" font-weight="800" fill="#c2185b">7 660 commentaires</text>
+          </g>
+
+          <!-- Gourde -->
+          <g transform="translate(372 286)">
+            <rect x="2" y="10" width="22" height="50" rx="8" fill="#0b6e4f"/><rect x="6" y="2" width="14" height="10" rx="3" fill="#1b1820"/>
+            <rect x="6" y="16" width="4" height="36" rx="2" fill="#fff" opacity=".25"/>
+          </g>
+          <!-- Haltères au sol -->
+          <g transform="translate(300 400)">
+            <rect width="14" height="22" rx="3" fill="#c2185b"/><rect x="14" y="9" width="22" height="5" fill="url(#g-steel)"/><rect x="36" width="14" height="22" rx="3" fill="#c2185b"/>
+          </g>
+        </svg>
+        <figcaption>Ta salle, ta séance du 1er décembre. Illustration.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Le compliment, en un seul bloc -->
+  <section id="compliment" class="compliment" aria-label="Avant tout">
+    <div class="wrap narrow">
+      <p class="big-word">Ton travail est super, Maurane. La qualité que tu donnes est rare, ta méthode brésilienne a un vrai nom, et j'adore ta manière de coacher tes queens.</p>
+      <p class="but">Mais j'ai remarqué 3 choses.</p>
+    </div>
+  </section>
+
+  <!-- 2. LES 3 CHOSES : scène à cocher -->
+  <section id="carnet" aria-labelledby="h-carnet">
+    <div class="wrap">
+      <p class="kicker">Ton carnet de suivi</p>
+      <h2 id="h-carnet">Trois séries à reprendre</h2>
+      <div class="narrow">
+        <p>Tu offres à tes queens un carnet de suivi des charges. J'en ai tenu un pour ton parcours. Coche les trois séries.</p>
+      </div>
+      <ul class="legend" aria-label="Légende">
+        <li><span class="lg-zero" aria-hidden="true"></span>À reprendre : je te la montre ici</li>
+        <li><span class="lg-lock" aria-hidden="true"></span>Sous cadenas : pour l'appel</li>
+      </ul>
+
+      <div class="book">
+        <div class="book-head"><b>Séance · La Fit Choune</b><small>relevée les 01 et 02/12/2026</small></div>
+        <div class="cols" aria-hidden="true"><span></span><span>Série</span><span>Charge</span><span>Répétitions</span><span></span></div>
+        <ol class="rows">
+          <li class="row" data-state="zero">
+            <span class="num" aria-hidden="true">1</span>
+            <div class="who"><b>Celles qui ne sont pas prêtes</b><small>Pas ce mois-ci. Pas 289 € ce soir.</small></div>
+            <span class="charge"><span>Charge</span>0 porte gratuite</span>
+            <button class="check" type="button" aria-pressed="false" aria-controls="said-1">Cocher la série 1</button>
+            <div class="reps" aria-hidden="true"><span class="zero">0</span><span class="stamp">0 répétition</span></div>
+            <p class="said" id="said-1">Un lien en bio à deux boutons, et aucune capture d'e-mail : ni cadeau, ni newsletter, ni mini-défi. Ce qu'elle reçoit en message privé après « booty », je ne l'ai pas vu.<small><a href="https://www.instagram.com/p/DgaXPKwtkVE/">Ton post</a> et <a href="https://linktr.ee/la_fit_choune">ton Linktree</a>, 01/12/2026</small></p>
+          </li>
+          <li class="row" data-state="zero">
+            <span class="num" aria-hidden="true">2</span>
+            <div class="who"><b>Ta page de vente</b><small>Sur téléphone</small></div>
+            <span class="charge"><span>Charge</span>21 écrans</span>
+            <button class="check" type="button" aria-pressed="false" aria-controls="said-2">Cocher la série 2</button>
+            <div class="reps" aria-hidden="true"><span class="screen-n">14e</span><span class="stamp">À reprendre</span></div>
+            <p class="said" id="said-2">Le contenu du programme n'arrive qu'au 14e écran sur 21.<small><a href="https://maumau23030.systeme.io/pagedevente">Ta page de vente</a>, mesurée le 02/12/2026 en 375 × 812</small></p>
+          </li>
+          <li class="row" data-state="lock">
+            <span class="num" aria-hidden="true">3</span>
+            <div class="who"><b>Tes promos</b><small>Et ta candidature VIP</small></div>
+            <span class="charge"><span>Charge</span>sous cadenas</span>
+            <button class="check" type="button" aria-pressed="false" aria-controls="said-3">Cocher la série 3</button>
+            <div class="reps" aria-hidden="true"><span class="lockic"><svg width="22" height="26" viewBox="0 0 22 26"><rect x="1" y="11" width="20" height="14" rx="3" fill="#1f1a2e"/><path d="M5 11V7a6 6 0 0 1 12 0v4" stroke="#1f1a2e" stroke-width="3" fill="none"/></svg></span><span class="stamp">Pour l'appel</span></div>
+            <p class="said" id="said-3">Celle-là, je te la garde pour l'appel.</p>
+          </li>
+        </ol>
+      </div>
+      <p class="progress" id="progress" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <div id="suite">
+    <!-- Ce que vit sa cliente -->
+    <section id="recit" aria-labelledby="h-recit">
+      <div class="wrap narrow">
+        <p class="kicker">Chose 1 · la série à 0</p>
+        <h2 id="h-recit">Aucune capture d'e-mail. Ce que vit ta cliente à cet endroit</h2>
+        <p>Prends une maman qui te suit. Elle écrit « booty », comme des centaines d'autres.</p>
+        <p>Elle ouvre ton lien en bio. Deux boutons : payer 289 €, ou candidater au VIP. Elle voudrait juste essayer. Voir si ta méthode est faite pour elle.</p>
+        <p>Elle se dit « plus tard ». Elle ferme l'onglet, sans t'avoir laissé son e-mail.</p>
+        <div class="cout">
+          <h3>Ce que ça te coûte</h3>
+          <p style="margin:0">Un pic d'attention énorme, et pas une adresse gardée. Tes mails ne peuvent rien rattraper : personne ne les reçoit.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Phrase perso -->
+    <section class="quote-perso" aria-label="Un mot d'Alexis">
+      <div class="wrap narrow">
+        <figure style="margin:0">
+          <blockquote>C'est trop dommage, Maurane. Ces femmes auraient adoré commencer avec toi, à leur rythme. Certaines tout de suite. D'autres dans quelques semaines.</blockquote>
+          <figcaption>Alexis</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 4. Simulation de la pièce corrigée -->
+    <section id="maquette" aria-labelledby="h-maquette">
+      <div class="wrap">
+        <p class="kicker">La simulation</p>
+        <h2 id="h-maquette">Ton lien en bio, avec une porte gratuite</h2>
+        <div class="narrow">
+          <p>Bascule pour voir la différence. Je te montre le quoi. Les mots, on les trouve ensemble.</p>
+        </div>
+        <div class="toggle" role="group" aria-label="Version du lien en bio">
+          <button type="button" data-mode="ajd" aria-pressed="true">Aujourd'hui</button>
+          <button type="button" data-mode="avec" aria-pressed="false">Avec ta porte gratuite</button>
+        </div>
+        <div class="mock phones" id="mock" data-mode="ajd" aria-live="polite">
+          <div>
+            <div class="phone"><div class="screen">
+              <div class="notch" aria-hidden="true"></div>
+              <div class="avatar" aria-hidden="true">LFC</div>
+              <p class="handle">@la_fit_choune</p>
+              <p class="tag-line">Le coaching bienveillant qui te fais atteindre tes objectifs consciemment.</p>
+              <span class="lt new av"><span class="pin">1</span>Ton défi fessier gratuit · 7 jours<small>pour commencer sans rien payer</small></span>
+              <span class="lt">Bresilian Booty</span>
+              <span class="lt">Questionnaire de candidature</span>
+            </div></div>
+            <p class="screen-label">Ton Linktree</p>
+          </div>
+          <div>
+            <div class="phone"><div class="screen">
+              <div class="notch" aria-hidden="true"></div>
+              <div class="ajd empty">
+                <span class="zero" aria-hidden="true">0</span>
+                <p style="margin:0"><strong>Rien.</strong><br>Celle qui n'achète pas ferme l'onglet. Tu ne sais même pas qu'elle est passée.</p>
+              </div>
+              <div class="av">
+                <div class="blk"><div class="blk-h"><span class="pin">2</span>La promesse</div>
+                  <p class="page-h">7 jours avec la méthode brésilienne, chez toi</p>
+                  <div class="bars" aria-hidden="true"><span></span><span></span><span></span></div></div>
+                <div class="blk"><div class="blk-h"><span class="pin">3</span>Une queen te le dit</div>
+                  <p class="stars" style="margin:6px 0 2px">4,9/5</p>
+                  <div class="bars" aria-hidden="true"><span></span><span></span></div></div>
+                <div class="blk"><div class="blk-h"><span class="pin">4</span>Ton prénom, ton e-mail</div>
+                  <span class="field">Prénom</span><span class="field">E-mail</span>
+                  <span class="go">Je commence le jour 1</span></div>
+              </div>
+            </div></div>
+            <p class="screen-label"><span class="ajd">Après le lien en bio</span><span class="av">La page de ta porte gratuite</span></p>
+          </div>
+        </div>
+        <p class="note">Simulation : textes floutés, le vrai texte se construit avec toi. Boutons et phrase tirés de <a href="https://linktr.ee/la_fit_choune">ton Linktree</a>. La note 4,9/5 est celle de <a href="https://maumau23030.systeme.io/pagedevente">ta page de vente</a>.</p>
+        <ol class="changes">
+          <li><span class="pin">1</span><span><strong>Un 3e bouton, en premier.</strong> La porte douce, pour celle qui veut essayer avant de payer.</span></li>
+          <li><span class="pin">2</span><span><strong>Ta promesse et ta méthode.</strong> En trois lignes, elle sait ce qu'elle reçoit.</span></li>
+          <li><span class="pin">3</span><span><strong>Une queen.</strong> Un avis juste avant le formulaire : elle est rassurée avant de donner son e-mail.</span></li>
+          <li><span class="pin">4</span><span><strong>Prénom et e-mail.</strong> Puis ta newsletter prend le relais.</span></li>
+        </ol>
+        <div class="mails">
+          <h3>Puis ta newsletter pour celles qui mettent du temps à passer à l'action</h3>
+          <ol>
+            <li><span class="when">Tout de suite</span><span class="obj">« Ton jour 1 »</span><span>La première séance du défi.</span></li>
+            <li><span class="when">2 jours après</span><span class="obj">« Pourquoi le 4x12 ne suffit pas »</span><span>L'idée de ton post du 27/11 : ta méthode en phases.</span></li>
+            <li><span class="when">5 jours après</span><span class="obj">« Une queen comme toi »</span><span>Un avis, puis le programme Bresilian Booty.</span></li>
+            <li><span class="when">Ensuite</span><span>Un mail par semaine, nourri par tes posts. Puis le VIP.</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Simulateur -->
+    <section id="calcul" aria-labelledby="h-calcul">
+      <div class="wrap">
+        <p class="kicker">Fais le calcul avec moi</p>
+        <h2 id="h-calcul">Combien vaut la série 1 ?</h2>
+        <div class="narrow"><p>Je ne connais pas tes vrais chiffres, alors j'ai fait une estimation prudente. Bouge les curseurs avec les tiens.</p></div>
+        <div class="sim">
+          <div>
+            <div class="card">
+              <h3>Aujourd'hui <span class="tag">mon estimation</span></h3>
+              <div class="ctl">
+                <label for="kw">Personnes qui écrivent ton mot-clé, par mois <output id="o-kw" for="kw">400</output></label>
+                <input type="range" id="kw" min="50" max="3000" step="10" value="400">
+                <p class="base">Observé : 7 660 commentaires sur le post du 01/12 au 14/12 (exceptionnel), 29 à 41 d'habitude. J'ai pris un mois moyen, prudent.</p>
+              </div>
+              <div class="ctl">
+                <span class="lbl">Le programme Bresilian Booty <span class="fixed">289 €</span></span>
+                <p class="base">Ton vrai prix, sur <a href="https://maumau23030.systeme.io/pagedevente">ta page de vente</a>.</p>
+              </div>
+              <p class="sub">Aujourd'hui, la porte gratuite rapporte <b>0 €</b> : elle n'existe pas. Tes ventes actuelles, je ne les compte pas.</p>
+            </div>
+            <div class="card" style="margin-top:18px">
+              <h3>Les leviers : ta porte gratuite <span class="tag">mon estimation</span></h3>
+              <div class="ctl">
+                <label for="optin">Part qui laisse son e-mail <output id="o-optin" for="optin">25 %</output></label>
+                <input type="range" id="optin" min="0" max="60" step="1" value="25">
+                <p class="base">Mon hypothèse prudente : un défi gratuit, relié au mot que tes abonnées écrivent déjà.</p>
+              </div>
+              <div class="ctl">
+                <label for="buy">Part des inscrites qui achètent ensuite <output id="o-buy" for="buy">3 %</output></label>
+                <input type="range" id="buy" min="0" max="10" step="0.5" value="3">
+                <p class="base">Mon hypothèse prudente, sur plusieurs semaines de newsletter. Aucun repère extérieur ne prédit ton résultat.</p>
+              </div>
+            </div>
+          </div>
+          <div class="result" aria-live="polite">
+            <dl>
+              <dt>Inscrites par mois</dt><dd id="r-subs">100</dd>
+              <dt>Ventes en plus par mois</dt><dd id="r-sales">3</dd>
+              <dt>Aujourd'hui (porte gratuite)</dt><dd>0 €</dd>
+              <dt>Avec ta porte gratuite</dt><dd id="r-with">867 €</dd>
+              <dt>Ce que tu laisses sur la table, par mois</dt><dd id="r-gap-m">867 €</dd>
+            </dl>
+            <div class="big"><span>Sur un an</span><strong id="r-gap-y">10 404 €</strong><span id="r-formula">400 × 25 % × 3 % × 289 €</span></div>
+            <div class="result-row">
+              <b>Série 1</b>
+              <svg id="r-tally" class="tally" viewBox="0 0 230 36" aria-hidden="true"><path d="M6 6v24" pathLength="1"/><path d="M16 6v24" pathLength="1"/><path d="M26 6v24" pathLength="1"/></svg>
+              <small>Une répétition par vente en plus, chaque mois.</small>
+            </div>
+            <p class="fin" id="r-fin">Soit environ 3 queens de plus par mois dans ton groupe WhatsApp. Et une série 1 qui n'est plus à 0.</p>
+            <p class="warn">Ces chiffres sont des estimations : ajuste-les avec les tiens. Une projection, pas une promesse.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chose 2 : la page de vente, court -->
+    <section id="chose2" aria-labelledby="h-chose2">
+      <div class="wrap narrow">
+        <p class="kicker">Chose 2 · ta page de vente</p>
+        <h2 id="h-chose2">Tu donnes énormément. Mais c'est noyé.</h2>
+        <p>Sur téléphone, ta page fait environ 21 écrans et 2 060 mots. Avant le programme : tes avis, 4 vocaux, 5 avant/après, 5 images post-partum, 4 images « femmes bien », chacun dans son bloc. Le contenu du programme n'arrive qu'au 14e écran.</p>
+        <p>Ta cliente défile longtemps avant de savoir ce qu'elle reçoit. Tout est de qualité. Il mérite d'être rangé.</p>
+        <div class="measure" aria-label="Mesure sur téléphone">
+          <div class="screens" aria-hidden="true"><span class="pre"></span><span class="pre"></span><span class="pre"></span><span class="pre"></span><span class="pre"></span><span class="pre"></span><span class="pre"></span><span class="pre"></span><span class="pre"></span><span class="pre"></span><span class="pre"></span><span class="pre"></span><span class="pre"></span><span class="hit">14</span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          <p class="src" style="margin:8px 0 0">21 écrans, le programme au 14e. Mesuré sur <a href="https://maumau23030.systeme.io/pagedevente">ta page de vente</a> le 02/12/2026, en 375 × 812.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chose 3 : point gardé pour l'appel -->
+    <section id="garde" aria-labelledby="h-garde">
+      <div class="wrap">
+        <p class="kicker">Chose 3 · sous cadenas</p>
+        <h2 id="h-garde">La troisième, je te la garde pour l'appel.</h2>
+        <div class="locks">
+          <article class="lock">
+            <h3><svg width="22" height="26" viewBox="0 0 22 26" aria-hidden="true"><rect x="1" y="11" width="20" height="14" rx="3" fill="#1f1a2e"/><path d="M5 11V7a6 6 0 0 1 12 0v4" stroke="#1f1a2e" stroke-width="3" fill="none"/></svg>Tes promos</h3>
+            <div class="bars" aria-hidden="true"><span></span><span></span><span></span></div>
+            <p>Je te le montre en direct.</p>
+          </article>
+          <article class="lock">
+            <h3><svg width="22" height="26" viewBox="0 0 22 26" aria-hidden="true"><rect x="1" y="11" width="20" height="14" rx="3" fill="#1f1a2e"/><path d="M5 11V7a6 6 0 0 1 12 0v4" stroke="#1f1a2e" stroke-width="3" fill="none"/></svg>Ta candidature VIP</h3>
+            <div class="bars" aria-hidden="true"><span></span><span></span><span></span></div>
+            <p>Je te le montre en direct.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Trois possibilités -->
+    <section id="options" aria-labelledby="h-options">
+      <div class="wrap">
+        <p class="kicker">Et maintenant ?</p>
+        <h2 id="h-options">Trois façons de reprendre tes séries</h2>
+        <div class="opts">
+          <article>
+            <h3>Tu ne changes rien</h3>
+            <p>Celles qui sont prêtes achèteront. Les autres repartiront, comme le 1er décembre.</p>
+          </article>
+          <article>
+            <h3>Tu le fais seule</h3>
+            <p>Franchement, tu peux. Tu as la méthode et les exercices. Mais trouver la promesse qui donne envie de commencer, puis écrire chaque semaine, c'est un autre métier.</p>
+          </article>
+          <article class="reco">
+            <span class="reco-tag">Ce que je te conseille</span>
+            <h3>On le fait ensemble</h3>
+            <p>J'écris la page de ton défi gratuit, puis ta newsletter pour celles qui mettent du temps à passer à l'action : les 3 premiers mails, puis un par semaine, jusqu'à Bresilian Booty et jusqu'au VIP. Ensuite, une page de vente plus courte et rangée, et une VSL. Tu coaches. Je trouve les mots.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projection dans 1 mois -->
+    <section class="projection" aria-labelledby="h-proj">
+      <div class="wrap narrow">
+        <h2 id="h-proj">Dans 1 mois</h2>
+        <p>Imagine. Un matin, tu ouvres tes messages.</p>
+        <p class="msg"><small>Une queen</small>« J'ai commencé avec le défi gratuit. Je prends le programme. »</p>
+        <p style="margin:0">Elle n'était pas prête le 1er décembre. Elle l'est devenue, un mail après l'autre.</p>
+      </div>
+    </section>
+
+    <!-- 9. CTA -->
+    <section id="cta" aria-labelledby="h-cta">
+      <div class="wrap narrow">
+        <h2 id="h-cta">Maurane, on en parle 20 minutes ?</h2>
+        <p>J'ai pris le temps de regarder parce que ton 1er décembre est rare : des centaines de femmes qui lèvent la main. Chacune mérite une porte.</p>
+        <div class="reply">
+          <svg viewBox="0 0 120 40" aria-hidden="true"><g transform="translate(14 26) rotate(-14)"><rect x="0" y="0" width="80" height="12" rx="2" fill="#f5c518"/><rect x="80" y="0" width="12" height="12" fill="#f7c6d9"/><path d="M0 0 L-14 6 L0 12 Z" fill="#e9d3b5"/><path d="M-9 4 L-14 6 L-9 8 Z" fill="#1f1a2e"/></g></svg>
+          <span>Le crayon est à toi : réponds simplement au message qui t'a menée ici.</span>
+        </div>
+        <p class="ps"><strong>P.S.</strong> Même si on ne travaille pas ensemble : ajoute un 3e bouton gratuit à ton Linktree tant que ton post tourne, relié à un formulaire. Chaque prénom gardé aujourd'hui, c'est une queen que tu retrouveras demain.</p>
+        <p class="signature">Alexis</p>
+        <p class="presentation">Copywriter, formé à l'Académie de Copywriting. Avant ça, basketteur semi-pro et Master 2 en management du sport : les séries, les charges et le carnet, je connais.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    Page préparée par Alexis pour Maurane Labbaci (@la_fit_choune). Ce n'est pas son site officiel.<br>
+    Constats relevés les 01 et 02/12/2026, revus le 14/12/2026 · Les chiffres du simulateur sont des estimations · Aucun résultat garanti.
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+  root.classList.add('js');
+  if(!reduce.matches) root.classList.add('motion');
+
+  /* Tally : traits verts groupés par 5 */
+  function tally(svg,n,max){
+    var w=svg.viewBox.baseVal.width, html='', x=6, k=0;
+    n=Math.min(n,max||99);
+    for(var i=0;i<n;i++){
+      var inGroup=i%5;
+      if(inGroup===4){
+        var gx=x-36;
+        html+='<path d="M'+(gx-4)+' 28L'+(gx+31)+' 8" pathLength="1" style="--i:'+(k++)+'"/>';
+        x+=16;
+      }else{
+        if(x>w-4) break;
+        html+='<path d="M'+x+' 6v24" pathLength="1" style="--i:'+(k++)+'"/>';
+        x+=9;
+      }
+    }
+    svg.innerHTML=html;
+  }
+  document.querySelectorAll('.row .tally').forEach(function(s){tally(s,+s.getAttribute('data-n'));});
+
+  /* Intro en un geste */
+  var intro=document.getElementById('intro');
+  var h1=document.getElementById('h-hero');
+  function closeIntro(animated){
+    if(!root.classList.contains('intro-on')) return;
+    function done(){root.classList.remove('intro-on');intro.setAttribute('hidden','');h1.focus({preventScroll:true});}
+    if(animated){intro.classList.add('opening');setTimeout(done,720);}else{done();}
+  }
+  if(!reduce.matches){
+    root.classList.add('intro-on');
+    document.getElementById('open-book').focus();
+  }
+  document.getElementById('open-book').addEventListener('click',function(){closeIntro(true);});
+  document.getElementById('skip-intro').addEventListener('click',function(e){e.preventDefault();closeIntro(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeIntro(false);});
+
+  /* Révélation au scroll */
+  var els=document.querySelectorAll('[data-reveal]');
+  if(!('IntersectionObserver' in window) || reduce.matches){
+    els.forEach(function(el){el.classList.add('is-in');});
+  }else{
+    var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -10% 0px',threshold:.15});
+    els.forEach(function(el){io.observe(el);});
+  }
+
+  /* Scène : le carnet, série par série */
+  var rows=[].slice.call(document.querySelectorAll('.row'));
+  var suite=document.getElementById('suite');
+  var progress=document.getElementById('progress');
+  suite.classList.add('locked');
+  function update(){
+    var n=rows.filter(function(r){return r.classList.contains('is-done');}).length;
+    if(n<rows.length){
+      progress.innerHTML='Séries cochées : <b>'+n+' / '+rows.length+'</b>. La suite s’ouvre quand la séance est complète.';
+    }else{
+      progress.innerHTML='Séance notée. Trois séries à reprendre, et la première est à 0 : c’est là que tout se joue. <a href="#recit">Lire la suite ↓</a>';
+      suite.classList.remove('locked');
+    }
+  }
+  rows.forEach(function(r,i){
+    var b=r.querySelector('.check');
+    b.addEventListener('click',function(){
+      if(r.classList.contains('is-done')) return;
+      r.classList.add('is-done');
+      b.setAttribute('aria-pressed','true');
+      b.textContent='Série '+(i+1)+' cochée';
+      update();
+    });
+  });
+  update();
+
+  /* Maquette : bascule */
+  var mock=document.getElementById('mock');
+  document.querySelectorAll('.toggle button').forEach(function(b){
+    b.addEventListener('click',function(){
+      mock.setAttribute('data-mode',b.getAttribute('data-mode'));
+      document.querySelectorAll('.toggle button').forEach(function(o){o.setAttribute('aria-pressed',o===b?'true':'false');});
+    });
+  });
+
+  /* Simulateur */
+  var eur=new Intl.NumberFormat('fr-FR',{maximumFractionDigits:0});
+  var dec=new Intl.NumberFormat('fr-FR',{maximumFractionDigits:1});
+  var PRICE=289;
+  var kw=document.getElementById('kw'),optin=document.getElementById('optin'),buy=document.getElementById('buy');
+  function $(id){return document.getElementById(id);}
+  function calc(){
+    var k=+kw.value,o=+optin.value/100,b=+buy.value/100;
+    var subs=k*o, sales=subs*b, m=sales*PRICE, y=m*12;
+    $('o-kw').textContent=eur.format(k);
+    $('o-optin').textContent=dec.format(o*100)+' %';
+    $('o-buy').textContent=dec.format(b*100)+' %';
+    $('r-subs').textContent=eur.format(Math.round(subs));
+    $('r-sales').textContent=dec.format(sales);
+    $('r-with').textContent=eur.format(Math.round(m))+' €';
+    $('r-gap-m').textContent=eur.format(Math.round(m))+' €';
+    $('r-gap-y').textContent=eur.format(Math.round(y))+' €';
+    $('r-formula').textContent=eur.format(k)+' × '+dec.format(o*100)+' % × '+dec.format(b*100)+' % × '+PRICE+' €';
+    var q=Math.round(sales);
+    tally($('r-tally'),q,20);
+    $('r-fin').textContent = q<1
+      ? 'Avec ces réglages, la série 1 reste à 0 ou presque. Bouge un curseur : c’est ton carnet.'
+      : 'Soit environ '+eur.format(q)+(q>1?' queens':' queen')+' de plus par mois dans ton groupe WhatsApp. Et une série 1 qui n’est plus à 0.';
+  }
+  [kw,optin,buy].forEach(function(el){el.addEventListener('input',calc);});
+  calc();
+})();
+</script>
+</body>
+</html>
