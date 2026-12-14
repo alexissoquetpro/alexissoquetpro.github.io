@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Lola, trois juges regardent ton formulaire</title>
+<meta name="description" content="Un petit audit pour Lola : ce que vivent ses futurs élèves entre sa vidéo et son formulaire.">
+<meta property="og:title" content="Lola, trois juges regardent ton formulaire">
+<meta property="og:description" content="Un petit audit, 5 minutes, avec un simulateur à toucher.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=Montserrat:ital,wght@0,700;0,800;1,800;1,900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --nuit:#0c0d12; --plateau:#16181f; --craie:#f1f2f4; --blanc:#ffffff; --encre:#14151b; --gris:#555967; --trait:#d3d6de;
+  --bleu:#3425c9; --bleu-clair:#b9b4ff; --rouge:#c01219; --jaune:#ffd21f;
+  --titre:"Montserrat",system-ui,sans-serif; --texte:"Hanken Grotesk",system-ui,sans-serif;
+  --maxw:1080px; --gutter:20px; --ease:cubic-bezier(.2,.7,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--craie);color:var(--encre);font:400 18px/1.6 var(--texte);overflow-x:hidden}
+h1,h2,h3{font-family:var(--titre);line-height:1.14;margin:0 0 .6em;text-wrap:balance}
+h1{font-style:italic;font-weight:900;font-size:clamp(1.85rem,4.9vw,3.3rem);letter-spacing:-.02em}
+h2{font-style:italic;font-weight:800;font-size:clamp(1.6rem,3.8vw,2.6rem);letter-spacing:-.015em}
+h3{font-weight:800;font-size:1.12rem}
+p{margin:0 0 1em;max-width:62ch}
+a{color:inherit;text-underline-offset:3px}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--jaune);outline-offset:3px}
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 var(--gutter)}
+section{padding:64px 0}
+.skip{position:absolute;left:8px;top:-70px;z-index:10;background:var(--blanc);color:var(--encre);padding:12px 16px}
+.skip:focus{top:8px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.nuit{background:var(--nuit);color:var(--craie)}
+.num{display:inline-block;font:800 .95rem/1 var(--titre);padding:8px 12px;margin-bottom:18px;background:var(--bleu);color:#fff}
+.source{font-size:.85rem;color:var(--gris);overflow-wrap:anywhere}
+.nuit .source{color:#b4b8c5}.nuit .resultat .source{color:var(--gris)}.film+.source{margin:18px 0 26px}.curseur small a{display:inline-block;padding:14px 4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;font:800 1rem/1.2 var(--titre);background:var(--blanc);color:var(--encre);text-decoration:none;border:0;border-radius:4px;cursor:pointer}
+.btn:hover{background:var(--jaune)}
+
+/* Les trois lumières */
+.rampe{display:flex;justify-content:center;gap:clamp(12px,3vw,34px);padding:clamp(14px,2.4vw,26px);border-radius:10px;
+  background:linear-gradient(180deg,#34373f 0,#1d1f26 12%,#13141a 80%,#24262d 100%);
+  box-shadow:inset 0 1px 0 #555a66,inset 0 -2px 0 #000,0 30px 60px rgba(0,0,0,.55)}
+.lampe{--d:clamp(74px,17vw,178px);position:relative;width:var(--d);height:var(--d);border-radius:50%;flex:none;
+  background:linear-gradient(150deg,#6d7280,#22242b 45%,#0b0c10 75%,#494d58);box-shadow:0 4px 10px rgba(0,0,0,.7)}
+.lampe::before{content:"";position:absolute;inset:8%;border-radius:50%;
+  background:repeating-radial-gradient(circle at 50% 50%,rgba(255,255,255,.05) 0 2px,rgba(0,0,0,.16) 2px 5px),radial-gradient(circle at 42% 34%,#4b4f5a,#23252c 55%,#121318);
+  box-shadow:inset 0 0 18px #000;transition:background .25s,box-shadow .35s}
+.lampe::after{content:"";position:absolute;left:24%;top:17%;width:30%;height:17%;border-radius:50%;background:rgba(255,255,255,.28);filter:blur(3px);transform:rotate(-28deg)}
+.lampe[data-etat="blanc"]::before{background:repeating-radial-gradient(circle at 50% 50%,rgba(255,255,255,.35) 0 2px,rgba(150,170,210,.14) 2px 5px),radial-gradient(circle,#fff 0 38%,#eaf0ff 62%,#b5c4ea);box-shadow:inset 0 0 12px #fff,0 0 34px 6px rgba(220,230,255,.65),0 0 100px 20px rgba(190,208,255,.35)}
+.lampe[data-etat="rouge"]::before{background:repeating-radial-gradient(circle at 50% 50%,rgba(255,180,160,.22) 0 2px,rgba(90,0,0,.2) 2px 5px),radial-gradient(circle,#ff8066 0 14%,#ff2a22 46%,#a50509);box-shadow:inset 0 0 14px #ff6a55,0 0 34px 6px rgba(255,42,34,.6),0 0 100px 20px rgba(255,30,24,.3)}
+.rampe.petite{padding:10px 14px;gap:12px;display:inline-flex;box-shadow:inset 0 1px 0 #555a66}
+.rampe.petite .lampe{--d:46px}
+.rampe.petite .lampe[data-etat]::before{box-shadow:0 0 12px rgba(255,255,255,.25)}
+
+/* Hero */
+#hero{padding:34px 0 72px;position:relative;overflow:hidden;background:radial-gradient(90% 60% at 50% 12%,#2b2552 0,#15151f 48%,var(--nuit) 78%)}
+#hero .rampe{max-width:700px;margin:18px auto 44px}
+#hero .sur{font-weight:700;color:var(--bleu-clair);text-align:center;margin:0 auto}
+#hero .texte{max-width:880px}
+#hero .intro{font-size:1.16rem}
+.duree{display:inline-block;margin:14px 0 0 18px;color:#c3c6d1;font-size:.95rem}
+
+/* Parcours */
+.parcours{list-style:none;margin:34px 0;padding:0;display:grid;gap:0;border-top:2px solid var(--encre)}
+.parcours li{padding:16px 0;border-bottom:1px solid var(--trait);display:grid;grid-template-columns:1fr;gap:2px}
+.parcours b{font-family:var(--titre);font-weight:800}
+.parcours .trou{background:var(--bleu);color:#fff;padding:18px 16px;border:0}
+
+/* Juges */
+.juges{display:grid;gap:14px;margin:30px 0}
+.juge{text-align:left;width:100%;min-height:96px;background:var(--plateau);border:1px solid #3a3e4a;border-radius:8px;padding:18px;color:var(--craie);cursor:pointer;display:grid;grid-template-columns:64px 1fr;gap:16px;align-items:center}
+.juge:hover{border-color:#8f94a5}
+.juge .lampe{--d:62px}
+.juge .q{font:800 1.05rem/1.25 var(--titre);display:block}
+.juge .r{display:block;margin-top:6px;color:#d2d5df;font-size:1rem;line-height:1.45}
+.js .juge[aria-expanded="false"] .r{display:none}
+.js .juge[aria-expanded="false"] .q::after{content:"Voir son verdict";display:block;font:500 .9rem/1.4 var(--texte);color:var(--bleu-clair);margin-top:5px;text-decoration:underline}
+.verdict{font:italic 800 1.25rem/1.35 var(--titre);min-height:2.7em;max-width:none}
+
+/* Citation */
+.perso{background:var(--bleu);color:#fff}
+.perso blockquote{margin:0;font:italic 800 clamp(1.3rem,3vw,1.95rem)/1.35 var(--titre);max-width:26em;text-wrap:pretty}
+.perso footer{margin-top:20px;font:500 1rem/1.4 var(--texte)}
+
+/* Maquette */
+.simu{display:grid;gap:34px;margin-top:28px}
+.bascule{display:inline-flex;border:2px solid var(--encre);border-radius:6px;overflow:hidden;margin-bottom:20px;max-width:100%}
+.bascule button{min-height:50px;padding:0 18px;border:0;background:transparent;font:800 .95rem/1.2 var(--titre);cursor:pointer}
+.bascule button[aria-pressed="true"]{background:var(--encre);color:#fff}
+.tel{width:100%;max-width:372px;background:#fff;border:9px solid #16171c;border-radius:34px;overflow:hidden;box-shadow:0 24px 50px rgba(20,21,27,.22)}
+.tel .url{font-size:.78rem;background:#eceef2;color:#4c505c;text-align:center;padding:9px 8px}
+.ecran{height:560px;overflow-y:auto;font-size:.92rem;line-height:1.45}
+.ecran:focus-visible{outline-offset:-4px}
+.ecran p{margin:0 0 .7em}
+.tally .couv{height:36px;background:var(--bleu)}
+.tally .in{padding:14px 18px 18px}.tally .champ{margin-bottom:7px}.tally .champ b{font-size:.76rem;margin-bottom:3px}.tally .champ i{height:21px}.tally .champ.budget{padding:7px 9px}.tally .champ.budget em{margin-top:4px}
+.tally .tt{font:800 1.28rem/1.2 var(--titre);margin-bottom:10px}
+.champ{margin-bottom:14px}
+.champ b{font:700 .84rem/1.3 var(--titre);display:block;margin-bottom:5px}
+.champ i{display:block;height:34px;border:1px solid #cfd3dc;border-radius:6px}
+.champ.budget{background:#ffe5e5;outline:2px solid var(--rouge);padding:10px;border-radius:4px}
+.champ.budget em{display:block;font-style:normal;color:var(--rouge);font-weight:700;margin-top:7px}
+.faux{display:inline-block;background:#16171c;color:#fff;font-weight:700;padding:9px 16px;border-radius:6px}
+.lp .haut{background:linear-gradient(155deg,#1b1c26,#37308c);color:#fff;padding:30px 18px 26px}
+.lp .haut .g{font:italic 900 1.5rem/1.14 var(--titre);margin-bottom:12px}
+.lp .haut .faux{background:var(--jaune);color:var(--encre)}
+.lp .bloc{padding:20px 18px;border-bottom:1px solid #e2e4ea;position:relative}
+.lp .bloc>b{font:800 1.02rem/1.25 var(--titre);display:block;margin-bottom:9px}
+.lp ol{margin:0;padding-left:1.2em}
+.formules{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.formules span{border:1px solid #cfd3dc;border-radius:6px;padding:10px;font-weight:700;font-size:.85rem}
+.formules small{display:block;font-weight:500;color:var(--bleu);margin-top:3px}
+.pt{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--jaune);color:var(--encre);font:800 .8rem/1 var(--titre);margin-right:7px}
+.change{list-style:none;margin:0;padding:0}
+.change li{padding:15px 0;border-top:1px solid var(--trait);display:grid;grid-template-columns:34px 1fr}
+[hidden]{display:none!important}
+
+/* Pub */
+.film{margin:28px 0 10px}
+.film .barre{display:flex;height:74px;border-radius:6px;overflow:hidden;color:#fff;font:800 .95rem/1.15 var(--titre)}
+.film .barre span{display:flex;align-items:center;justify-content:center;text-align:center;padding:4px}
+.film .b1{width:4.6%;background:#7b7f8c}.film .b2{width:49.1%;background:var(--rouge)}.film .b3{width:46.3%;background:var(--bleu)}
+.film .temps{position:relative;height:26px;font-size:.88rem;color:var(--gris);margin-top:6px}
+.film .temps span{position:absolute;transform:translateX(-50%)}
+
+/* Simulateur */
+.calc{display:grid;gap:26px;margin-top:26px}
+.curseur{padding:14px 0;border-top:1px solid #3a3e4a}
+.curseur label{display:flex;justify-content:space-between;gap:16px;font-weight:700}
+.curseur output{font:800 1.1rem/1.3 var(--titre);color:var(--jaune);white-space:nowrap}
+.curseur small{display:block;color:#b4b8c5;font-size:.88rem;line-height:1.45}
+.curseur input{width:100%;height:48px;margin:0;accent-color:var(--jaune);cursor:pointer}
+.resultat{background:var(--blanc);color:var(--encre);border-radius:8px;padding:24px;align-self:start}
+.resultat dl{margin:0}
+.resultat dl div{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid var(--trait)}
+.resultat dt,.resultat dd{margin:0}.resultat dd{font:800 1.1rem/1.4 var(--titre);white-space:nowrap}
+.gros{font:italic 900 clamp(2rem,6vw,2.9rem)/1.1 var(--titre);color:var(--bleu);margin:6px 0 4px}
+
+/* Possibilités */
+.choix{display:grid;gap:0;margin-top:26px}
+.choix article{padding:24px 0;border-top:2px solid var(--encre)}
+.choix .ens{background:var(--bleu);color:#fff;border:0;padding:28px 24px;border-radius:8px}
+.signature{font:italic 900 2rem/1.1 var(--titre);margin:26px 0 6px}
+.ps{border-top:1px solid #3a3e4a;padding-top:20px;margin-top:30px}
+body>footer{background:var(--nuit);color:#b4b8c5;font-size:.86rem;padding:26px 0;border-top:1px solid #2b2e38}
+
+@media (min-width:760px){
+  section{padding:100px 0}
+  #hero{padding:40px 0 90px}
+  .parcours li{grid-template-columns:260px 1fr;gap:20px;align-items:baseline}
+  .parcours .trou{padding:20px 18px;margin:0 -18px}
+  .juges{grid-template-columns:repeat(3,1fr)}
+  .juge{grid-template-columns:1fr;align-content:start;min-height:250px;padding:24px}
+  .juge .lampe{--d:84px}
+  .simu{grid-template-columns:372px 1fr;gap:64px;align-items:center}
+  .calc{grid-template-columns:1.15fr 1fr;gap:60px}
+  .choix{grid-template-columns:1fr 1fr 1.25fr;gap:36px;align-items:start}
+}
+@media (max-width:420px){.bascule{display:flex}.bascule button{flex:1;padding:0 8px}.duree{display:block;margin-left:0}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#chose-1">Aller aux 3 choses</a>
+<main>
+
+<section id="hero" class="nuit" aria-labelledby="h-hero">
+  <div class="wrap">
+    <p class="sur">Petit audit rien que pour Lola</p>
+    <div class="rampe" id="rampe-hero" role="img" aria-label="Trois lumières de juges : une blanche, deux rouges. Essai refusé.">
+      <span class="lampe" data-etat="rouge"></span><span class="lampe" data-etat="rouge"></span><span class="lampe" data-etat="blanc"></span>
+    </div>
+    <div class="texte">
+      <h1 id="h-hero">Lola, 3 924 comptes ont vu ta pub. Et si on leur racontait ton coaching avant de leur demander leur budget ?</h1>
+      <p class="intro">Franchement, ton travail est super. Tu es à l'aise face caméra, et tu veux prouver aux gens qu'ils sont capables de bien plus que ce qu'ils imaginent. J'adore ta manière de faire.</p>
+      <p class="intro">Et j'ai remarqué 3 choses qui peuvent t'aider à bien démarrer.</p>
+      <a class="btn" href="#chose-1">Voir le verdict</a><span class="duree">5 minutes, avec un simulateur à toucher</span>
+    </div>
+  </div>
+</section>
+
+<section id="chose-1" aria-labelledby="h-1">
+  <div class="wrap">
+    <span class="num">Chose 1</span>
+    <h2 id="h-1">Entre ta vidéo et ton formulaire, il y a la place pour une page.</h2>
+    <p>Tu as ouvert tes places. Tu as même payé pour le faire savoir. Voici le chemin que tu proposes à quelqu'un qui ne te connaît pas encore.</p>
+    <ol class="parcours">
+      <li><b>Ta pub</b><span>3 924 comptes touchés, du 30 novembre au 3 décembre</span></li>
+      <li><b>Ton profil, puis ton Linktree</b><span>Quatre façons d'être coaché, citées en une ligne</span></li>
+      <li class="trou"><b>Ici, rien pour l'instant</b><span>Normal, tu démarres : pas encore de page qui raconte le coaching, la première séance, ou toi. Autant lancer ton activité sur les chapeaux de roue, non ?</span></li>
+      <li><b>Ton formulaire</b><span>8 questions obligatoires, dont le téléphone et le budget</span></li>
+    </ol>
+    <p class="source">Relevé le 14 décembre 2026 : <a href="https://www.facebook.com/ads/library/?id=1163835559470738" rel="noopener" target="_blank">ta pub dans la bibliothèque Meta</a>, <a href="https://linktr.ee/lolaesteve.coaching" rel="noopener" target="_blank">ton Linktree</a>, <a href="https://tally.so/r/vXyaY0" rel="noopener" target="_blank">ton formulaire</a>.</p>
+  </div>
+</section>
+
+<section class="nuit" aria-labelledby="h-juges">
+  <div class="wrap">
+    <h2 id="h-juges">Ton futur élève a trois juges dans la tête.</h2>
+    <p>Imagine. Un soir, il voit ta vidéo. Ça fait des mois qu'il se dit qu'il devrait s'y mettre. Il clique. Il arrive sur ton formulaire. Et là, comme en compétition, trois juges décident.</p>
+    <div class="juges">
+      <button class="juge" type="button" aria-expanded="true"><span class="lampe" data-etat="rouge"></span><span><span class="q">« Est-ce que c'est pour moi ? »</span><span class="r">Lumière rouge. Il débute, il a un peu honte. Rien ne lui dit que tu accompagnes aussi des gens comme lui.</span></span></button>
+      <button class="juge" type="button" aria-expanded="true"><span class="lampe" data-etat="rouge"></span><span><span class="q">« Qu'est-ce que j'achète ? »</span><span class="r">Lumière rouge. Combien de séances, comment, à quel prix ? Il ne sait pas. Mais on lui demande « Combien de budget ».</span></span></button>
+      <button class="juge" type="button" aria-expanded="true"><span class="lampe" data-etat="blanc"></span><span><span class="q">« Est-ce que je peux lui faire confiance ? »</span><span class="r">Lumière blanche. Ton Linktree dit que tu es diplômée, et ta vidéo donne envie.</span></span></button>
+    </div>
+    <p class="verdict" id="verdict" aria-live="polite">Une blanche, deux rouges. Premier essai refusé, mais il t'en reste deux.</p>
+    <p>Il ne te dit pas non. Il se dit « je verrai plus tard ». Toi, tu ne sauras jamais qu'il est passé.</p>
+    <p class="source">La règle : un essai est valide avec au moins deux lumières blanches sur trois (<a href="https://powerlifting-fa.com/blog/regles-ipf-ffforce-mouvement-valide" rel="noopener" target="_blank">règles IPF et FFForce</a>). Les pensées de ton élève, c'est moi qui les imagine.</p>
+  </div>
+</section>
+
+<section class="perso" aria-label="Le mot d'Alexis">
+  <div class="wrap">
+    <blockquote>« En vrai, Lola, tu ne commencerais jamais une première séance par "c'est quoi ton budget ?". Tu demanderais où la personne en est. Tu la rassurerais. Ta page, c'est cette première rencontre. Elle se passe juste sans toi. »</blockquote>
+    <footer>Alexis</footer>
+  </div>
+</section>
+
+<section aria-labelledby="h-simu">
+  <div class="wrap">
+    <h2 id="h-simu">Le même clic, avec ta page.</h2>
+    <p>Change de version, puis fais défiler le téléphone comme si tu étais ton futur élève.</p>
+    <div class="simu" id="simu">
+      <div>
+        <div class="bascule" role="group" aria-label="Version affichée">
+          <button type="button" id="b-auj" aria-pressed="true">Aujourd'hui</button>
+          <button type="button" id="b-avec" aria-pressed="false">Avec ta page</button>
+        </div>
+        <div class="tel">
+          <div class="url" id="url">tally.so</div>
+          <div class="ecran tally" id="e-auj" tabindex="0" role="region" aria-label="Ton formulaire aujourd'hui">
+            <div class="couv"></div>
+            <div class="in">
+              <p class="tt">Demande de coaching ✨</p>
+              <div class="champ"><b>Nom, Prénom *</b><i></i></div>
+              <div class="champ"><b>Ton numéro de téléphone *</b><i></i></div>
+              <div class="champ"><b>Ton adresse mail *</b><i></i></div>
+              <div class="champ"><b>Ton objectif *</b><i></i></div>
+              <div class="champ"><b>Ton expérience en musculation *</b><i></i></div>
+              <div class="champ"><b>Ce que tu attends de ce coaching ? *</b><i></i></div>
+              <div class="champ"><b>La prestation que tu cherches *</b><i></i></div>
+              <div class="champ budget"><b>Combien de budget […] pour atteindre tes objectifs ? *</b><i></i><em>C'est ici qu'il hésite.</em></div>
+              <span class="faux">Submit</span>
+            </div>
+          </div>
+          <div class="ecran lp" id="e-avec" tabindex="0" role="region" aria-label="Exemple de page de coaching" hidden>
+            <div class="haut">
+              <p class="g"><span class="pt">1</span>Tu es capable de bien plus que ce que tu imagines.</p>
+              <p>Même si tu n'as jamais touché une barre. Moi, c'est Lola, et je t'accompagne à ton rythme.</p>
+              <span class="faux">Je découvre le coaching</span>
+            </div>
+            <div class="bloc"><b><span class="pt">2</span>Notre première séance</b>
+              <ol><li>Tu me racontes où tu en es.</li><li>On regarde ensemble ce qui est faisable.</li><li>Tu repars avec [ton premier pas].</li></ol></div>
+            <div class="bloc"><b><span class="pt">3</span>Ta formule</b>
+              <div class="formules"><span>À domicile<small>[ton prix]</small></span><span>À distance<small>[ton prix]</small></span><span>En salle<small>[ton prix]</small></span><span>Small group<small>[ton prix]</small></span></div></div>
+            <div class="bloc"><b><span class="pt">4</span>Qui je suis</b>
+              <p>Coach sportive diplômée.</p>
+              <p>[Ton histoire, avec tes mots]</p></div>
+            <div class="bloc"><b>On en parle ?</b>
+              <div class="champ"><b>Ton prénom</b><i></i></div><div class="champ"><b>Ton adresse mail</b><i></i></div>
+              <span class="faux">Je raconte mon projet à Lola</span>
+              <p style="margin-top:14px"><u>Pas encore prêt ? Reçois mes mails.</u></p></div>
+          </div>
+        </div>
+        <p class="source" style="margin-top:14px">Maquette proposée par Alexis, exemple non publié. Les passages entre crochets t'appartiennent. Le formulaire est simplifié.</p>
+      </div>
+      <div>
+        <div class="rampe petite" id="rampe-simu" role="img" aria-label="Verdict : une blanche, deux rouges">
+          <span class="lampe" data-etat="rouge"></span><span class="lampe" data-etat="rouge"></span><span class="lampe" data-etat="blanc"></span>
+        </div>
+        <p class="verdict" id="v-simu" aria-live="polite" style="margin-top:16px">Aujourd'hui, il remplit avant de comprendre.</p>
+        <ol class="change">
+          <li><span class="pt">1</span><span><b>Il se reconnaît.</b> Ta plus belle phrase arrive dans ta vidéo après plus de 20 secondes. Ici, elle l'accueille.</span></li>
+          <li><span class="pt">2</span><span><b>Il sait ce qui l'attend.</b> L'inconnu fait peur. Une première séance racontée, beaucoup moins.</span></li>
+          <li><span class="pt">3</span><span><b>Il sait ce qu'il achète.</b> Tes formules sont claires, avec un repère de prix si tu en veux un.</span></li>
+          <li><span class="pt">4</span><span><b>Il te rencontre.</b> Ton histoire, c'est ce que personne d'autre ne peut raconter.</span></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:#fff" aria-labelledby="h-2">
+  <div class="wrap">
+    <span class="num">Chose 2</span>
+    <h2 id="h-2">Ceux qui hésitent ont juste besoin de temps.</h2>
+    <p>Entre « il faudrait que je m'y remette » et « je commence lundi », il peut se passer des semaines. Tu le sais mieux que moi.</p>
+    <p>Sur ton Linktree, il y a une porte pour ceux qui sont prêts. Pour les autres, je n'ai pas encore vu de newsletter. C'est le bon moment pour la lancer.</p>
+    <p>Une newsletter pour ceux qui mettent du temps à passer à l'action, ça ne sert pas à vendre plus fort. Ça sert à être encore là le jour où ils sont prêts. Et ces adresses sont à toi. Tes abonnés, eux, dépendent d'une application.</p>
+  </div>
+</section>
+
+<section aria-labelledby="h-3">
+  <div class="wrap">
+    <span class="num">Chose 3</span>
+    <h2 id="h-3">Ta pub te présente. La prochaine peut parler de lui.</h2>
+    <p>Ta vidéo est réussie. Pour tes abonnés, c'est une super annonce : ils te connaissent, ils sont contents pour toi. Mais une pub va surtout chez des gens qui ne savent pas qui tu es.</p>
+    <div class="film" role="img" aria-label="Ta vidéo de 44 secondes : l'accroche dure 2 secondes, puis tu parles de toi jusqu'à la 23e seconde, puis de lui jusqu'à la fin.">
+      <div class="barre" aria-hidden="true"><span class="b1"></span><span class="b2">Tu parles de toi</span><span class="b3">Tu parles de lui</span></div>
+      <div class="temps" aria-hidden="true"><span style="left:4.6%">2 s</span><span style="left:53.7%">23 s</span><span style="left:97%">44 s</span></div>
+    </div>
+    <p class="source">Découpage fait avec tes sous-titres, à la seconde près. La pub a été vue par 3 924 comptes, en France, de 18 à 65 ans et plus.</p>
+    <p>« J'ai une grande annonce à vous faire. » Toi, tu es fière, et tu as raison. Lui, il se demande : « et moi, là-dedans ? »</p>
+    <p>Le plus drôle, c'est que tu as déjà vécu une bien meilleure accroche. Celle-là, je te la garde pour l'appel.</p>
+  </div>
+</section>
+
+<section class="nuit" id="calcul" aria-labelledby="h-calc">
+  <div class="wrap">
+    <h2 id="h-calc">Fais le calcul avec moi.</h2>
+    <p>Je ne connais pas tes vrais chiffres, alors j'ai fait une estimation prudente. Bouge les curseurs avec les tiens.</p>
+    <div class="calc">
+      <div>
+        <div class="curseur"><label for="c1"><span>Personnes qui ouvrent ton formulaire chaque mois</span><output id="o1" for="c1">60</output></label><input id="c1" type="range" min="10" max="400" step="10" value="60"><small>Mon estimation : environ 1,5 % des 3 924 comptes touchés par ta pub.</small></div>
+        <div class="curseur"><label for="c2"><span>Sur 100, combien l'envoient aujourd'hui</span><output id="o2" for="c2">5</output></label><input id="c2" type="range" min="1" max="30" step="1" value="5"><small>Mon estimation : 8 réponses obligatoires, sans savoir ce qu'on achète.</small></div>
+        <div class="curseur"><label for="c3"><span>Sur 100, combien l'enverraient avec ta page</span><output id="o3" for="c3">10</output></label><input id="c3" type="range" min="1" max="50" step="1" value="10"><small>Mon hypothèse : ils savent pour qui, comment et combien.</small></div>
+        <div class="curseur"><label for="c4"><span>Demandes en plus par mois grâce aux mails</span><output id="o4" for="c4">1</output></label><input id="c4" type="range" min="0" max="10" step="1" value="1"><small>Mon hypothèse : une seule personne qui avait besoin de temps.</small></div>
+        <div class="curseur"><label for="c5"><span>Ce qu'un élève te règle par mois</span><output id="o5" for="c5">160 €</output></label><input id="c5" type="range" min="40" max="600" step="10" value="160"><small>Pas ton prix, un repère : 4 séances à 40 €, la moyenne affichée par <a href="https://www.superprof.fr/cours/coach-sportif/france/" rel="noopener" target="_blank">Superprof</a>.</small></div>
+      </div>
+      <div class="resultat">
+        <dl>
+          <div><dt>Aujourd'hui, par mois</dt><dd id="r1">160 €</dd></div>
+          <div><dt>Avec la page et les mails</dt><dd id="r2">370 €</dd></div>
+        </dl>
+        <p style="margin:20px 0 0">Ce que tu pourrais gagner en plus, selon mon estimation :</p>
+        <p class="gros"><span id="r3">210 €</span> par mois</p>
+        <p>soit <b id="r4">2 560 €</b> sur un an, avec une demande sur trois qui devient un élève.</p>
+        <p id="phrase" aria-live="polite">Et ça, c'est si chacun ne reste qu'un seul mois.</p>
+        <p class="source" style="margin:0">Une projection, pas une promesse. Ajuste avec tes chiffres.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-choix">
+  <div class="wrap">
+    <h2 id="h-choix">Maintenant, tu as trois possibilités.</h2>
+    <div class="choix">
+      <article><h3>Tu ne changes rien</h3><p>Tes vidéos continuent de plaire. Et chaque personne qui clique tombe sur les mêmes 8 questions.</p></article>
+      <article><h3>Tu le fais seule</h3><p>Franchement, tu peux. Mais il faudra deviner quoi dire, dans quel ordre, et pourquoi ça bloque. Le soir, entre deux séances.</p></article>
+      <article class="ens"><h3>On le fait ensemble</h3><p>Tu ne laisserais pas un débutant apprendre le soulevé de terre seul. Pas parce qu'il est nul. Parce qu'un œil extérieur voit ce qu'il ne sent pas.</p><p style="margin:0">Pour tes mots, c'est pareil, et c'est mon métier. Tu coaches. Je trouve les mots.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="nuit" aria-labelledby="h-cta">
+  <div class="wrap">
+    <p style="font-size:1.12rem">Imagine, dans un mois. Tu sors d'une séance, tu regardes ton téléphone. Quelqu'un t'a écrit pendant que tu coachais. Il a lu ta page, il a choisi sa formule, et il commence par « je me suis reconnu ».</p>
+    <div class="rampe petite" role="img" aria-label="Trois lumières blanches : essai réussi" style="margin:22px 0 30px"><span class="lampe" data-etat="blanc"></span><span class="lampe" data-etat="blanc"></span><span class="lampe" data-etat="blanc"></span></div>
+    <h2 id="h-cta">Lola, on en parle 20 minutes ?</h2>
+    <p>Tu démarres, et tu as déjà le plus difficile : une vraie histoire, et l'envie d'aider. Je te montre ce que je ferais en premier, et tu décides.</p>
+    <p><b>Réponds simplement à mon mail.</b></p>
+    <p class="signature">Alexis</p>
+    <p>Copywriter</p>
+    <p class="ps"><b>P.S.</b> Même si on ne travaille pas ensemble, ajoute une phrase en haut de ton formulaire pour dire ce qui se passe après l'envoi. « Je te réponds sous 48 h », par exemple. Ça rassure, et ça te prend deux minutes.</p>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">Page préparée par Alexis pour Lola Esteve. Ce n'est pas son site officiel.<br>Constats au 14 décembre 2026. Les chiffres du simulateur sont des estimations, aucun résultat n'est garanti.</div></footer>
+
+<script>
+(function(){
+  var d=document,root=d.documentElement,$=function(i){return d.getElementById(i)};
+  root.classList.add('js');
+  var calme=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Hero : les trois lumières s'allument ensemble, après un court suspense */
+  var hero=[].slice.call(d.querySelectorAll('#rampe-hero .lampe')),etats=['rouge','rouge','blanc'];
+  if(!calme){hero.forEach(function(l){l.removeAttribute('data-etat')});setTimeout(function(){hero.forEach(function(l,i){l.setAttribute('data-etat',etats[i])})},1100);}
+
+  /* Juges : un clic, un verdict */
+  var juges=[].slice.call(d.querySelectorAll('.juge')),fin=$('verdict').textContent;
+  juges.forEach(function(j){var l=j.querySelector('.lampe'),e=l.getAttribute('data-etat');
+    j.setAttribute('aria-expanded','false');l.removeAttribute('data-etat');
+    j.addEventListener('click',function(){j.setAttribute('aria-expanded','true');l.setAttribute('data-etat',e);maj();});});
+  function maj(){var n=juges.filter(function(j){return j.getAttribute('aria-expanded')==='false'}).length;
+    $('verdict').textContent=n===0?fin:(n===3?'Clique sur chaque juge pour voir sa lumière.':'Encore '+n+(n>1?' juges.':' juge.'));}
+  maj();
+
+  /* Maquette */
+  function montre(avec){
+    $('e-auj').hidden=avec;$('e-avec').hidden=!avec;
+    $('b-auj').setAttribute('aria-pressed',String(!avec));$('b-avec').setAttribute('aria-pressed',String(avec));
+    $('url').textContent=avec?'coaching avec Lola (exemple)':'tally.so';
+    [].forEach.call(d.querySelectorAll('#rampe-simu .lampe'),function(l,i){l.setAttribute('data-etat',avec?'blanc':etats[i])});
+    $('rampe-simu').setAttribute('aria-label',avec?'Verdict : trois blanches':'Verdict : une blanche, deux rouges');
+    $('v-simu').textContent=avec?'Avec ta page, il comprend avant de remplir.':"Aujourd'hui, il remplit avant de comprendre.";
+  }
+  $('b-auj').addEventListener('click',function(){montre(false)});
+  $('b-avec').addEventListener('click',function(){montre(true)});
+
+  /* Simulateur */
+  function euro(n){return Math.round(n/10)*10===0?'0 €':(Math.round(n/10)*10).toLocaleString('fr-FR')+' €'}
+  function calc(){
+    var v=[0,1,2,3,4,5].map(function(i){return i?+$('c'+i).value:0});
+    $('o1').textContent=v[1];$('o2').textContent=v[2];$('o3').textContent=v[3];$('o4').textContent=v[4];$('o5').textContent=v[5]+' €';
+    var a=v[1]*v[2]/100/3*v[5],b=(v[1]*v[3]/100+v[4])/3*v[5],e=Math.max(0,b-a);
+    $('r1').textContent=euro(a);$('r2').textContent=euro(b);$('r3').textContent=euro(e);$('r4').textContent=euro(e*12);
+    $('phrase').textContent=e>0?'Et ça, c\'est si chacun ne reste qu\'un seul mois.':'Avec ces chiffres, ta page actuelle suffit. Tant mieux !';
+  }
+  [1,2,3,4,5].forEach(function(i){$('c'+i).addEventListener('input',calc)});calc();
+})();
+</script>
+</body>
+</html>
