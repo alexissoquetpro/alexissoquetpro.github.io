@@ -1,0 +1,573 @@
+<!doctype html>
+<!-- Images à ajouter plus tard : déposer le fichier dans img/, puis remplir l'attribut ci-dessous.
+     data-hero="img/hero.webp"  (remplace la roue dessinée du hero)
+     data-photo="img/alexis.jpg"  (photo au-dessus de la signature) -->
+<html lang="fr" data-hero="" data-photo="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Élodie, ta barre tourne dans le vide</title>
+<meta name="description" content="Un petit audit pour Élodie : ce que vit sa cliente au moment où elle se décide.">
+<meta property="og:title" content="Élodie, ta barre tourne dans le vide">
+<meta property="og:description" content="Un petit audit, 5 minutes, avec un simulateur à toucher.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --rose:#f6d5dd; --rose-pale:#fdf1f3; --creme:#fffaf3; --blanc:#fff; --encre:#211219; --gris:#665059; --trait:#e5cdd4;
+  --framb:#a3285f; --framb-nuit:#3a1226; --or:#e0b84a; --or-sombre:#7d590c;
+  --titre:"Inter Tight",system-ui,sans-serif; --texte:"Inter",system-ui,sans-serif;
+  --maxw:1120px; --gutter:20px; --ease:cubic-bezier(.2,.7,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--creme);color:var(--encre);font:400 17px/1.62 var(--texte);overflow-x:hidden}
+svg,img{max-width:100%;display:block}
+h1,h2,h3{font-family:var(--titre);margin:0 0 .55em;text-wrap:balance}
+h1{font-weight:800;font-size:clamp(2.35rem,6vw,4.35rem);line-height:1.02;letter-spacing:-.035em}
+h2{font-weight:800;font-size:clamp(1.8rem,4.2vw,2.95rem);line-height:1.08;letter-spacing:-.028em}
+h3{font-weight:700;font-size:1.2rem;line-height:1.25;letter-spacing:-.01em}
+p{margin:0 0 1em;max-width:60ch;text-wrap:pretty}
+a{color:inherit;text-underline-offset:3px}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--framb);outline-offset:3px}
+.sombre :focus-visible,.perso :focus-visible{outline-color:var(--or)}
+[hidden]{display:none!important}
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 var(--gutter)}
+section{padding:68px 0}
+.skip{position:absolute;left:8px;top:-70px;z-index:10;background:var(--blanc);padding:12px 16px}
+.skip:focus{top:8px}
+.defs{position:absolute;width:0;height:0;overflow:hidden}
+.num{font:700 1.05rem/1.2 var(--titre);color:var(--framb);margin:0 0 12px}
+.source{font-size:.86rem;line-height:1.5;color:var(--gris);overflow-wrap:anywhere}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border:0;border-radius:6px;background:var(--framb);color:#fff;font:700 1.03rem/1.2 var(--titre);text-decoration:none;cursor:pointer}
+.btn:hover{background:#861e4c}
+
+/* La roue */
+.tourne{transition:transform 1s var(--ease)}
+.roue-btn{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;border-radius:12px;-webkit-tap-highlight-color:transparent}
+.geste{display:block;text-align:center;font:500 .98rem/1.45 var(--texte);color:var(--encre);min-height:3em;max-width:none;margin:0}
+.geste b{text-decoration:underline;text-underline-offset:4px}
+
+/* Hero */
+#hero{background:var(--rose);padding:30px 0 56px;overflow:hidden}
+.hero{display:grid;gap:30px}
+.sur{font-weight:500;margin-bottom:20px}
+.hero .accroche{font:700 clamp(1.2rem,2.2vw,1.5rem)/1.35 var(--titre);letter-spacing:-.01em;max-width:30em}
+h1 em{font-style:normal;color:var(--framb)}
+.duree{display:block;margin-top:14px;font-size:.95rem}
+.visuel{max-width:330px;margin:0 auto;width:100%}
+.visuel .photo{width:100%;border-radius:8px}
+
+/* Scène */
+#scene{background:var(--blanc)}
+.meca{display:flex;align-items:center;justify-content:space-between;position:relative;margin:34px 0 26px;gap:4px}
+.meca::before{content:"";position:absolute;left:60px;right:30px;top:50%;height:8px;margin-top:-4px;border-radius:4px;background:repeating-linear-gradient(62deg,#c79a55 0 5px,#8c6127 5px 7px,#dcb777 7px 10px)}
+.meca>svg{position:relative;flex:none}
+.meca .m-roue{width:84px}.meca .m-safran{width:40px}
+.maillon{position:relative;flex:none;width:58px;height:58px;padding:0;border:0;border-radius:50%;background:var(--blanc);cursor:pointer}
+.maillon svg{width:58px;height:58px}
+.maillon .casse{display:none}
+.maillon[data-etat="coupe"] .casse{display:block}.maillon[data-etat="coupe"] .ferme{display:none}
+.maillon[aria-expanded="true"]{box-shadow:0 0 0 3px var(--framb)}
+.maillon:hover{box-shadow:0 0 0 3px var(--or)}
+.etat{font:700 1.15rem/1.4 var(--titre);max-width:none}
+.fiches{display:grid;gap:30px}
+.fiche{border-top:3px solid var(--encre);padding-top:22px}
+.fiche .scene-txt{font-size:1.12rem}
+.options{display:grid;gap:10px;margin:18px 0}
+.options button{min-height:54px;padding:10px 20px;border:2px solid var(--encre);border-radius:6px;background:none;font-weight:700;cursor:pointer;text-align:left}
+.options button:hover{background:var(--rose-pale)}
+.options button[aria-pressed="true"]{background:var(--encre);color:#fff}
+.rep{font:700 1.2rem/1.4 var(--titre);color:var(--framb);min-height:2.8em}
+
+/* Chose 1 */
+.duo{display:grid;gap:34px}
+.chemin{list-style:none;margin:0;padding:0}
+.chemin li{padding:16px 0;border-bottom:1px solid var(--trait)}
+.chemin li:first-child{border-top:1px solid var(--trait)}
+.chemin b{display:block;font-family:var(--titre);font-size:1.1rem}
+.capture{margin:0;background:#fff;border:1px solid var(--trait);border-radius:6px;overflow:hidden;box-shadow:0 18px 40px rgba(90,20,50,.12)}
+.capture img{width:100%;height:auto}
+.capture figcaption{padding:12px 16px;border-top:1px solid var(--trait);font-size:.86rem;color:var(--gris)}
+.cotes{display:grid;gap:22px;margin-top:38px}
+.cotes h3{margin-bottom:.35em}
+
+/* Citation */
+.perso{background:var(--framb);color:#fff}
+.perso blockquote{margin:0;font:700 clamp(1.5rem,3.4vw,2.3rem)/1.28 var(--titre);letter-spacing:-.02em;max-width:24em;text-wrap:pretty}
+.perso p{margin:22px 0 0}
+
+/* Maquette */
+#simu{background:var(--rose-pale)}
+.bascule{display:flex;max-width:460px;border:2px solid var(--encre);border-radius:8px;overflow:hidden;margin:24px 0 14px}
+.bascule button{flex:1;min-height:52px;padding:0 12px;border:0;background:none;font:700 1rem/1.2 var(--titre);cursor:pointer}
+.bascule button[aria-pressed="true"]{background:var(--encre);color:#fff}
+.bascule :focus-visible{outline-offset:-5px}
+.simu{display:grid;gap:34px;margin-top:22px}
+.ecrans{display:grid;gap:26px;justify-items:center}
+.tel{width:100%;max-width:310px;margin:0}
+.tel>div{height:500px;border:8px solid #1c1216;border-radius:32px;overflow:hidden;background:#fff;font-size:.86rem;line-height:1.4;box-shadow:0 22px 44px rgba(90,20,50,.18)}
+.tel figcaption{font-weight:500;text-align:center;font-size:.92rem;margin-top:12px}
+.tel p{margin:0 0 .6em;max-width:none}
+.lt{height:100%;padding:20px 14px;background:radial-gradient(circle at 70% 10%,#4a3520,#17120e 70%);color:#fff;text-align:center}
+.lt .nom{font:600 1.25rem/1.2 Georgia,serif;color:#d9ab52;margin-bottom:2px}
+.lt .porte{display:block;background:#fff;color:#1b1216;border-radius:6px;padding:10px 8px;margin-top:8px}
+.lt .prog{outline:3px solid #f08bb0;padding-top:38px;background:linear-gradient(#1d3866 0 30px,#fff 30px)}
+.lt .grande{background:linear-gradient(120deg,#c79a33,#efd27e);padding:24px 12px;margin-top:18px;font:700 1.12rem/1.25 var(--titre)}
+.lt .grande small{display:block;font:500 .82rem/1.4 var(--texte);margin-top:6px}
+.lt .douce{background:none;color:#fff;border:1px solid #bfa98c;padding:14px 10px;margin-top:14px}
+.lt .reste{margin-top:22px;color:#e6dacb}
+.sg{height:100%;display:flex;flex-direction:column}
+.sg .page{background:#0d0c0a;color:#f2e8d5;text-align:center;padding:26px 16px;flex:1}
+.sg .page b{font:600 1.3rem/1.2 Georgia,serif;color:#d4af5a;display:block;margin-bottom:10px}
+.sg .page span,.rv .cta-m{display:block;background:#d4af5a;color:#1b1216;font-weight:700;padding:13px 8px;border-radius:4px}
+.sg .clic{background:var(--framb);color:#fff;text-align:center;padding:9px;font-weight:700}
+.sg .err{flex:1;display:grid;place-content:center;text-align:center;padding:16px;color:#0b2545}
+.sg .err b{font-size:1.06rem}
+.rv{padding:18px 16px;text-align:center}
+.rv .logo{font:400 1.5rem/1 Georgia,serif;letter-spacing:.3em;margin-right:-.3em;color:#8a6414;margin-bottom:12px}
+.rv .t{font:800 1.16rem/1.16 var(--titre);letter-spacing:-.02em;margin-bottom:10px}
+.video{height:118px;border-radius:6px;background:linear-gradient(135deg,#7d2350,#c06a8e);color:#fff;display:grid;place-content:center;justify-items:center;gap:6px;font-weight:700;margin-bottom:10px}
+.video i{width:0;height:0;border:13px solid transparent;border-left:20px solid #fff;border-right:0}
+.rv .pour{background:var(--rose-pale);border:1px solid var(--trait);border-radius:6px;padding:10px;text-align:left;margin-bottom:10px}
+.rv .autre{margin-top:14px;text-decoration:underline}
+.pt{display:inline-grid;place-items:center;width:25px;height:25px;flex:none;border-radius:50%;background:var(--framb);color:#fff;font:700 .84rem/1 var(--titre);vertical-align:middle;margin-right:5px}
+.change{list-style:none;margin:0;padding:0}
+.change li{display:grid;grid-template-columns:36px 1fr;padding:15px 0;border-top:1px solid var(--trait)}
+.relie{display:flex;align-items:center;gap:0;margin:0 0 4px;max-width:460px}
+.relie svg{flex:none}.relie .r{width:60px}.relie .s{width:30px}
+.relie i{height:7px;border-radius:3px;background:repeating-linear-gradient(62deg,#c79a55 0 5px,#8c6127 5px 7px,#dcb777 7px 10px);flex:1;transition:margin .7s var(--ease)}
+.relie i:first-of-type{margin-right:36px}
+.relie[data-etat="relie"] i:first-of-type{margin-right:0}
+.relie .tourne,.relie .barre{transition:transform .8s var(--ease)}
+.relie[data-etat="relie"] .tourne{transform:rotate(360deg)}
+.mails{margin-top:56px}
+.mails ol{list-style:none;margin:20px 0 14px;padding:0;display:grid}
+.mails li{padding:18px 0;border-top:2px solid var(--encre)}
+.mails time{display:block;color:var(--framb);font-weight:700;font-size:.95rem}
+.mails b{display:block;font:700 1.2rem/1.3 var(--titre);margin:4px 0}
+
+/* Simulateur */
+.sombre{background:var(--framb-nuit);color:#fdeef2}
+.calc{display:grid;gap:30px;margin-top:28px}
+.curseur{padding:14px 0;border-top:1px solid #74435a}
+.curseur label{display:flex;justify-content:space-between;gap:16px;font-weight:700}
+.curseur output{font:800 1.2rem/1.3 var(--titre);color:var(--or);white-space:nowrap}
+.curseur input{width:100%;height:48px;margin:0;accent-color:var(--or);cursor:pointer}
+.curseur small{display:block;color:#e5c5d0;font-size:.9rem;line-height:1.5}
+.resultat{position:relative;background:var(--creme);color:var(--encre);border-radius:10px;padding:26px;align-self:start;overflow:hidden}
+.resultat .coin{width:132px;margin:0 auto 14px}
+.resultat dl{margin:0}
+.resultat dl div{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--trait)}
+.resultat dt,.resultat dd{margin:0}.resultat dd{font:800 1.15rem/1.4 var(--titre);white-space:nowrap}
+.gros{font:800 clamp(2.1rem,6vw,3rem)/1.1 var(--titre);letter-spacing:-.03em;color:var(--framb);margin:4px 0}
+
+/* Chose 2 */
+.face{display:grid;gap:0;margin:28px 0 10px}
+.face blockquote{margin:0;padding:24px 22px;font:700 1.22rem/1.4 var(--titre)}
+.face blockquote span{display:block;font:500 .95rem/1.4 var(--texte);margin-bottom:8px}
+.face .oui{background:var(--rose)}
+.face .non{background:var(--encre);color:#fff}
+
+/* Chose 3 */
+#chose-3{background:var(--rose-pale)}
+.cadenas{max-width:620px;background:#fff;border:1px solid var(--trait);border-radius:10px;padding:26px;margin-top:24px}
+.cadenas h3{display:flex;align-items:center;gap:12px;font-size:1.4rem}
+.cadenas .barres{display:grid;gap:11px;margin:18px 0 22px}
+.cadenas .barres i{height:12px;border-radius:6px;background:#dcc9d0}
+.cadenas .barres i:nth-child(2){width:88%}.cadenas .barres i:nth-child(3){width:57%}
+.cadenas p:last-child{margin:0;font-weight:700}
+
+/* Possibilités */
+.choix{display:grid;margin-top:26px}
+.choix article{padding:24px 0;border-top:2px solid var(--encre)}
+.choix p:last-child{margin:0}
+.choix .ens{background:var(--framb);color:#fff;border:0;border-radius:10px;padding:28px 24px;margin-top:8px}
+
+/* CTA */
+#cta{background:var(--rose)}
+.fin{display:grid;gap:34px}
+.fin .imagine{font-size:1.14rem}
+.signature{font:800 2.2rem/1.1 var(--titre);letter-spacing:-.03em;margin:28px 0 4px}
+.portrait{width:96px;height:96px;border-radius:50%;object-fit:cover;margin-top:24px}
+.ps{border-top:2px solid var(--encre);padding-top:18px;margin-top:30px}
+.safran-cta{transition:transform .9s var(--ease);transition-delay:.12s}
+body>footer{background:var(--encre);color:#e3cfd6;font-size:.86rem;padding:26px 0}
+body>footer p{max-width:none;margin:0}
+
+@media (max-width:359px){.meca .m-roue{width:62px}.meca .m-safran{width:28px}.meca{gap:2px}.maillon,.maillon svg{width:52px;height:52px}}
+@media (min-width:640px){.options{grid-template-columns:auto auto;justify-content:start}.ecrans{grid-template-columns:1fr 1fr;align-items:start}}
+@media (min-width:860px){
+  body{font-size:18px}
+  section{padding:104px 0}
+  #hero{padding:34px 0 60px}
+  .hero{grid-template-columns:1.22fr 1fr;gap:56px;align-items:center}
+  .visuel{max-width:400px}
+  .meca{margin:44px 0 36px}
+  .meca::before{height:12px;margin-top:-6px;left:100px;right:50px}
+  .meca .m-roue{width:210px}.meca .m-safran{width:92px}
+  .maillon,.maillon svg{width:92px;height:92px}
+  .duo{grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+  .cotes{grid-template-columns:1fr 1fr;gap:60px}
+  .simu{grid-template-columns:640px 1fr;gap:48px;align-items:center}
+  .mails ol{grid-template-columns:repeat(3,1fr);gap:34px}
+  .calc{grid-template-columns:1.15fr 1fr;gap:64px}
+  .face{grid-template-columns:1fr 1fr}
+  .face blockquote{padding:34px 32px;font-size:1.4rem}
+  .choix{grid-template-columns:1fr 1fr 1.25fr;gap:38px;align-items:start}
+  .choix .ens{margin:0}
+  .fin{grid-template-columns:1.3fr 1fr;gap:70px;align-items:center}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#scene">Aller aux trois liaisons</a>
+
+<svg class="defs" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="bois" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9743a"/><stop offset=".45" stop-color="#8a4c20"/><stop offset="1" stop-color="#552a10"/></linearGradient>
+    <linearGradient id="tourne" x1="0" x2="1"><stop offset="0" stop-color="#5a2c11"/><stop offset=".35" stop-color="#c98549"/><stop offset=".6" stop-color="#96562a"/><stop offset="1" stop-color="#472008"/></linearGradient>
+    <linearGradient id="laiton" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b8"/><stop offset=".35" stop-color="#d9ac42"/><stop offset=".7" stop-color="#93691a"/><stop offset="1" stop-color="#e9c767"/></linearGradient>
+    <radialGradient id="moyeu" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#fff5cf"/><stop offset=".4" stop-color="#deb24b"/><stop offset="1" stop-color="#7f5810"/></radialGradient>
+    <linearGradient id="lame" x1="0" x2="1"><stop offset="0" stop-color="#6b3616"/><stop offset=".3" stop-color="#a9652f"/><stop offset="1" stop-color="#5a2c11"/></linearGradient>
+    <pattern id="corde" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><rect width="10" height="10" fill="#cfa15c"/><rect width="10" height="2.4" fill="#83591f"/><rect y="5" width="10" height="2" fill="#e8cb92"/></pattern>
+    <g id="rayon">
+      <path d="M-7-36C-13-56-6-64-6-78-6-88-11-92-10-108H10C11-92 6-88 6-78 6-64 13-56 7-36Z" fill="url(#tourne)"/>
+      <path d="M-6-146C-8-154-13-160-12-174-11-188-6-197 0-197S11-188 12-174C13-160 8-154 6-146Z" fill="url(#tourne)"/>
+      <rect x="-9" y="-151" width="18" height="6" rx="2" fill="url(#laiton)"/><rect x="-8" y="-82" width="16" height="5" rx="2" fill="url(#laiton)"/>
+    </g>
+    <symbol id="roue" viewBox="-200 -200 400 400">
+      <use href="#rayon"/><use href="#rayon" transform="rotate(45)"/><use href="#rayon" transform="rotate(90)"/><use href="#rayon" transform="rotate(135)"/><use href="#rayon" transform="rotate(180)"/><use href="#rayon" transform="rotate(225)"/><use href="#rayon" transform="rotate(270)"/><use href="#rayon" transform="rotate(315)"/>
+      <circle r="127" fill="none" stroke="#3d1b08" stroke-width="43"/>
+      <circle r="127" fill="none" stroke="url(#bois)" stroke-width="39"/>
+      <circle r="139" fill="none" stroke="#e0a568" stroke-opacity=".45" stroke-width="2"/>
+      <circle r="127" fill="none" stroke="#4a210b" stroke-width="10"/><circle r="127" fill="none" stroke="url(#laiton)" stroke-width="7"/>
+      <g stroke="#3d1b08" stroke-width="1.6"><path d="M41-100L56-135M100-41L135-56M100 41L135 56M41 100L56 135M-41 100L-56 135M-100 41L-135 56M-100-41L-135-56M-41-100L-56-135"/></g>
+      <g fill="url(#moyeu)" stroke="#5e3f09" stroke-width="1"><circle cy="-127" r="6.5"/><circle cy="127" r="6.5"/><circle cx="127" r="6.5"/><circle cx="-127" r="6.5"/><circle cx="90" cy="90" r="6.5"/><circle cx="-90" cy="90" r="6.5"/><circle cx="90" cy="-90" r="6.5"/><circle cx="-90" cy="-90" r="6.5"/></g>
+      <circle r="46" fill="#3d1b08"/><circle r="44" fill="url(#bois)"/><circle r="33" fill="#5e3f09"/><circle r="31" fill="url(#moyeu)"/>
+      <text y="13" text-anchor="middle" font-family="Inter Tight,Arial,sans-serif" font-weight="800" font-size="37" fill="#5e3f09">€</text>
+    </symbol>
+    <symbol id="safran" viewBox="0 0 120 190">
+      <rect x="20" y="0" width="17" height="180" rx="5" fill="url(#laiton)"/>
+      <path d="M37 34H62C92 44 110 92 110 138C110 160 98 172 78 172H37Z" fill="url(#lame)" stroke="#3d1b08" stroke-width="2"/>
+      <path d="M54 37V171M72 50V171M90 75V168" stroke="#3d1b08" stroke-opacity=".5" stroke-width="1.6" fill="none"/>
+      <g fill="url(#laiton)" stroke="#5e3f09"><rect x="14" y="58" width="64" height="12" rx="3"/><rect x="14" y="132" width="80" height="12" rx="3"/></g>
+      <g fill="#5e3f09"><circle cx="50" cy="64" r="2.6"/><circle cx="68" cy="64" r="2.6"/><circle cx="50" cy="138" r="2.6"/><circle cx="82" cy="138" r="2.6"/></g>
+    </symbol>
+    <symbol id="m-ferme" viewBox="0 0 92 92"><rect x="17" y="30" width="58" height="32" rx="16" fill="none" stroke="#5e3f09" stroke-width="13"/><rect x="17" y="30" width="58" height="32" rx="16" fill="none" stroke="url(#laiton)" stroke-width="10"/></symbol>
+    <symbol id="m-casse" viewBox="0 0 92 92"><g fill="none" stroke-linecap="round"><path d="M38 24L29 23A16 16 0 0 0 23 54L33 57" stroke="#6f163d" stroke-width="13"/><path d="M38 24L29 23A16 16 0 0 0 23 54L33 57" stroke="#c9457f" stroke-width="9"/><path d="M55 36L65 38A16 16 0 0 1 61 69L50 67" stroke="#6f163d" stroke-width="13"/><path d="M55 36L65 38A16 16 0 0 1 61 69L50 67" stroke="#c9457f" stroke-width="9"/></g></symbol>
+  </defs>
+</svg>
+
+<main>
+<section id="hero" aria-labelledby="h-hero">
+  <div class="wrap hero">
+    <div>
+      <p class="sur">Petit audit rien que pour Élodie</p>
+      <h1 id="h-hero">Élodie, ta cliente dit enfin oui. Et ton bouton lui dit <em>non</em>.</h1>
+      <p class="accroche">Ta barre tourne très bien. Elle n'est juste plus reliée au gouvernail.</p>
+      <p>Franchement, ton travail est super. Tu parles d'argent avec douceur, et on sent que tu es passée par là. J'adore ta manière de faire.</p>
+      <p>Mais j'ai remarqué 3 choses.</p>
+      <a class="btn" href="#scene">Voir ce qui ne répond plus</a>
+      <span class="duree">5 minutes, avec un calcul à faire ensemble</span>
+    </div>
+    <div class="visuel" id="visuel">
+      <button class="roue-btn" id="roue-hero" type="button" aria-label="Tourner la barre" aria-describedby="g-hero">
+        <svg viewBox="0 0 400 650" aria-hidden="true">
+          <path d="M200 200V448" stroke="#4b2d0c" stroke-width="17"/><path d="M200.1 200V448" stroke="url(#corde)" stroke-width="14"/>
+          <g fill="none" stroke="#b98743" stroke-width="3" stroke-linecap="round"><path transform="translate(0 12)" d="M195 434Q192 446 182 455M199 434Q199 450 194 462M202 434Q206 448 204 464M205 434Q210 444 219 452"/></g>
+          <use href="#safran" x="179" y="512" width="86" height="136"/>
+          <g class="tourne" id="g-roue" style="transform-origin:200px 200px"><use href="#roue" x="0" y="0" width="400" height="400"/></g>
+        </svg>
+      </button>
+      <p class="geste" id="g-hero" aria-live="polite"><b>Tourne-la</b>, pour voir.</p>
+    </div>
+  </div>
+</section>
+
+<section id="scene" aria-labelledby="h-scene">
+  <div class="wrap">
+    <h2 id="h-scene">Prends la barre à la place de ta cliente.</h2>
+    <p>Entre elle et toi, il y a trois liaisons. Touche-les une par une. À chaque fois, une décision à prendre.</p>
+    <div class="meca">
+      <svg class="m-roue" viewBox="0 0 400 400" aria-hidden="true"><g class="tourne" id="s-roue" style="transform-origin:200px 200px"><use href="#roue" width="400" height="400"/></g></svg>
+      <button class="maillon" type="button" data-f="0" data-etat="coupe" aria-controls="f0" aria-label="Première liaison : ton bouton"><svg class="ferme" aria-hidden="true"><use href="#m-ferme"/></svg><svg class="casse" aria-hidden="true"><use href="#m-casse"/></svg></button>
+      <button class="maillon" type="button" data-f="1" data-etat="coupe" aria-controls="f1" aria-label="Deuxième liaison : ton agenda"><svg class="ferme" aria-hidden="true"><use href="#m-ferme"/></svg><svg class="casse" aria-hidden="true"><use href="#m-casse"/></svg></button>
+      <button class="maillon" type="button" data-f="2" data-etat="coupe" aria-controls="f2" aria-label="Troisième liaison : ton cadeau"><svg class="ferme" aria-hidden="true"><use href="#m-ferme"/></svg><svg class="casse" aria-hidden="true"><use href="#m-casse"/></svg></button>
+      <svg class="m-safran" viewBox="0 0 120 190" aria-hidden="true"><use href="#safran" width="120" height="190"/></svg>
+    </div>
+    <p class="etat" id="etat" aria-live="polite">Trois liaisons, trois coupures.</p>
+    <div class="fiches">
+      <article class="fiche" id="f0">
+        <h3>Ton bouton</h3>
+        <p class="scene-txt">Il est 22 h. Elle a lu toute ta page Signature. Elle se décide, elle clique sur « Je candidate ». Une page d'erreur s'ouvre. À sa place, tu fais quoi ?</p>
+        <div class="options"><button type="button" data-r="Toi, tu sais qu'il y en a un. Elle, non.">Je cherche un autre chemin</button><button type="button" data-r="Et demain, elle se dira que ce n'était pas le moment.">Je ferme la page</button></div>
+        <p class="rep" aria-live="polite"></p>
+      </article>
+      <article class="fiche" id="f1">
+        <h3>Ton agenda</h3>
+        <p class="scene-txt">Elle s'est reconnue dans un témoignage. Elle ouvre ton agenda. Et là, elle lit que ce n'est pas adapté à sa situation. Tu fais quoi ?</p>
+        <div class="options"><button type="button" data-r="Et c'est toi qui devras annuler.">Je réserve quand même</button><button type="button" data-r="Et tu ne sauras peut-être jamais pourquoi.">Je repars sans rien dire</button></div>
+        <p class="rep" aria-live="polite"></p>
+      </article>
+      <article class="fiche" id="f2">
+        <h3>Ton cadeau</h3>
+        <p class="scene-txt">Elle voit ton cadeau de décembre. Elle en a besoin. Mais pour l'avoir, il y a un geste à faire. Elle hésite. Tu fais quoi ?</p>
+        <div class="options"><button type="button" data-r="Toi, oui. Tu es à l'aise avec le sujet. Elle, pas encore.">Je le demande</button><button type="button" data-r="Elle aussi, peut-être. Et personne ne la voit passer.">Je passe mon tour</button></div>
+        <p class="rep" aria-live="polite"></p>
+      </article>
+    </div>
+    <a class="btn" id="b-suite" href="#chose-1">Voir la première chose</a>
+  </div>
+</section>
+
+<div id="suite">
+<section id="chose-1" aria-labelledby="h-1">
+  <div class="wrap">
+    <p class="num">Chose 1</p>
+    <h2 id="h-1">Ton Linktree mène encore à l'ancienne page.</h2>
+    <div class="duo">
+      <ol class="chemin">
+        <li><b>Ton Linktree</b>« Découvre notre programme Phare Révofinances Signature »</li>
+        <li><b>Ta page Signature</b>Quatre boutons « Je candidate pour la prochaine promotion ». Celle qui est affichée finit le 21 décembre.</li>
+        <li><b>Le clic</b>Les quatre boutons ouvrent la même erreur.</li>
+      </ol>
+      <figure class="capture"><img src="data:image/webp;base64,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" width="800" height="150" alt="Capture de la page ouverte par le bouton : « Cette URL Calendly n'est pas valable. »"><figcaption>Ce que voit ta cliente après « Je candidate ». Capture du 14 décembre 2026.</figcaption></figure>
+    </div>
+    <div class="cotes">
+      <div><h3>Ce que vit ta cliente</h3><p>Elle a peut-être hésité des mois. Elle ose enfin. Et l'écran lui répond que ce n'est pas valable. Quand on doute déjà de soi avec l'argent, on ne se dit pas « le lien est cassé ». On se dit « c'est un signe ».</p></div>
+      <div><h3>Ce que ça te coûte</h3><p>Pas des curieuses. Celles qui ont lu jusqu'au bouton. Pendant ce temps, ta page REVEAL a ta vidéo, tes témoignages et un agenda ouvert. Tu la montres peut-être ailleurs. Dans ton Linktree, elle n'y est pas.</p></div>
+    </div>
+    <p class="source">Relevé le 14 décembre 2026 : <a href="https://linktr.ee/revofinances" target="_blank" rel="noopener">ton Linktree</a>, <a href="https://revofinances.systeme.io/programme_signature" target="_blank" rel="noopener">ta page Signature</a>, <a href="https://calendly.com/elodie_gaillard_coach/revofinances" target="_blank" rel="noopener">le lien des boutons</a>, <a href="https://go.revofinances.com/reveal" target="_blank" rel="noopener">ta page REVEAL</a>. Ton check-up et ta chaîne YouTube, eux, mènent bien à ton agenda.</p>
+  </div>
+</section>
+
+<section class="perso" aria-label="Le mot d'Alexis">
+  <div class="wrap">
+    <blockquote>« C'est trop dommage, Élodie. Le plus dur, elle l'a fait : se décider. Il ne lui manquait qu'une porte qui s'ouvre. »</blockquote>
+    <p>Alexis</p>
+  </div>
+</section>
+
+<section id="simu" aria-labelledby="h-simu">
+  <div class="wrap">
+    <h2 id="h-simu">Le même clic, avec la barre reliée.</h2>
+    <p>Change de version, et regarde les deux écrans avec ses yeux.</p>
+    <div class="bascule" role="group" aria-label="Version affichée">
+      <button type="button" id="b-auj" aria-pressed="true">Aujourd'hui</button>
+      <button type="button" id="b-avec" aria-pressed="false">Avec la barre reliée</button>
+    </div>
+    <div class="relie" id="relie" data-etat="coupe" aria-hidden="true"><svg class="r" viewBox="0 0 400 400"><g class="tourne" style="transform-origin:200px 200px"><use href="#roue" width="400" height="400"/></g></svg><i></i><i></i><svg class="s" viewBox="0 0 120 190"><use href="#safran" width="120" height="190"/></svg></div>
+    <div class="simu">
+      <div>
+        <div class="ecrans" id="e-auj">
+          <figure class="tel"><div><div class="lt">
+            <p class="nom">RévoFinances</p><p>Mets tes finances au service de ta vie</p>
+            <span class="porte">Ton check-up financier</span><span class="porte">Le bilan en 15 minutes</span><span class="porte">La Lettre Révo</span><span class="porte">Ma chaîne YouTube</span><span class="porte prog">Révofinances Signature</span><span class="porte">L'ebook</span>
+          </div></div><figcaption>Six portes. Elle choisit seule.</figcaption></figure>
+          <figure class="tel"><div><div class="sg">
+            <div class="page"><b>Révofinances Signature</b><p>Elle lit toute la page.</p><span>Je candidate pour la prochaine promotion</span></div>
+            <div class="clic">Elle clique</div>
+            <div class="err"><b>Cette URL Calendly n'est pas valable.</b></div>
+          </div></div><figcaption>La barre tourne. Rien ne bouge.</figcaption></figure>
+        </div>
+        <div class="ecrans" id="e-avec" hidden>
+          <figure class="tel"><div><div class="lt">
+            <p class="nom">RévoFinances</p><p>Mets tes finances au service de ta vie</p>
+            <span class="porte grande"><span class="pt">1</span>Reprends le pouvoir sur ton argent<small>Découvre REVEAL en vidéo</small></span>
+            <span class="porte douce"><span class="pt">4</span>Pas encore prête ? Commence par ici, en douceur.</span>
+            <p class="reste">Ma chaîne YouTube<br>L'ebook</p>
+          </div></div><figcaption>Une grande porte, une porte douce.</figcaption></figure>
+          <figure class="tel"><div><div class="rv">
+            <p class="logo">REVEAL</p><p class="t">Tu as de grandes ambitions pour ta vie. Et pour ta liberté financière ?</p>
+            <div class="video"><i></i><span><span class="pt">2</span>Mon histoire, 4 min 31</span></div>
+            <div class="pour"><span class="pt">3</span><b>Ce rendez-vous est pour toi si…</b><br>[tes conditions, dites avec tes mots]</div>
+            <span class="cta-m">Je réserve mes 45 minutes</span>
+            <p class="autre">Pas encore ? Je t'écris.</p>
+          </div></div><figcaption>Elle sait que c'est pour elle. Elle réserve.</figcaption></figure>
+        </div>
+        <p class="source" style="margin:18px 0 0">Maquette simplifiée, proposée par Alexis. Rien n'est publié.</p>
+      </div>
+      <ol class="change">
+        <li><span class="pt">1</span><span><b>Une porte principale.</b> Quand on est perdue avec l'argent, choisir entre six boutons, c'est déjà un effort.</span></li>
+        <li><span class="pt">2</span><span><b>Ta vidéo l'accueille.</b> Ton histoire la rassure mieux que n'importe quel argument.</span></li>
+        <li><span class="pt">3</span><span><b>Elle sait si c'est pour elle.</b> Avant de choisir une date. Pas après.</span></li>
+        <li><span class="pt">4</span><span><b>Une porte pour les autres.</b> « Pas maintenant » ne veut pas dire « jamais ».</span></li>
+      </ol>
+    </div>
+    <div class="mails">
+      <h3>Derrière la porte douce, trois premiers mails</h3>
+      <ol>
+        <li><time>Tout de suite</time><b>« Tu n'es pas en retard »</b>Elle dépose la honte.</li>
+        <li><time>3 jours après</time><b>« Moi aussi, je cochais toutes les cases »</b>Elle découvre ton histoire.</li>
+        <li><time>7 jours après</time><b>« Une seule décision, cette semaine »</b>Elle avance, à sa mesure.</li>
+      </ol>
+      <p class="source">Des exemples d'objets, à accorder avec ce que ta Lettre Révo envoie déjà.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sombre" id="calcul" aria-labelledby="h-calc">
+  <div class="wrap">
+    <h2 id="h-calc">Fais le calcul avec moi.</h2>
+    <p>Je ne connais pas tes vrais chiffres, alors j'ai fait une estimation prudente. Bouge les curseurs avec les tiens.</p>
+    <div class="calc">
+      <div>
+        <div class="curseur"><label for="c1"><span>Visites de ta page programme, par mois</span><output id="o1" for="c1">100</output></label><input id="c1" type="range" min="20" max="1000" step="10" value="100"><small>Mon estimation : moins de 8 % de tes 1 254 abonnés.</small></div>
+        <div class="curseur"><label for="c2"><span>Sur 100 visiteuses, combien cliquent pour candidater</span><output id="o2" for="c2">3</output></label><input id="c2" type="range" min="1" max="15" step="1" value="3"><small>Mon estimation. La plupart regardent, peu se décident.</small></div>
+        <div class="curseur"><label for="c3"><span>Sur 100 candidates, combien te rejoignent</span><output id="o3" for="c3">20</output></label><input id="c3" type="range" min="5" max="60" step="5" value="20"><small>Mon estimation : une sur cinq.</small></div>
+        <div class="curseur"><label for="c4"><span>Valeur d'un accompagnement</span><output id="o4" for="c4">2 500 €</output></label><input id="c4" type="range" min="500" max="6000" step="100" value="2500"><small>Un chiffre rond, pour l'exemple. Mets le tien.</small></div>
+        <div class="curseur"><label for="c5"><span>Après l'erreur, combien retrouvent un autre chemin</span><output id="o5" for="c5">50 %</output></label><input id="c5" type="range" min="0" max="100" step="5" value="50"><small>Mon hypothèse la plus fragile. Ton check-up et YouTube mènent à ton agenda, alors je suppose qu'une sur deux s'en sort seule. Une barre reliée, c'est toutes celles qui cliquent.</small></div>
+      </div>
+      <div class="resultat">
+        <svg class="coin" viewBox="0 0 400 400" aria-hidden="true"><g class="tourne" id="c-roue" style="transform-origin:200px 200px"><use href="#roue" width="400" height="400"/></g></svg>
+        <dl>
+          <div><dt>Aujourd'hui, par mois</dt><dd id="r1">750 €</dd></div>
+          <div><dt>Avec la barre reliée</dt><dd id="r2">1 500 €</dd></div>
+        </dl>
+        <p style="margin:22px 0 0">Ce que tu laisses sur la table, selon mon estimation :</p>
+        <p class="gros"><span id="r3">750 €</span> par mois</p>
+        <p>soit <b id="r4">9 000 €</b> par an.</p>
+        <p id="phrase" aria-live="polite">Environ 3,6 accompagnements par an. Pas besoin de plus d'abonnés. Juste d'une barre qui répond.</p>
+        <p class="source" style="margin:0">Une projection, pas une promesse. Ajuste avec tes chiffres.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="chose-2" aria-labelledby="h-2">
+  <div class="wrap">
+    <p class="num">Chose 2</p>
+    <h2 id="h-2">Tes conditions sont saines. Elles arrivent juste trop tard.</h2>
+    <div class="face">
+      <blockquote class="oui"><span>Un témoignage, sur ta page REVEAL :</span>« Des années de surendettement → 3 656 € sur son LEP »</blockquote>
+      <blockquote class="non"><span>Ton agenda REVEAL, après le clic :</span>« Il n'est pas adapté aux situations de surendettement ou de découvert chronique. »</blockquote>
+    </div>
+    <p class="source">Relevé le 14 décembre 2026 : <a href="https://go.revofinances.com/reveal" target="_blank" rel="noopener">page REVEAL</a>, dans « Découvrir d'autres témoignages », <a href="https://go.revofinances.com/decouverte" target="_blank" rel="noopener">agenda REVEAL</a>. Je n'ai pas vu ces conditions sur la page REVEAL.</p>
+    <div class="cotes">
+      <div><h3>Ce que vit ta cliente</h3><p>Elle s'est dit « c'est moi ». Puis elle découvre, calendrier ouvert, qu'elle n'entre pas. Elle ne pense pas « ce n'est pas le bon programme ». Elle pense « même là, je n'ai pas ma place ».</p></div>
+      <div><h3>Ce que ça te coûte</h3><p>Des rendez-vous à annuler. Et des femmes que tu pourrais accompagner dans six mois, qui n'oseront peut-être plus revenir.</p></div>
+    </div>
+    <p>Une newsletter pour celles qui mettent du temps à passer à l'action, ça ne sert pas à vendre plus fort. Ça sert à être encore là le jour où elles sont prêtes. Ta Lettre Révo existe déjà. Je n'ai pas lu tes mails, alors je ne les juge pas.</p>
+  </div>
+</section>
+
+<section id="chose-3" aria-labelledby="h-3">
+  <div class="wrap">
+    <p class="num">Chose 3</p>
+    <h2 id="h-3">La dernière, je te la garde pour l'appel.</h2>
+    <p>Elle n'est même pas dans le calcul.</p>
+    <div class="cadenas">
+      <h3><svg width="30" height="34" viewBox="0 0 30 34" aria-hidden="true"><path d="M8 15V10a7 7 0 0 1 14 0v5" fill="none" stroke="#a3285f" stroke-width="3.4"/><rect x="3" y="14" width="24" height="18" rx="4" fill="#a3285f"/><circle cx="15" cy="23" r="2.8" fill="#fff"/></svg>Ton cadeau de décembre</h3>
+      <div class="barres" aria-hidden="true"><i></i><i></i><i></i></div>
+      <p class="source">Vu sur tes reels des <a href="https://www.instagram.com/reel/DgaI_nGN39Q/" target="_blank" rel="noopener">1er</a> et <a href="https://www.instagram.com/reel/DgdFMhdNh0o/" target="_blank" rel="noopener">2 décembre 2026</a>.</p>
+      <p>Je te le montre en direct.</p>
+    </div>
+  </div>
+</section>
+
+<section style="background:#fff" aria-labelledby="h-choix">
+  <div class="wrap">
+    <h2 id="h-choix">Maintenant, c'est toi qui décides.</h2>
+    <p>Trois possibilités, sans pression.</p>
+    <div class="choix">
+      <article><h3>Tu ne changes rien</h3><p>Tes reels continuent de donner envie. Et celles qui passent par ta page Signature continuent de cliquer dans le vide.</p></article>
+      <article><h3>Tu le fais seule</h3><p>Franchement, tu peux. Remettre un lien, c'est rapide. Trouver les mots pour celle qui hésite, quand on connaît son sujet par cœur, c'est autre chose.</p></article>
+      <article class="ens"><h3>On le fait ensemble</h3><p>Tu évites à tes coachées des années de recherches. Pour tes mots, c'est pareil, et c'est mon métier.</p><p>Je relie ton Linktree, REVEAL et tes mails. Tu valides tout. Tu accompagnes, je trouve les mots. Jamais l'inverse.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="cta" aria-labelledby="h-cta">
+  <div class="wrap fin">
+    <div>
+      <p class="imagine">Imagine, dans un mois. Un soir, une femme regarde ta vidéo jusqu'au bout. Elle sait que c'est pour elle. Elle prend la barre. Et cette fois, ça répond.</p>
+      <h2 id="h-cta">Élodie, on en parle 20 minutes ?</h2>
+      <p>Tu aides des femmes à construire la vie qu'elles veulent. Ce serait dommage qu'un lien décide à leur place. Je te montre ce que je ferais en premier, et tu décides.</p>
+      <p><b>Réponds simplement à mon mail.</b></p>
+      <div id="portrait"></div>
+      <p class="signature">Alexis</p>
+      <p>Copywriter. Avant, vente et conseil bancaire à La Poste. Moi aussi, j'ai quitté le salariat pour me lancer.</p>
+      <p class="ps"><b>P.S.</b> Même si on ne travaille pas ensemble, clique ce soir sur tes boutons Signature, depuis ton téléphone. Puis mets REVEAL à la place dans ton Linktree. Deux minutes, et la barre répond déjà un peu mieux.</p>
+    </div>
+    <div class="visuel">
+      <button class="roue-btn" id="roue-cta" type="button" aria-label="Tourner la barre reliée" aria-describedby="g-cta">
+        <svg viewBox="0 0 400 560" aria-hidden="true">
+          <path d="M200 200V440" stroke="#4b2d0c" stroke-width="17"/><path d="M200.1 200V440" stroke="url(#corde)" stroke-width="14"/>
+          <g class="safran-cta" id="g-safran" style="transform-origin:200px 430px"><use href="#safran" x="179" y="423" width="86" height="136"/></g>
+          <g class="tourne" id="g-roue2" style="transform-origin:200px 200px"><use href="#roue" width="400" height="400"/></g>
+        </svg>
+      </button>
+      <p class="geste" id="g-cta" aria-live="polite"><b>Tourne-la</b>, maintenant.</p>
+    </div>
+  </div>
+</section>
+</div>
+</main>
+
+<footer><div class="wrap"><p>Page préparée par Alexis pour Élodie Gaillard Yeung (RévoFinances). Ce n'est pas son site officiel.<br>Constats au 14 décembre 2026. Les chiffres du simulateur sont des estimations, aucun résultat n'est garanti.<br>Tout investissement comporte un risque de perte en capital.</p></div></footer>
+
+<script>
+(function(){
+  var d=document,root=d.documentElement,$=function(i){return d.getElementById(i)};
+  function tous(s,c){return [].slice.call((c||d).querySelectorAll(s))}
+
+  /* Images facultatives : voir les attributs de la balise html */
+  if(root.dataset.hero){var h=new Image();h.className='photo';h.alt='Illustration : une femme prend en main une grande roue de barre, dans un salon parisien.';h.onload=function(){$('visuel').innerHTML='';$('visuel').appendChild(h)};h.src=root.dataset.hero}
+  if(root.dataset.photo){var p=new Image();p.className='portrait';p.alt='Alexis';p.onload=function(){$('portrait').appendChild(p)};p.src=root.dataset.photo}
+
+  function rot(el,a){el.style.transform='rotate('+a+'deg)'}
+
+  /* Hero : la roue tourne, rien ne bouge. CTA : elle entraîne le gouvernail. */
+  var a1=0,a2=0;
+  $('roue-hero').addEventListener('click',function(){a1+=360;rot($('g-roue'),a1);$('g-hero').textContent='Elle tourne. En bas, rien ne bouge.'});
+  $('roue-cta').addEventListener('click',function(){a2+=360;rot($('g-roue2'),a2);rot($('g-safran'),a2/360%2?-18:0);$('g-cta').textContent='Et là, ça répond. On la relie ensemble ?'});
+
+  /* Scène : trois liaisons, une décision à chaque fois */
+  var m=tous('.maillon'),f=tous('.fiche'),faits={};
+  $('suite').hidden=true;$('b-suite').hidden=true;
+  m.forEach(function(b,i){
+    b.setAttribute('data-etat','ok');b.setAttribute('aria-expanded','false');f[i].hidden=true;
+    b.addEventListener('click',function(){m.forEach(function(x,j){x.setAttribute('aria-expanded',String(i===j));f[j].hidden=i!==j});if(!faits[i])$('etat').textContent='À toi de décider.';else dire()});
+    var o=tous('.options button',f[i]);
+    o.forEach(function(x){x.setAttribute('aria-pressed','false');x.addEventListener('click',function(){
+      o.forEach(function(y){y.setAttribute('aria-pressed',String(y===x))});
+      f[i].querySelector('.rep').textContent=x.getAttribute('data-r');
+      faits[i]=1;b.setAttribute('data-etat','coupe');rot($('s-roue'),Object.keys(faits).length*360);dire();
+    })});
+  });
+  function dire(){
+    var n=3-Object.keys(faits).length;
+    $('etat').textContent=n===0?'Trois liaisons, trois coupures. Et une barre qui tourne dans le vide.':(n===3?'Touche la première liaison.':(n===2?'Encore deux liaisons.':'Encore une liaison.'));
+    if(n===0){$('suite').hidden=false;$('b-suite').hidden=false}
+  }
+  dire();
+
+  /* Maquette */
+  function montre(avec){
+    $('e-auj').hidden=avec;$('e-avec').hidden=!avec;
+    $('b-auj').setAttribute('aria-pressed',String(!avec));$('b-avec').setAttribute('aria-pressed',String(avec));
+    $('relie').setAttribute('data-etat',avec?'relie':'coupe');
+  }
+  $('b-auj').addEventListener('click',function(){montre(false)});
+  $('b-avec').addEventListener('click',function(){montre(true)});
+
+  /* Simulateur */
+  function euro(n){return Math.round(n).toLocaleString('fr-FR')+' €'}
+  function calc(){
+    var v=[1,2,3,4,5].map(function(i){return +$('c'+i).value});
+    $('o1').textContent=v[0].toLocaleString('fr-FR');$('o2').textContent=v[1];$('o3').textContent=v[2];$('o4').textContent=euro(v[3]);$('o5').textContent=v[4]+' %';
+    var nb=v[0]*v[1]/100*v[2]/100,avec=nb*v[3],auj=avec*v[4]/100,e=avec-auj,an=nb*(1-v[4]/100)*12;
+    $('r1').textContent=euro(auj);$('r2').textContent=euro(avec);$('r3').textContent=euro(e);$('r4').textContent=euro(e*12);
+    $('phrase').textContent=e>0?'Environ '+an.toLocaleString('fr-FR',{maximumFractionDigits:1})+' accompagnement'+(an>=2?'s':'')+' par an. Pas besoin de plus d\'abonnés. Juste d\'une barre qui répond.':'Avec ces chiffres, toutes retrouvent leur chemin. Tant mieux !';
+    rot($('c-roue'),Math.max(-90,Math.min(340,(e*12-9000)/100)));
+  }
+  [1,2,3,4,5].forEach(function(i){$('c'+i).addEventListener('input',calc)});calc();
+})();
+</script>
+</body>
+</html>
