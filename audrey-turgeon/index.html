@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Audrey, ta cliente est venue à sa Money Date</title>
+<meta name="description" content="Un petit audit pour Audrey Turgeon (Finance Consciente) : sept boutons vers un agenda vide, la page d'attente qui garde une place, et le calcul à faire ensemble.">
+<meta property="og:title" content="Audrey, ta cliente est venue à sa Money Date. La chaise d'en face est vide.">
+<meta property="og:description" content="Sept boutons l'invitent à un rendez-vous. Il n'y a personne au rendez-vous.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Roboto:wght@400;500;700&family=La+Belle+Aurore&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#f8f4ed; --linen:#f1e9de; --paper:#fffdf9; --line:#e2d6c7; --rule:#ece3d6;
+  --taupe:#443e39; --taupe-2:#5d544c; --night:#262a2b; --muted:#6a6058;
+  --rose:#e9cfc6; --rose-2:#d9b2a5; --brick:#94463f; --amber:#d99a4e; --wood:#b79a7c; --wood-2:#8a705a;
+  --font-title:"Instrument Serif", Georgia, serif;
+  --font-body:"Roboto", system-ui, sans-serif;
+  --font-hand:"La Belle Aurore", "Segoe Script", cursive;
+  --maxw:1120px; --gutter:20px; --ease:cubic-bezier(.2,.7,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--night);font:400 17px/1.65 var(--font-body);overflow-x:hidden}
+img,svg{max-width:100%;display:block}
+h1,h2,h3{font-family:var(--font-title);font-weight:400;line-height:1.1;margin:0 0 .5em;text-wrap:balance;color:var(--taupe)}
+h1{font-size:clamp(2.4rem,7vw,4.3rem)}
+h2{font-size:clamp(1.9rem,4.8vw,2.9rem)}
+h3{font-size:1.45rem}
+h1 em,h2 em{font-style:italic;color:var(--brick)}
+p{margin:0 0 1em}
+a{color:var(--taupe);text-underline-offset:3px}
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 var(--gutter)}
+.wrap.narrow{max-width:740px}
+section{padding:64px 0}
+:focus-visible{outline:3px solid var(--brick);outline-offset:3px}
+button,.btn{font:inherit;min-height:48px;min-width:48px;cursor:pointer}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:0 24px;border-radius:999px;border:0;font-weight:500;text-decoration:none}
+.btn-dark{background:var(--taupe);color:#fff}
+.btn-dark:hover{background:var(--night)}
+.skip{position:absolute;left:8px;top:-60px;z-index:60;background:var(--night);color:#fff;padding:10px 14px}
+.skip:focus{top:8px}
+.kicker{font-size:.78rem;font-weight:500;text-transform:uppercase;letter-spacing:.16em;color:var(--muted);margin:0 0 .9em}
+.src{font-size:.85rem;color:var(--muted)}
+.src a{color:var(--muted)}
+.hand{font-family:var(--font-hand)}
+
+/* Révélation */
+.js.motion [data-reveal]{opacity:0;transform:translateY(16px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.js.motion [data-reveal].is-in{opacity:1;transform:none}
+.js.motion [data-reveal][data-delay="1"]{transition-delay:.12s}
+.js.motion [data-reveal][data-delay="2"]{transition-delay:.24s}
+
+/* Intro : allumer la chandelle */
+.intro{display:none}
+.intro-on .intro{display:flex;position:fixed;inset:0;z-index:50;background:radial-gradient(ellipse at 50% 60%,#3a332e 0%,#1f1c1a 75%);align-items:center;justify-content:center;flex-direction:column;gap:18px;padding:24px;text-align:center;transition:opacity .3s ease}
+.intro-on body{overflow:hidden}
+.intro .skip-intro{position:absolute;top:14px;right:16px;color:#fff;font-weight:500;padding:12px 16px;min-height:48px;display:inline-flex;align-items:center;border-radius:999px;background:rgba(255,255,255,.08);text-underline-offset:3px}
+.intro-msg{font-family:var(--font-title);color:#fff;font-size:clamp(1.7rem,5.4vw,2.5rem);margin:0;line-height:1.15}
+.intro-sub{color:#e6dccf;font-size:.95rem;margin:0;max-width:30em}
+.intro-candle{width:110px;height:170px}
+.intro .flame,.intro .halo{opacity:0;transform:scale(.4);transform-origin:55px 62px;transition:opacity .3s ease,transform .3s var(--ease)}
+.intro.lit .flame,.intro.lit .halo{opacity:1;transform:none}
+.intro.closing{opacity:0}
+.btn-light{background:var(--cream);color:var(--taupe)}
+.btn-light:hover{background:#fff}
+
+/* Hero */
+#hero{padding-top:44px;background:linear-gradient(180deg,var(--linen) 0%,var(--cream) 100%)}
+#h-hero:focus{outline:none}
+.hero-grid{display:grid;gap:30px;align-items:center}
+.hook{font-family:var(--font-title);font-style:italic;font-size:clamp(1.35rem,3.2vw,1.7rem);line-height:1.3;color:var(--brick);border-left:2px solid var(--rose-2);padding-left:16px;margin:6px 0 16px}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:12px}
+.meta{font-size:.9rem;color:var(--muted)}
+.hero-art{margin:0;width:100%;max-width:560px;justify-self:center}
+.hero-art img{display:block;width:100%;height:auto;border-radius:20px;box-shadow:0 24px 50px rgba(68,62,57,.16);object-fit:cover}
+.hero-art .credit{display:block;font-size:.7rem;opacity:.75;margin-top:2px}
+.hero-art figcaption{font-size:.8rem;color:var(--muted);text-align:center;margin-top:10px}
+
+/* Compliment */
+.compliment{background:var(--taupe);color:#fff;padding:60px 0}
+.compliment .big-word{font-family:var(--font-title);font-size:clamp(1.5rem,3.6vw,2.05rem);line-height:1.35;margin:0 0 .8em}
+.compliment .but{font-family:var(--font-hand);font-size:clamp(1.6rem,4.6vw,2.2rem);color:var(--rose);margin:0;line-height:1.4}
+
+/* Parcours */
+#chose1{background:var(--cream)}
+.path{list-style:none;padding:0;margin:26px 0 8px;display:grid;gap:12px;counter-reset:st}
+.path li{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px;position:relative}
+.path li b{display:block;font-family:var(--font-title);font-weight:400;font-size:1.3rem;color:var(--taupe);line-height:1.2}
+.path li span{display:block;font-size:.9rem;line-height:1.45;color:var(--muted);margin-top:4px;padding-right:6px}
+.path li.break span{padding-right:40px}
+.path li.break{border:1.5px dashed var(--brick);background:#fbf3ef}
+.path li.break b{color:var(--brick)}
+.path li.break svg{position:absolute;right:12px;top:12px;width:34px;height:40px}
+.path li:not(:last-child)::after{content:"";position:absolute;left:28px;bottom:-12px;width:2px;height:12px;background:var(--rose-2)}
+.story{margin-top:26px}
+.preuve{border-left:3px solid var(--brick);padding:6px 0 6px 16px;margin:22px 0 0;font-size:.98rem}
+.preuve p{margin:0 0 .5em}
+.preuve cite{display:block;font-style:normal;font-size:.82rem;color:var(--muted);margin-top:6px;overflow-wrap:anywhere}
+.cout{background:var(--rose);border-radius:16px;padding:18px 20px;margin-top:26px}
+.cout h3{margin-bottom:.3em;color:var(--brick)}
+.cout p:last-child{margin:0}
+
+/* Citation perso */
+.quote-perso{background:var(--linen)}
+.quote-perso blockquote{margin:0;font-family:var(--font-title);font-style:italic;font-size:clamp(1.45rem,3.6vw,2.1rem);line-height:1.3;color:var(--taupe)}
+.quote-perso figcaption{font-family:var(--font-hand);font-size:2rem;margin-top:12px;color:var(--brick)}
+
+/* Maquette */
+#maquette{background:var(--paper)}
+.toggle{display:flex;width:100%;max-width:470px;background:var(--cream);border:1.5px solid var(--taupe);border-radius:999px;padding:4px;margin:8px 0 26px}
+.toggle button{flex:1;border:0;background:transparent;border-radius:999px;padding:0 10px;font-weight:500;color:var(--taupe);font-size:.92rem;line-height:1.2}
+.toggle button[aria-pressed="true"]{background:var(--taupe);color:#fff}
+.mock-grid{display:grid;gap:30px;align-items:start}
+.phone{width:min(310px,100%);margin:0 auto;background:var(--night);border-radius:36px;padding:12px;box-shadow:0 20px 44px rgba(38,42,43,.22)}
+.screen{background:var(--cream);border-radius:26px;min-height:590px;padding:22px 14px 16px;overflow:hidden}
+.notch{width:80px;height:8px;border-radius:8px;background:#3a3f40;margin:-10px auto 14px}
+.logo{font-family:var(--font-hand);font-size:1.5rem;color:var(--taupe);text-align:center;margin:0 0 8px;line-height:1}
+.banner{background:var(--taupe);color:#fff;font-size:.72rem;line-height:1.35;border-radius:8px;padding:8px 10px;margin-bottom:10px}
+.scr-title{font-family:var(--font-title);color:var(--taupe);font-size:1.3rem;line-height:1.15;margin:0 0 8px;text-align:center}
+.bars{display:grid;gap:6px;margin:8px 0}
+.bars span{display:block;height:7px;border-radius:5px;background:#e6dccf}
+.bars span:nth-child(2){width:86%}.bars span:nth-child(3){width:64%}
+.fake-btn{display:block;text-align:center;background:var(--taupe);color:#fff;border-radius:999px;padding:9px;font-weight:700;font-size:.78rem;margin:8px 0}
+.arrow-down{text-align:center;color:var(--muted);font-size:.8rem;margin:2px 0}
+.calendly{background:#fff;border:1px solid #d8d8d8;border-radius:10px;padding:14px 12px;font-size:.74rem;color:#4a4a4a;line-height:1.45;margin-top:6px}
+.calendly b{display:block;font-size:.82rem;color:#1a1a1a;margin-bottom:4px}
+.blk{background:#fff;border:1px solid var(--rule);border-radius:12px;padding:10px 12px;margin-bottom:9px}
+.blk-h{display:flex;align-items:center;gap:8px;font-weight:500;font-size:.8rem;color:var(--night)}
+.field{display:block;border:1.5px solid var(--line);border-radius:9px;padding:7px 10px;font-size:.74rem;color:var(--muted);margin-top:6px;background:var(--cream)}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.chips i{font-style:normal;font-size:.68rem;border:1px solid var(--rose-2);border-radius:999px;padding:3px 8px;color:var(--taupe);background:#fbf3ef}
+.scr-txt{font-size:.74rem;line-height:1.4;color:var(--muted);margin:5px 0 0}
+.pin{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--brick);color:#fff;font-weight:700;font-size:.74rem;flex:none}
+.mock .av{display:none}
+.mock[data-mode="avec"] .av{display:block}
+.mock[data-mode="avec"] .ajd{display:none}
+.screen-label{font-size:.82rem;color:var(--muted);text-align:center;margin:12px 0 0}
+.changes{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.changes li{display:flex;gap:12px;align-items:flex-start}
+.note{font-size:.85rem;color:var(--muted);margin-top:18px}
+.mails{margin-top:34px;background:var(--cream);border:1px solid var(--line);border-radius:16px;padding:22px 20px}
+.mails h3{margin-bottom:.2em}
+.mails ol{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:12px}
+.mails li{display:grid;gap:2px;border-left:3px solid var(--rose-2);padding-left:12px}
+.mails .when{font-size:.74rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:500}
+.mails .obj{font-weight:500}
+.mails .then{margin:14px 0 0;font-size:.92rem;color:var(--muted)}
+
+/* Simulateur */
+#calcul{background:var(--linen)}
+.sim{display:grid;gap:22px;margin-top:10px}
+.card{background:var(--paper);border-radius:16px;padding:20px;border:1px solid var(--line)}
+.card + .card{margin-top:18px}
+.card h3{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tag{font-family:var(--font-body);font-size:.68rem;font-weight:500;text-transform:uppercase;letter-spacing:.08em;background:var(--rose);color:var(--taupe);padding:3px 10px;border-radius:999px}
+.ctl{margin-top:16px}
+.ctl label{display:flex;justify-content:space-between;gap:10px;font-weight:500}
+.ctl output{font-family:var(--font-title);font-size:1.3rem;color:var(--brick);white-space:nowrap}
+input[type=range]{width:100%;height:48px;accent-color:var(--taupe);margin:2px 0;cursor:pointer}
+.base{font-size:.86rem;color:var(--muted);margin:0}
+.result{background:var(--taupe);color:#fff;border-radius:18px;padding:24px 22px;align-self:start}
+.result dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:10px 14px;font-size:.95rem}
+.result dt{color:#eadfd3}
+.result dd{margin:0;font-family:var(--font-title);font-size:1.3rem;text-align:right}
+.big{display:grid;grid-template-columns:1fr 86px;gap:12px;align-items:center;margin:18px 0 12px;padding:16px;border-radius:14px;background:#38322e}
+.big span{display:block;font-size:.85rem;color:#eadfd3}
+.big strong{display:block;font-family:var(--font-title);font-weight:400;font-size:clamp(2.3rem,6vw,3.1rem);line-height:1.05;margin:4px 0}
+.big svg{width:86px;height:86px}
+#cup-fill{transition:y .4s var(--ease),height .4s var(--ease)}
+.money{background:var(--cream);color:var(--night);border-radius:12px;padding:12px 14px}
+.money p{margin:0;font-size:.88rem;color:var(--muted)}
+.money b{font-family:var(--font-title);font-weight:400;font-size:1.45rem;color:var(--taupe)}
+.fin{font-family:var(--font-title);font-style:italic;font-size:1.3rem;line-height:1.3;color:var(--rose);margin:16px 0 8px}
+.warn{font-size:.82rem;color:#eadfd3;margin:0}
+
+/* Chose 2 */
+#chose2{background:var(--paper)}
+.vs{display:grid;gap:12px;margin:20px 0}
+.vs figure{margin:0;background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.vs figcaption{font-size:.76rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:6px}
+.vs blockquote{margin:0;font-family:var(--font-title);font-size:1.35rem;color:var(--taupe);line-height:1.25}
+
+/* Chose 3 */
+#garde{background:var(--cream)}
+.lock{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px 20px;max-width:460px;margin-top:18px}
+.lock h3{display:flex;align-items:center;gap:10px;margin-bottom:.3em}
+.lock p{margin:10px 0 0;font-weight:500;color:var(--brick)}
+
+/* Options */
+#options{background:var(--linen)}
+.opts{display:grid;gap:16px;margin-top:10px}
+.opts article{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--paper)}
+.opts .reco{border:2px solid var(--taupe)}
+.reco-tag{display:inline-block;background:var(--taupe);color:#fff;font-size:.72rem;font-weight:500;text-transform:uppercase;letter-spacing:.08em;padding:4px 10px;border-radius:999px;margin-bottom:10px}
+
+/* Projection */
+.projection{background:var(--night);color:#fff}
+.projection h2{color:#fff}
+.projection p{color:#eee6dc}
+
+/* CTA */
+#cta{background:var(--cream)}
+.reply{display:flex;gap:14px;align-items:center;background:var(--paper);border:1.5px dashed var(--taupe);border-radius:16px;padding:14px 16px;margin:20px 0}
+.reply svg{width:96px;flex:none}
+.ps{font-size:.96rem;background:var(--rose);padding:14px 16px;border-radius:12px}
+.signature{font-family:var(--font-hand);font-size:2.6rem;margin:28px 0 0;line-height:1.2;color:var(--taupe)}
+.signature small{font-family:var(--font-body);font-size:1rem;color:var(--muted)}
+.presentation{color:var(--muted);font-size:.95rem;margin-top:6px}
+
+footer.site-foot{padding:28px 0;font-size:.8rem;color:var(--muted);border-top:1px solid var(--line);background:var(--cream)}
+
+@media (min-width:720px){
+  body{font-size:18px}
+  section{padding:96px 0}
+  .hero-grid{grid-template-columns:1fr 1fr}
+  .path{grid-template-columns:repeat(4,1fr)}
+  .path li:not(:last-child)::after{left:auto;right:-12px;bottom:auto;top:50%;width:12px;height:2px}
+  .mock-grid{grid-template-columns:330px 1fr;gap:48px}
+  .sim{grid-template-columns:1.1fr .9fr}
+  .result{position:sticky;top:20px}
+  .vs{grid-template-columns:1fr 1fr}
+  .opts{grid-template-columns:repeat(3,1fr)}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#chose1">Aller directement aux 3 choses</a>
+
+<!-- Intro en un geste : seulement avec JS et mouvement autorisé -->
+<div class="intro" id="intro" role="dialog" aria-modal="true" aria-labelledby="intro-msg">
+  <a href="#hero" class="skip-intro" id="skip-intro">Passer l'intro</a>
+  <svg class="intro-candle" viewBox="0 0 110 170" aria-hidden="true">
+    <defs><radialGradient id="g-halo-i"><stop offset="0" stop-color="#f3c27a" stop-opacity=".55"/><stop offset="1" stop-color="#f3c27a" stop-opacity="0"/></radialGradient></defs>
+    <circle class="halo" cx="55" cy="58" r="52" fill="url(#g-halo-i)"/>
+    <path class="flame" d="M55 36 C63 48 64 58 55 68 C46 58 47 48 55 36 Z" fill="#f2b35e"/>
+    <path class="flame" d="M55 50 C59 56 59 62 55 66 C51 62 51 56 55 50 Z" fill="#fff3d6"/>
+    <line x1="55" y1="66" x2="55" y2="76" stroke="#2b2522" stroke-width="2.5" stroke-linecap="round"/>
+    <rect x="38" y="76" width="34" height="74" rx="4" fill="#f8f4ed"/>
+    <ellipse cx="55" cy="77" rx="17" ry="4" fill="#efe6da"/>
+    <ellipse cx="55" cy="154" rx="34" ry="8" fill="#8a705a"/>
+  </svg>
+  <p class="intro-msg" id="intro-msg">Une Money Date, ça commence comment, déjà ?</p>
+  <p class="intro-sub">« allume une chandelle si tu aimes ça » : c'est ton conseil, dans ton article sur la routine financière. Je le suis.</p>
+  <button type="button" class="btn btn-light" id="light">Allumer la chandelle</button>
+</div>
+
+<main>
+  <!-- 1. HERO -->
+  <section id="hero" aria-labelledby="h-hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="kicker" data-reveal>Petit audit rien que pour Audrey</p>
+        <h1 id="h-hero" tabindex="-1" data-reveal>Audrey, ta cliente est venue à sa <em>Money Date</em>. La chaise d'en face est vide.</h1>
+        <p class="hook" data-reveal data-delay="1">Sept boutons l'invitent à un rendez-vous. Il n'y a personne au rendez-vous.</p>
+        <p data-reveal data-delay="1">Sur ta page du programme, chaque bouton mène à ton agenda. Et ton agenda répond : « Aucune disponibilité actuellement. »</p>
+        <p class="src" data-reveal data-delay="1"><a href="https://www.financeconsciente.com/programme-liberte-financiere">Ta page du programme</a> et <a href="https://calendly.com/equipe-finance-consciente/1er-contact">ton agenda</a>, revus le 15/12/2026. « Money Date » : <a href="https://www.financeconsciente.com/blog/routine-financiere-efficace">ton article du 10/03/2026</a>.</p>
+        <div class="cta-row" data-reveal data-delay="2">
+          <a class="btn btn-dark" href="#compliment">Voir ce que j'ai remarqué <span aria-hidden="true">↓</span></a>
+          <span class="meta">5 minutes · une maquette et un calcul à toucher</span>
+        </div>
+      </div>
+      <figure class="hero-art" data-reveal data-delay="2">
+        <img src="img/hero.jpg" width="1200" height="900" alt="Une petite table de café ronde près d'une fenêtre, deux tasses posées dessus, une lumière chaude au mur. Les chaises autour sont vides." fetchpriority="high">
+        <figcaption>La Money Date est prête. La chaise d'en face attend. <span class="credit">Photo : Alexander Lunyov, Unsplash</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Compliment, en un seul bloc -->
+  <section id="compliment" class="compliment" aria-label="Avant tout">
+    <div class="wrap narrow">
+      <p class="big-word">Ton travail est super, Audrey. J'adore ta manière de parler d'argent : sans jugement, avec un café et une chandelle plutôt qu'un tableau qui fait peur.</p>
+      <p class="but">Mais j'ai remarqué 3 choses.</p>
+    </div>
+  </section>
+
+  <!-- Chose 1 : Tout est déjà là. Sauf une étape. -->
+  <section id="chose1" aria-labelledby="h-chose1">
+    <div class="wrap">
+      <p class="kicker">Chose 1 · le rendez-vous</p>
+      <h2 id="h-chose1" data-reveal>Tout est déjà là. <em>Sauf une étape.</em></h2>
+      <div class="narrow" style="max-width:740px">
+        <p data-reveal>Tes articles donnent envie d'avancer. Voilà le chemin qu'ils ouvrent.</p>
+      </div>
+      <ol class="path" data-reveal>
+        <li><b>Tes articles</b><span>12 sur 13 mènent au programme ou à l'agenda</span></li>
+        <li><b>La page du programme</b><span>Bandeau : inscriptions « actuellement fermées »</span></li>
+        <li><b>« OUI, JE SUIS PRÊTE ! »</b><span>et six autres boutons vers l'agenda</span></li>
+        <li class="break"><svg viewBox="0 0 34 40" aria-hidden="true"><rect x="4" y="2" width="4" height="36" rx="2" fill="#94463f"/><rect x="26" y="2" width="4" height="36" rx="2" fill="#94463f"/><rect x="4" y="2" width="26" height="6" rx="2" fill="#94463f"/><rect x="4" y="22" width="26" height="4" rx="2" fill="#94463f"/></svg><b>L'agenda</b><span>« Aucune disponibilité actuellement. »</span></li>
+      </ol>
+      <div class="narrow story" style="max-width:740px">
+        <p data-reveal>Imagine-la. Ça fait des mois qu'elle repousse. Un soir, elle lit un de tes articles et se dit : c'est le moment. Elle clique sur « OUI, JE SUIS PRÊTE ! ».</p>
+        <p data-reveal>La page lui répond, en « vous », par un message pour le propriétaire du compte. Complet, cassé ou fini ? Elle ne sait pas. Elle referme l'onglet, sans laisser son courriel.</p>
+        <div class="preuve" data-reveal>
+          <p>« Les inscriptions au Programme Liberté Financière sont actuellement fermées. »</p>
+          <p>« Aucune disponibilité actuellement. Si vous êtes le propriétaire de ce compte, vous pouvez vous connecter pour essayer de voir ce qui ne va pas. »</p>
+          <cite><a href="https://www.financeconsciente.com/programme-liberte-financiere">Ta page du programme</a> et <a href="https://calendly.com/equipe-finance-consciente/1er-contact">ton agenda</a>, sur ordinateur et sur mobile, le 14/12/2026. Toujours pareil le 15/12/2026.</cite>
+        </div>
+        <div class="cout" data-reveal>
+          <h3>Ce que ça te coûte</h3>
+          <p>Les plus décidées partent sans laisser de trace. Tu ne sais ni combien elles sont, ni ce qu'elles attendent, au moment de choisir ce que tu ouvres ensuite.</p>
+          <p>Ton infolettre existe, en bas de chaque page. Mais elle promet tes « réflexions financières chaque mois ». Elle ne dit pas : je te garde ta place.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Phrase perso -->
+  <section class="quote-perso" aria-label="Un mot d'Alexis">
+    <div class="wrap narrow">
+      <figure style="margin:0" data-reveal>
+        <blockquote>C'est trop dommage, Audrey. Ces femmes ont fait le plus dur : regarder leurs chiffres et se dire prêtes. Certaines auraient réservé tout de suite. D'autres dans quelques mois. Là, elles repartent sans un mot.</blockquote>
+        <figcaption>Alexis</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- La simulation de la pièce -->
+  <section id="maquette" aria-labelledby="h-maquette">
+    <div class="wrap">
+      <p class="kicker">La simulation</p>
+      <h2 id="h-maquette">La même page, avec un mot sur la table</h2>
+      <div class="narrow" style="max-width:740px">
+        <p>Entre deux ouvertures, ta page peut faire une seule chose, mais bien : garder une place. Bascule pour voir. Je te montre le quoi, pas le texte final.</p>
+      </div>
+      <div class="toggle" role="group" aria-label="Version de la page du programme">
+        <button type="button" data-mode="ajd" aria-pressed="true">Aujourd'hui</button>
+        <button type="button" data-mode="avec" aria-pressed="false">Avec « Garde-moi une place »</button>
+      </div>
+      <div class="mock-grid">
+        <div>
+          <div class="phone"><div class="screen mock" id="mock" data-mode="ajd" aria-live="polite">
+            <div class="notch" aria-hidden="true"></div>
+            <p class="logo" aria-hidden="true">fc</p>
+            <!-- Aujourd'hui -->
+            <div class="ajd">
+              <p class="banner">Les inscriptions au Programme Liberté Financière sont actuellement fermées.</p>
+              <p class="scr-title">Programme Liberté Financière</p>
+              <div class="bars" aria-hidden="true"><span></span><span></span><span></span></div>
+              <span class="fake-btn">OUI, JE SUIS PRÊTE !</span>
+              <p class="arrow-down" aria-hidden="true">↓</p>
+              <div class="calendly"><b>Aucune disponibilité actuellement.</b>Si vous êtes le propriétaire de ce compte, vous pouvez vous connecter pour essayer de voir ce qui ne va pas.</div>
+            </div>
+            <!-- Avec -->
+            <div class="av">
+              <p class="banner">Les inscriptions sont fermées pour le moment. Garde ta place : tu seras la première prévenue.</p>
+              <p class="scr-title">Tu es prête. On te garde une place.</p>
+              <span class="fake-btn"><span class="pin" style="width:20px;height:20px;font-size:.66rem;margin-right:6px">1</span>Garde-moi une place</span>
+              <div class="blk"><div class="blk-h"><span class="pin">2</span>Ton prénom, ton courriel</div>
+                <span class="field">Prénom</span><span class="field">Courriel</span>
+                <p class="scr-txt">Ce qui se passe ensuite : un courriel tout de suite, puis des nouvelles.</p></div>
+              <div class="blk"><div class="blk-h"><span class="pin">3</span>Qu'est-ce qui te pèse le plus ? (facultatif)</div>
+                <p class="chips"><i>Dettes et dépenses</i><i>Anxiété financière</i><i>Manque d'organisation</i><i>Entrepreneuriat</i><i>Investissement</i></p></div>
+              <div class="blk"><div class="blk-h"><span class="pin">4</span>En attendant, par où commencer ?</div>
+                <p class="scr-txt">Ta formation gratuite de 3 jours, et l'histoire d'une cliente qui te ressemble.</p></div>
+            </div>
+          </div></div>
+          <p class="screen-label">Ta page du programme, sur téléphone.</p>
+        </div>
+        <div>
+          <ol class="changes">
+            <li><span class="pin">1</span><span><strong>Tous les boutons disent la même chose vraie : « Garde-moi une place ».</strong> Elle sait où elle met les pieds.</span></li>
+            <li><span class="pin">2</span><span><strong>Deux champs, et ce qui va se passer ensuite.</strong> Pas de surprise, pas de message technique.</span></li>
+            <li><span class="pin">3</span><span><strong>Une question facultative, avec tes catégories.</strong> Celles de ta page Réussites. Tu sais enfin ce qu'elles attendent.</span></li>
+            <li><span class="pin">4</span><span><strong>Un premier pas tout de suite.</strong> Ta formation gratuite existe déjà. Elle repart avec quelque chose ce soir.</span></li>
+          </ol>
+          <div class="mails">
+            <h3>Les 3 premiers courriels</h3>
+            <ol>
+              <li><span class="when">Tout de suite</span><span class="obj">« Ta place est gardée »</span><span>Elle sait qu'elle est à la bonne place, et ce qui vient.</span></li>
+              <li><span class="when">2 jours après</span><span class="obj">L'histoire de Julie</span><span>Une cliente qui partait de loin, déjà racontée sur ton blogue.</span></li>
+              <li><span class="when">5 jours après</span><span class="obj">« Ta première Money Date »</span><span>Un geste simple à faire chez elle, café à la main.</span></li>
+            </ol>
+            <p class="then">Ensuite : des nouvelles régulières, jusqu'à ta prochaine ouverture, ou ton prochain atelier.</p>
+          </div>
+          <p class="note">Simulation simplifiée. Textes « aujourd'hui » relevés le 14/12/2026. Catégories de <a href="https://www.financeconsciente.com/reussites">ta page Réussites</a>. Textes « avec » provisoires.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Simulateur -->
+  <section id="calcul" aria-labelledby="h-calcul">
+    <div class="wrap">
+      <p class="kicker">Fais le calcul avec moi</p>
+      <h2 id="h-calcul">Combien de femmes repartent sans laisser de mot ?</h2>
+      <div class="narrow" style="max-width:740px"><p>Je ne connais pas tes vrais chiffres, alors j'ai fait une estimation prudente. Bouge les curseurs avec les tiens. Je compte d'abord les femmes. L'argent vient après.</p></div>
+      <div class="sim">
+        <div>
+          <div class="card">
+            <h3>Aujourd'hui <span class="tag">mon estimation</span></h3>
+            <div class="ctl">
+              <label for="vis">Visites de la page du programme, par mois <output id="o-vis" for="vis">300</output></label>
+              <input type="range" id="vis" min="50" max="3000" step="50" value="300">
+              <p class="base">Tes lectrices du blogue et de ta formation gratuite. Hypothèse prudente.</p>
+            </div>
+            <div class="ctl">
+              <label for="ajd">Part qui laisse son courriel <output id="o-ajd" for="ajd">1 %</output></label>
+              <input type="range" id="ajd" min="0" max="5" step="0.5" value="1">
+              <p class="base">Le lien du bandeau et l'infolettre en bas de page. Hypothèse.</p>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Avec la page d'attente <span class="tag">mon estimation</span></h3>
+            <div class="ctl">
+              <label for="avec">Part qui laisse son courriel <output id="o-avec" for="avec">8 %</output></label>
+              <input type="range" id="avec" min="1" max="20" step="1" value="8">
+              <p class="base">Une seule chose à faire, et une vraie raison de la faire. Hypothèse.</p>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Si une offre ouvre <span class="tag">mon estimation</span></h3>
+            <div class="ctl">
+              <label for="conv">Inscrites qui deviennent clientes <output id="o-conv" for="conv">5 %</output></label>
+              <input type="range" id="conv" min="1" max="20" step="1" value="5">
+              <p class="base">Une sur vingt. Hypothèse prudente.</p>
+            </div>
+            <div class="ctl">
+              <label for="val">Valeur d'une cliente <output id="o-val" for="val">1 000 $</output></label>
+              <input type="range" id="val" min="200" max="5000" step="100" value="1000">
+              <p class="base">Ton prix n'est pas affiché. Ce chiffre n'a aucune base : mets le tien.</p>
+            </div>
+          </div>
+        </div>
+        <div class="result" aria-live="polite">
+          <dl>
+            <dt>Femmes gardées par mois, aujourd'hui</dt><dd id="r-ajd">3</dd>
+            <dt>Avec la page d'attente</dt><dd id="r-avec">24</dd>
+          </dl>
+          <div class="big">
+            <div><span>Femmes de plus qui te laissent leur courriel</span><strong id="r-gap">21</strong><span id="r-gap-y">par mois, soit 252 par an</span></div>
+            <svg viewBox="0 0 86 86" aria-hidden="true">
+              <defs><clipPath id="cup-in"><path d="M14 20 L19 62 Q21 72 34 72 L50 72 Q63 72 65 62 L70 20 Z"/></clipPath></defs>
+              <path d="M14 20 L19 62 Q21 72 34 72 L50 72 Q63 72 65 62 L70 20 Z" fill="#f8f4ed" opacity=".16"/>
+              <rect id="cup-fill" x="10" y="36" width="64" height="40" fill="#b98a63" clip-path="url(#cup-in)"/>
+              <path d="M14 20 L19 62 Q21 72 34 72 L50 72 Q63 72 65 62 L70 20" fill="none" stroke="#f8f4ed" stroke-width="2.5"/>
+              <ellipse cx="42" cy="20" rx="28" ry="5" fill="none" stroke="#f8f4ed" stroke-width="2.5"/>
+              <path d="M68 30 q14 2 10 15 q-3 7 -13 6" fill="none" stroke="#f8f4ed" stroke-width="2.5"/>
+            </svg>
+          </div>
+          <div class="money">
+            <p>Si une offre ouvre, ce que tu laisses sur la table</p>
+            <b id="r-money-m">1 050 $</b> <span class="src">par mois</span> · <b id="r-money-y">12 600 $</b> <span class="src">par an</span>
+            <p id="r-formula" style="margin-top:4px;font-size:.78rem">300 × (8 % − 1 %) × 5 % × 1 000 $</p>
+          </div>
+          <p class="fin" id="r-fin">Ce mois-ci, 24 femmes trouvent un mot sur la table. Au lieu de 3.</p>
+          <p class="warn">Dollars canadiens. Ces chiffres sont des estimations : ajuste-les avec les tiens. L'argent n'arrive que si une offre ouvre. Une projection, pas une promesse.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chose 2 -->
+  <section id="chose2" aria-labelledby="h-chose2">
+    <div class="wrap narrow">
+      <p class="kicker">Chose 2 · la pièce d'à côté</p>
+      <h2 id="h-chose2" data-reveal>Trente femmes racontent leur histoire. <em>Dans la pièce d'à côté.</em></h2>
+      <p data-reveal>Sur ta page Réussites, 30 vidéos de clientes, classées par enjeu. Sur la page du programme, aucune. Juste une phrase : « Visite la page Réussites Clientes pour voir quelques témoignages. »</p>
+      <div class="vs" data-reveal>
+        <figure><figcaption>Sur la page du programme</figcaption><blockquote>« des centaines de dollars par mois »</blockquote></figure>
+        <figure><figcaption>Une cliente, sur ta page Réussites</figcaption><blockquote>« Réaliser que cette année, c'est 26 000 $ d'avoirs nets »</blockquote></figure>
+      </div>
+      <p data-reveal>Au moment de décider, ta cliente se demande : est-ce que ça marche pour quelqu'un comme moi ? La réponse existe, mais ailleurs. Tes meilleures preuves ne sont pas là où la décision se prend.</p>
+      <p class="src"><a href="https://www.financeconsciente.com/reussites">Ta page Réussites</a> et <a href="https://www.financeconsciente.com/programme-liberte-financiere">ta page du programme</a>, 14/12/2026.</p>
+    </div>
+  </section>
+
+  <!-- Chose 3 : sous cadenas -->
+  <section id="garde" aria-labelledby="h-garde">
+    <div class="wrap narrow">
+      <p class="kicker">Chose 3 · sous cadenas</p>
+      <h2 id="h-garde">La troisième, je te la garde pour l'appel.</h2>
+      <p>Elle n'est même pas dans le calcul.</p>
+      <article class="lock">
+        <h3><svg width="22" height="26" viewBox="0 0 22 26" aria-hidden="true"><rect x="1" y="11" width="20" height="14" rx="3" fill="#443e39"/><path d="M5 11V7a6 6 0 0 1 12 0v4" stroke="#443e39" stroke-width="3" fill="none"/></svg>La vidéo que ta page n'a pas</h3>
+        <div class="bars" aria-hidden="true"><span></span><span></span><span></span></div>
+        <p>Je te le montre en direct.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Trois possibilités -->
+  <section id="options" aria-labelledby="h-options">
+    <div class="wrap">
+      <p class="kicker">Et maintenant ?</p>
+      <h2 id="h-options">Trois possibilités</h2>
+      <div class="opts">
+        <article>
+          <h3>Tu ne changes rien</h3>
+          <p>Tes articles continuent d'amener des femmes prêtes devant une chaise vide. Elles repartent sans nom.</p>
+        </article>
+        <article>
+          <h3>Tu le fais seule</h3>
+          <p>Franchement, tu peux, et ton équipe aussi. Changer un lien, c'est rapide. Trouver quoi dire à une femme prête quand tu n'as rien à lui vendre, c'est plus long.</p>
+        </article>
+        <article class="reco">
+          <span class="reco-tag">Ce que je te conseille</span>
+          <h3>On le fait ensemble</h3>
+          <p>Je m'occupe de la page d'attente, des boutons et des premiers courriels. Puis, quand tu sais ce que tu ouvres, la séquence de lancement. Tu gardes ta méthode. Je trouve les mots.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projection -->
+  <section class="projection" aria-labelledby="h-proj">
+    <div class="wrap narrow">
+      <h2 id="h-proj">Dans 1 mois</h2>
+      <p>Un matin, café à la main, tu ouvrirais ta liste. Des prénoms. Et à côté de chacun, ce qui lui pèse le plus : les dettes, l'anxiété, l'organisation.</p>
+      <p style="margin:0">Tu saurais à qui tu parles avant même de décider quoi ouvrir.</p>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="cta" aria-labelledby="h-cta">
+    <div class="wrap narrow">
+      <h2 id="h-cta">Audrey, on en parle 20 minutes ?</h2>
+      <p>J'ai pris le temps parce que tu parles d'argent comme peu de gens le font. J'aimerais t'aider à garder ces femmes près de toi.</p>
+      <div class="reply">
+        <svg viewBox="0 0 120 64" aria-hidden="true">
+          <g transform="translate(6 22)"><path d="M0 4 L3 28 Q5 34 14 34 L26 34 Q35 34 37 28 L40 4 Z" fill="#f1e9de" stroke="#443e39" stroke-width="2"/><ellipse cx="20" cy="4" rx="20" ry="4.5" fill="#6b4a36" stroke="#443e39" stroke-width="2"/><path d="M39 10 q11 2 8 11 q-2 5 -10 4" fill="none" stroke="#443e39" stroke-width="2"/></g>
+          <g transform="translate(66 22)"><path d="M0 4 L3 28 Q5 34 14 34 L26 34 Q35 34 37 28 L40 4 Z" fill="#f1e9de" stroke="#443e39" stroke-width="2"/><ellipse cx="20" cy="4" rx="20" ry="4.5" fill="#6b4a36" stroke="#443e39" stroke-width="2"/><path d="M39 10 q11 2 8 11 q-2 5 -10 4" fill="none" stroke="#443e39" stroke-width="2"/></g>
+          <path d="M22 16 q-5 -6 0 -12" fill="none" stroke="#b9a58f" stroke-width="2" stroke-linecap="round"/><path d="M90 16 q-5 -6 0 -12" fill="none" stroke="#b9a58f" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span>Deux tasses, cette fois. Réponds simplement au courriel qui t'a menée ici, et on avance une étape à la fois.</span>
+      </div>
+      <p class="ps"><strong>P.S.</strong> Même si on ne travaille pas ensemble : remplace ce soir le lien de tes 7 boutons par celui de ton infolettre. Et celui de 3 articles, comme <a href="https://www.financeconsciente.com/blog/2026-un-vrai-tournant-financier">celui sur 2026</a>. Quelques minutes, et plus personne ne tombe sur « Aucune disponibilité ».</p>
+      <p class="signature">Alexis<small>, Copywriter</small></p>
+      <p class="presentation">J'ai été de l'autre côté du guichet, en conseil bancaire, avant de passer à l'écriture. Toi, tu as quitté le cabinet comptable pour parler d'argent autrement.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    Page préparée par Alexis pour Audrey Turgeon (Finance Consciente). Ce n'est pas son site officiel.<br>
+    Constats du 14/12/2026, revus le 15/12/2026 · Les chiffres du simulateur sont des estimations · Aucun résultat garanti · Tout investissement comporte un risque de perte en capital.
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+  root.classList.add('js');
+  if(!reduce.matches) root.classList.add('motion');
+  function $(id){return document.getElementById(id);}
+
+  /* Intro : allumer la chandelle (sautée en mouvement réduit) */
+  var intro=$('intro'), h1=$('h-hero');
+  function closeIntro(animated){
+    if(!root.classList.contains('intro-on')) return;
+    function done(){root.classList.remove('intro-on');intro.setAttribute('hidden','');h1.focus({preventScroll:true});}
+    if(animated){
+      intro.classList.add('lit');
+      setTimeout(function(){intro.classList.add('closing');},420);
+      setTimeout(done,750);
+    }else{done();}
+  }
+  if(!reduce.matches){root.classList.add('intro-on');$('light').focus();}
+  $('light').addEventListener('click',function(){closeIntro(true);});
+  $('skip-intro').addEventListener('click',function(e){e.preventDefault();closeIntro(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeIntro(false);});
+
+  /* Révélation au scroll */
+  var els=document.querySelectorAll('[data-reveal]');
+  if(!('IntersectionObserver' in window) || reduce.matches){
+    els.forEach(function(el){el.classList.add('is-in');});
+  }else{
+    var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -10% 0px',threshold:.15});
+    els.forEach(function(el){io.observe(el);});
+  }
+
+  /* Maquette : bascule */
+  var mock=$('mock');
+  document.querySelectorAll('.toggle button').forEach(function(b){
+    b.addEventListener('click',function(){
+      mock.setAttribute('data-mode',b.getAttribute('data-mode'));
+      document.querySelectorAll('.toggle button').forEach(function(o){o.setAttribute('aria-pressed',o===b?'true':'false');});
+    });
+  });
+
+  /* Simulateur */
+  var n0=new Intl.NumberFormat('fr-FR',{maximumFractionDigits:0});
+  var n1=new Intl.NumberFormat('fr-FR',{maximumFractionDigits:1});
+  var vis=$('vis'),ajd=$('ajd'),avec=$('avec'),conv=$('conv'),val=$('val');
+  function calc(){
+    var v=+vis.value,a=+ajd.value/100,w=+avec.value/100,c=+conv.value/100,p=+val.value;
+    var today=v*a, withP=v*w, gap=Math.max(0,withP-today), money=gap*c*p;
+    $('o-vis').textContent=n0.format(v);
+    $('o-ajd').textContent=n1.format(a*100)+' %';
+    $('o-avec').textContent=n0.format(w*100)+' %';
+    $('o-conv').textContent=n0.format(c*100)+' %';
+    $('o-val').textContent=n0.format(p)+' $';
+    $('r-ajd').textContent=n1.format(today);
+    $('r-avec').textContent=n1.format(withP);
+    $('r-gap').textContent=n1.format(gap);
+    $('r-gap-y').textContent='par mois, soit '+n0.format(gap*12)+' par an';
+    $('r-money-m').textContent=n0.format(Math.round(money))+' $';
+    $('r-money-y').textContent=n0.format(Math.round(money*12))+' $';
+    $('r-formula').textContent=n0.format(v)+' × ('+n0.format(w*100)+' % − '+n1.format(a*100)+' %) × '+n0.format(c*100)+' % × '+n0.format(p)+' $';
+    /* La tasse se remplit avec les femmes gardées */
+    var lvl=Math.max(0,Math.min(1,withP/30)), top=72-lvl*52;
+    var f=$('cup-fill'); f.setAttribute('y',top.toFixed(1)); f.setAttribute('height',(76-top).toFixed(1));
+    $('r-fin').textContent = gap<=0
+      ? 'Avec ces réglages, la chaise reste vide. Bouge un curseur : c’est ta table.'
+      : 'Ce mois-ci, '+n1.format(withP)+' femmes trouvent un mot sur la table. Au lieu de '+n1.format(today)+'.';
+  }
+  [vis,ajd,avec,conv,val].forEach(function(el){el.addEventListener('input',calc);});
+  calc();
+})();
+</script>
+</body>
+</html>
