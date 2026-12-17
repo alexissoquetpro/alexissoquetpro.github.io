@@ -1,0 +1,757 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Diana, le jour 6</title>
+<meta name="description" content="Mini-audit pour Diana (Bloomup Finances), en stories : ton défi fait germer quelque chose en 5 jours. Le sixième, rien ne fleurit.">
+<meta property="og:title" content="Diana, le jour 6">
+<meta property="og:description" content="Ton défi fait germer quelque chose en 5 jours. Le sixième, rien ne fleurit.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&family=Nunito:ital,wght@0,700;0,800;0,900;1,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FFF6F2; --blush:#FFE7DE; --peach:#FFC9B6;
+  --ink:#2A0B3A; --prune:#3A0057; --muted:#6B5470;
+  --coral:#D9522F; --coral-ink:#A83A1C; --lav:#C9AEF7; --sky:#B6D8E9;
+  --font-title:"Nunito","Trebuchet MS",sans-serif;
+  --font-body:"Lato","Segoe UI",sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 17px/1.55 var(--font-body)}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:var(--font-title);font-weight:900;line-height:1.05;letter-spacing:-.02em;margin:0 0 .45em;text-wrap:balance}
+p{margin:0 0 .85em}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+button{font:inherit;cursor:pointer;min-height:48px;min-width:48px;color:inherit}
+.visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.only-stories{display:none}
+
+/* La même photo, trois cadrages : bouton fermé, pivoine ouverte, plan large */
+.ph{overflow:hidden;background:radial-gradient(circle at 50% 55%,#9BBF6A 0 16%,#F4B6CF 17% 50%,#FFE7DE 75%)}
+.ph img{width:100%;height:100%;object-fit:cover}
+.no-photo .ph img{opacity:0}
+.crop-bud{transform:scale(2.6);transform-origin:44% 63%;object-position:44% 63%}
+.crop-open{transform:scale(1.35);transform-origin:78% 45%;object-position:78% 45%}
+
+/* ================= MODE « TOUT LIRE » (défaut : sans JS, mouvement réduit, ou choisi) ================= */
+.panel,.bars,.topline,.navbtns{display:none}
+.deck{container-type:inline-size}
+.story{position:relative;padding:12vh 22px;max-width:780px;margin:0 auto}
+.story + .story{border-top:1px solid #EAD3D3}
+.story.dark{max-width:none;background:var(--ink);color:#fff;border-top:0}
+.story.dark > *{max-width:736px;margin-left:auto;margin-right:auto}
+.story.photo-bg{max-width:none;border-top:0}
+.story .bg{max-width:none!important;margin:0!important}
+#phone:focus{outline:none}
+.linear-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 22px;border-bottom:1px solid #EAD3D3;position:sticky;top:0;background:rgba(255,246,242,.95);z-index:20}
+.linear-head p{margin:0;font:800 .9rem var(--font-title);color:var(--prune)}
+.linear-head button{display:none;background:var(--prune);color:#fff;border:0;border-radius:99px;padding:0 18px;font:800 .9rem var(--font-title)}
+.js.can-stories .linear-head button{display:inline-flex;align-items:center}
+
+/* ================= MODE STORIES ================= */
+.stories,.stories body{overflow:hidden;height:100%;background:var(--ink)}
+.stories .linear-head{display:none}
+.stories .only-stories{display:inline}
+.stories .stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+.stories .phone{position:relative;width:100%;height:100%;height:100dvh;background:var(--cream);overflow:hidden;touch-action:pan-y}
+.stories .deck{position:absolute;inset:0}
+.stories .story{position:absolute;inset:0;max-width:none;margin:0;padding:78px 22px 34px;border:0;overflow-y:auto;overscroll-behavior:contain;
+  opacity:0;visibility:hidden;transform:scale(.97);transition:opacity .28s var(--ease),transform .28s var(--ease),visibility 0s linear .28s;background:var(--cream)}
+.stories .story.is-current{opacity:1;visibility:visible;transform:none;transition:opacity .28s var(--ease),transform .28s var(--ease),visibility 0s}
+.stories .story.is-past{transform:scale(1.02)}
+.stories .story.dark{background:var(--ink)}
+.stories .story.dark > *{max-width:none}
+.stories .bars{display:flex;gap:4px;position:absolute;top:10px;left:10px;right:10px;z-index:30}
+.bars span{flex:1;height:3px;border-radius:2px;background:rgba(58,0,87,.18);overflow:hidden}
+.bars span i{display:block;height:100%;background:var(--prune);transform:scaleX(0);transform-origin:0 50%;transition:transform .3s var(--ease)}
+.bars span.done i,.bars span.on i{transform:scaleX(1)}
+.on-dark .bars span{background:rgba(255,255,255,.28)}
+.on-dark .bars span i{background:#fff}
+.stories .topline{display:flex;align-items:center;justify-content:space-between;gap:10px;position:absolute;top:18px;left:12px;right:8px;z-index:30;pointer-events:none}
+.topline .chap{display:flex;align-items:center;gap:8px;font:800 .85rem var(--font-title);color:var(--prune)}
+.topline .chap .dot{width:30px;height:30px;border-radius:50%;border:2px solid var(--coral);overflow:hidden;flex:none;font-size:.7rem}
+.topline .chap .dot svg{width:12px;height:14px}
+.on-dark .topline .chap{color:#fff}
+.topline button{pointer-events:auto;background:rgba(255,255,255,.9);color:var(--prune);border:0;border-radius:99px;padding:0 14px;min-height:44px;font:800 .8rem var(--font-title)}
+.stories .navbtns{display:none}
+
+@media (min-width:900px){
+  .stories .stage{background:linear-gradient(160deg,#2A0B3A 0%,#3A0057 60%,#4A1468 100%)}
+  .stories .stage{justify-content:center;gap:56px}
+  .stories .phone{width:400px;height:min(860px,92vh);border-radius:38px;box-shadow:0 0 0 10px #160520,0 40px 90px -30px rgba(0,0,0,.6)}
+  .stories .panel{display:block;width:360px;color:#fff;order:-1}
+  .panel .kicker{font:800 .85rem var(--font-title);color:var(--peach);margin:0 0 10px}
+  .panel .now{font:900 2.4rem/1.05 var(--font-title);margin:0 0 8px;min-height:2.2em}
+  .panel .count{font-size:.9rem;color:#E2D3E8;margin:0 0 26px}
+  .panel .hint{font-size:.85rem;color:#E2D3E8;margin-top:22px}
+  .panel .readall{background:none;border:2px solid rgba(255,255,255,.6);color:#fff;border-radius:99px;padding:0 20px;font:800 .9rem var(--font-title);margin-top:20px}
+  .stories .navbtns{display:flex;flex-direction:column;gap:12px}
+  .navbtns button{width:56px;height:56px;border-radius:50%;border:2px solid rgba(255,255,255,.55);background:none;color:#fff;font:900 1.3rem var(--font-title)}
+  .navbtns button:disabled{opacity:.3;cursor:default}
+  .stories .topline .readall-m{display:none}
+}
+
+/* ---------- Surlignes (highlights) ---------- */
+.hl-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:14px 10px}
+.hl-list li{width:76px}
+.hl-btn{display:flex;flex-direction:column;align-items:center;gap:6px;width:76px;background:none;border:0;padding:0;font:800 .74rem/1.15 var(--font-title);text-align:center;color:inherit}
+.hl-ring{width:64px;height:64px;border-radius:50%;padding:3px;background:conic-gradient(from 200deg,var(--peach),var(--coral),var(--lav),var(--peach))}
+.hl-in{width:100%;height:100%;border-radius:50%;border:3px solid var(--ink);overflow:hidden;display:flex;align-items:center;justify-content:center;font:900 1.15rem var(--font-title);background:var(--peach);color:var(--prune)}
+.hl-in.prune{background:var(--prune);color:var(--peach)}
+.hl-in.sky{background:var(--sky);color:var(--prune)}
+.hl-in.lav{background:var(--lav);color:var(--prune)}
+.hl-btn[aria-current="true"] .hl-ring{background:#fff}
+.hl-btn.seen .hl-ring{background:rgba(255,255,255,.35)}
+.story .hl-list{margin-top:18px}
+.story .hl-list .hl-in{border-color:var(--cream)}
+.story .hl-btn.seen .hl-ring{background:#E3CED2}
+.story .hl-btn[aria-current="true"] .hl-ring{background:var(--prune)}
+.mobile-hl{display:none}
+@media (max-width:899px){.stories .mobile-hl{display:block}}
+
+/* ---------- Pièces communes des stories ---------- */
+.tag{display:inline-block;font:900 .78rem var(--font-title);letter-spacing:.04em;color:var(--coral-ink);margin-bottom:12px}
+.dark .tag{color:var(--peach)}
+.big{font-size:clamp(30px,8.6cqi,46px)}
+.mid{font:800 clamp(21px,5.6cqi,30px)/1.22 var(--font-title)}
+.src{font-size:.8rem;color:var(--muted);overflow-wrap:anywhere}
+.src a{color:inherit}
+.dark .src{color:#E2D3E8}
+.credit{font-size:.72rem;color:var(--muted);margin:6px 0 0}
+.tapnext{font:800 .82rem var(--font-title);color:var(--muted);margin-top:14px}
+.sticker{background:#fff;color:var(--ink);border-radius:18px;padding:14px;box-shadow:0 10px 30px -12px rgba(42,11,58,.35);transform:rotate(-1.5deg)}
+.sticker .q{font:900 .95rem var(--font-title);text-align:center;margin:0 0 10px;color:var(--prune)}
+
+/* S1 : le hook */
+.s-hook .hero-ph{height:34vh;max-height:300px;border-radius:24px;margin:0 0 18px;position:relative}
+.stories .s-hook .hero-ph{height:24vh}
+.s-hook h1{font-size:clamp(31px,8.8cqi,52px)}
+.s-hook h1 em{font-style:normal;color:var(--coral-ink)}
+.s-hook .lede{font-size:1.02rem}
+
+/* S2 : compliment */
+.s-kind .say{font:700 clamp(21px,5.6cqi,30px)/1.3 var(--font-title)}
+.s-kind .three{font:900 clamp(40px,12cqi,70px)/1 var(--font-title);color:var(--prune);margin-top:.7em;letter-spacing:-.03em}
+.s-kind .three span{color:var(--coral-ink)}
+
+/* S3 : ce que vit ta cliente (photo en fond, mots qui s'allument) */
+.s-imagine{color:#fff}
+.s-imagine .bg{position:absolute;inset:0;z-index:0}
+.s-imagine .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(42,11,58,.72),rgba(42,11,58,.9))}
+.s-imagine > :not(.bg){position:relative;z-index:1}
+.s-imagine .lines{font:800 clamp(23px,6.6cqi,40px)/1.22 var(--font-title)}
+.s-imagine .crash{display:block;margin-top:.7em;color:#FF9B7E}
+.stories .s-imagine .w{opacity:.22;transition:opacity .3s linear;transition-delay:calc(var(--i,0) * 55ms)}
+.stories .s-imagine.is-current .w{opacity:1}
+.linear-photo{position:relative;overflow:hidden}
+
+/* S4 : le parcours */
+.track{list-style:none;margin:18px 0 0;padding:0}
+.stop{position:relative;padding:0 0 18px 30px;border-left:2px solid var(--peach);margin-left:8px}
+.stop::before{content:"";position:absolute;left:-9px;top:4px;width:16px;height:16px;border-radius:50%;background:var(--peach)}
+.stop .day{font:900 .72rem var(--font-title);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.stop h3{font-size:1.3rem;margin:.1em 0 .2em}
+.stop p{margin:0;font-size:.95rem}
+.stop.broken{border-left:2px dashed var(--coral);padding-bottom:0}
+.stop.broken::before{background:var(--cream);border:3px solid var(--coral)}
+.stop.broken h3{color:var(--coral-ink)}
+.e404{display:block;font:900 clamp(54px,17cqi,90px)/1 var(--font-title);color:var(--coral-ink);letter-spacing:-.04em;margin-top:6px}
+
+/* Captures réelles du jour 6 */
+.shot{margin:16px 0 8px;position:relative;border-radius:16px;overflow:hidden;border:2px solid var(--prune);background:#fff;transform:rotate(-1deg);box-shadow:0 18px 40px -20px rgba(42,11,58,.6)}
+.dark .shot{border-color:#fff}
+.shot img{width:100%;height:auto}
+.shot .ring{position:absolute;left:15%;top:73.5%;width:54%;height:8%;border:3px solid #FF9B7E;border-radius:99px}
+.stories .s-shot .shot{transform:rotate(-1deg) scale(.96);opacity:.0;transition:opacity .35s var(--ease) .1s,transform .45s var(--ease) .1s}
+.stories .s-shot.is-current .shot{opacity:1;transform:rotate(-1deg)}
+.cap{margin-top:8px}
+.shot.zoom img{aspect-ratio:500/345;object-fit:cover;object-position:0 0}
+.s-shot .after{margin-top:22px}
+.mini-shot{height:auto;width:calc(100% - 20px);margin:10px auto 0;border-radius:10px;border:1px solid #e6d8dc}
+.mini-shot.first{aspect-ratio:440/150;object-fit:cover;object-position:50% 100%}
+.minicap{font-size:11px;color:var(--muted);text-align:center;margin:6px 0 10px}
+/* S6 : citation */
+.s-quote{background:var(--blush)!important}
+.s-quote blockquote{margin:0;font:800 italic clamp(25px,7cqi,40px)/1.2 var(--font-title);color:var(--prune)}
+.s-quote cite{display:block;margin-top:20px;font:700 1rem var(--font-body);font-style:normal;color:var(--muted)}
+
+/* S7 : la maquette */
+.poll{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.poll button{border:2px solid #EAD3D3;background:#fff;border-radius:12px;font:900 .92rem var(--font-title);color:var(--prune);padding:0 8px}
+.poll button[aria-pressed="true"]{background:var(--prune);border-color:var(--prune);color:#fff}
+.mock{margin-top:16px;border-radius:18px;overflow:hidden;border:2px solid var(--prune);background:#FFF6F5;font-size:13.5px;line-height:1.45}
+.state{display:none}
+html:not(.js) .state,.linear .state{display:block}
+html:not(.js) .state + .state,.linear .state + .state{border-top:4px solid var(--prune)}
+.js:not(.linear) .state.show{display:block}
+.state-label{display:block;font:900 .72rem var(--font-title);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:8px 14px 0}
+.js:not(.linear) .state-label{display:none}
+.st-today .page{padding:14px 16px 6px}
+.st-today .page .h{font:900 16px/1.2 var(--font-title);color:#3A0057;margin:0 0 8px}
+.st-today .bar{height:7px;border-radius:4px;background:#F2DCE0;margin:6px 0}
+.st-today .more{margin:14px 0 0;padding:12px;border:2px solid #3A0057;border-radius:14px;color:#3A0057;font-weight:700}
+.st-today .arrow{text-align:center;font:900 20px var(--font-title);color:var(--coral-ink);margin:4px 0}
+.st-today .notfound{margin:0 12px 14px;padding:18px 14px;background:#fff;border:1px solid #e6d8dc;border-radius:12px;text-align:center}
+.st-today .notfound b{display:block;font:900 34px/1 var(--font-title);color:#8a8a8a}
+.st-today .notfound span{display:block;margin-top:8px;color:#444}
+.st-avec .topf{background:#3A0057;color:#fff;padding:12px 14px}
+.st-avec .topf b{font:900 14px var(--font-title)}
+.st-avec .form{margin:8px 0 0;display:grid;gap:5px}
+.st-avec .form i{display:block;height:28px;border-radius:8px;background:#fff;font-style:normal;color:#7a6680;padding:4px 10px;font-size:12px}
+.st-avec .form u{display:block;text-decoration:none;text-align:center;background:#FFC9B6;color:#3A0057;font:900 12.5px/28px var(--font-title);border-radius:99px}
+.inbox{list-style:none;margin:0;padding:0}
+.inbox li{display:grid;grid-template-columns:26px 1fr;gap:8px;padding:9px 12px;border-bottom:1px solid #F0E1E4}
+.inbox li small{display:block;color:#6f5b75;font-size:11.5px}
+.inbox li strong{font-family:var(--font-title);font-weight:800;color:#2A0B3A}
+.inbox li.d6{background:#FFE7DE}
+.inbox li.d6 em{display:block;font-style:normal;margin-top:4px;color:#A83A1C;font-weight:700;font-size:12px}
+.num{display:inline-block;width:22px;height:22px;border-radius:50%;background:var(--peach);color:var(--prune);font:900 12px/22px var(--font-title);text-align:center;margin-right:4px}
+
+/* S8 : ce qui change */
+.changes{list-style:none;margin:14px 0 0;padding:0}
+.changes li{display:grid;grid-template-columns:30px 1fr;gap:10px;padding:10px 0;border-top:1px solid #EAD3D3;font-size:.95rem}
+.changes li b{display:block;font:900 1.02rem/1.25 var(--font-title);color:var(--prune)}
+.changes .num{width:26px;height:26px;line-height:26px;font-size:13px}
+
+/* S9 : le calcul */
+.s-sim .result{position:sticky;top:-2px;z-index:2;background:#fff;color:var(--ink);border-radius:18px;padding:14px 16px;margin:6px 0 10px;box-shadow:0 12px 30px -16px rgba(0,0,0,.6);display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center}
+.s-sim .result .lbl{font:800 .78rem var(--font-title);color:var(--muted);grid-column:1/-1;margin:0}
+.s-sim .result .table{font:900 clamp(34px,10cqi,52px)/1 var(--font-title);color:var(--coral-ink);margin:0;letter-spacing:-.03em}
+.s-sim .result .table small{display:block;font:800 .82rem var(--font-title);color:var(--ink);letter-spacing:0;margin-top:4px}
+.s-sim .bud2{width:62px;height:62px;border-radius:50%;position:relative;transform:scale(var(--open,.8));transition:transform .5s var(--ease)}
+.s-sim .bud2 img{position:absolute;inset:0}
+.s-sim .bud2 .crop-open{opacity:var(--bloom,0);transition:opacity .5s var(--ease)}
+.s-sim .rows{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:2px 14px;font-size:.84rem;margin:6px 0 0}
+.s-sim .rows b{font-family:var(--font-title);font-weight:900}
+.s-sim .women{grid-column:1/-1;font:800 .9rem/1.3 var(--font-title);margin:6px 0 0;color:var(--prune)}
+.field{padding:8px 0 4px;border-top:1px solid rgba(255,255,255,.16)}
+.field label{display:flex;justify-content:space-between;gap:10px;font:800 .95rem var(--font-title)}
+.field output{font:900 1.05rem var(--font-title);color:var(--peach);white-space:nowrap}
+.field p{margin:0;font-size:.78rem;color:#E2D3E8}
+.field p a{color:#E2D3E8}
+.field.lever label{color:var(--peach)}
+.group{font:900 .72rem var(--font-title);letter-spacing:.08em;text-transform:uppercase;color:var(--lav);margin:12px 0 2px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:48px;background:transparent;margin:0;touch-action:none}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:rgba(255,255,255,.25)}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:rgba(255,255,255,.25)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:var(--peach);margin-top:-11px;border:3px solid #fff}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--peach);border:3px solid #fff}
+.s-sim .disc{font-size:.78rem;color:#E2D3E8;margin-top:10px}
+
+/* S10 : le bouton */
+.s-button .says{font:900 clamp(28px,8cqi,44px)/1.05 var(--font-title);color:var(--prune);margin:0}
+.s-button .gets{font:900 clamp(24px,6.8cqi,38px)/1.08 var(--font-title);color:var(--coral-ink);margin:0}
+.s-button .lbl{display:block;font:800 .78rem var(--font-body);color:var(--muted);margin-bottom:4px;letter-spacing:.03em}
+.s-button .arrowdown{font:900 .85rem var(--font-title);color:var(--muted);margin:12px 0}
+.s-button .txt{margin-top:16px;font-size:.95rem}
+
+/* S11 : cadenas */
+.lockq{margin-top:14px}
+.lockq + .lockq{margin-top:16px;transform:rotate(1.2deg)}
+.lockq .q{display:flex;align-items:center;justify-content:center;gap:8px}
+.lockq .bars2 span{display:block;height:11px;border-radius:6px;background:#E3CED2;margin:7px 0;filter:blur(3px)}
+.lockq .bars2 span:nth-child(2){width:82%}.lockq .bars2 span:nth-child(3){width:58%}
+.lockq .p{margin:8px 0 0;text-align:center;font:800 .85rem var(--font-title);color:var(--muted)}
+
+/* S12 : trois possibilités */
+.quiz{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
+.quiz li{border:2px solid #EAD3D3;border-radius:16px;padding:12px 14px;background:#fff;font-size:.93rem}
+.quiz li b{display:block;font:900 1.35rem var(--font-title);color:#B99A93}
+.quiz li.ours{border-color:var(--prune);background:var(--prune);color:#fff}
+.quiz li.ours b{color:#fff}
+.quiz li.ours .pick{display:block;font:800 .8rem var(--font-title);color:var(--peach);margin-bottom:2px}
+
+/* S13 : dans un mois */
+.s-month{color:#fff;display:flex;flex-direction:column;justify-content:flex-end}
+.s-month .bg{position:absolute;inset:0;z-index:0}
+.s-month .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(42,11,58,.94) 25%,rgba(42,11,58,.35) 70%,rgba(42,11,58,.15))}
+.s-month > :not(.bg){position:relative;z-index:1}
+.s-month p{font:700 clamp(18px,5cqi,26px)/1.45 var(--font-title)}
+.linear .s-month,html:not(.js) .s-month{min-height:80vh}
+
+/* S14 : CTA */
+.s-cta{text-align:center}
+.s-cta .bud3{width:24%;max-width:130px;aspect-ratio:1;border-radius:50%;margin:0 auto 18px;transform:scale(.82);transition:transform .9s var(--ease) .15s}
+.s-cta.is-current .bud3,.linear .s-cta .bud3,html:not(.js) .s-cta .bud3{transform:none}
+.s-cta h2{font-size:clamp(30px,8.6cqi,52px)}
+.stories .s-cta{padding-top:70px}
+.stories .s-cta .name{margin-top:10px}
+.s-cta .reply{font:900 1.1rem var(--font-title);color:var(--prune)}
+.s-cta .ps{text-align:left;font-size:.92rem;padding-top:14px;border-top:1px solid #EAD3D3;margin-top:18px}
+.s-cta .name{font:900 2rem var(--font-title);color:var(--prune);margin:18px 0 0}
+.s-cta .role{font:800 .95rem var(--font-title);margin:0 0 8px}
+.s-cta .line{color:var(--muted);font-size:.92rem}
+.s-cta .fine{font-size:.72rem;color:var(--muted);text-align:left;border-top:1px solid #EAD3D3;padding-top:12px;margin-top:18px}
+
+/* ---------- Intro « Arroser » ---------- */
+#intro{display:none}
+.intro-on #intro{display:flex;position:fixed;inset:0;z-index:80;background:var(--prune);color:#fff;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;transition:opacity .35s var(--ease) .45s}
+#intro .bud{width:min(46vw,220px);aspect-ratio:1;border-radius:50%;margin:0 auto 26px;transform:scale(.9);transition:transform .5s var(--ease) .3s}
+#intro .drop{position:absolute;left:50%;top:-40px;width:16px;height:22px;margin-left:-8px;background:var(--sky);border-radius:50% 50% 50% 50%/60% 60% 40% 40%;opacity:0}
+#intro p{font:800 clamp(1.5rem,4vw,2.3rem)/1.15 var(--font-title);margin:0 0 24px;max-width:16ch}
+#intro .water{background:var(--peach);color:var(--prune);border:0;border-radius:99px;padding:0 34px;font:900 1.15rem var(--font-title)}
+#intro .skipintro{position:absolute;top:14px;right:14px;color:#fff;background:none;border:0;text-decoration:underline;font-size:.95rem}
+#intro.watered .drop{animation:fall .45s ease-in forwards}
+#intro.watered .bud{transform:scale(1.12)}
+#intro.watered{opacity:0}
+@keyframes fall{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(40vh)}}
+
+@media (min-width:900px){
+  .linear .story,html:not(.js) .story{padding:10vh 22px}
+  .linear .s-hook .hero-ph,html:not(.js) .s-hook .hero-ph{height:420px;max-height:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<div id="intro" role="dialog" aria-modal="true" aria-label="Introduction">
+  <button type="button" class="skipintro" data-skip>Passer l'intro</button>
+  <span class="drop" aria-hidden="true"></span>
+  <div class="bud ph"><img class="crop-bud" src="img/hero.jpg" alt=""></div>
+  <p>Diana, j'ai un message pour toi.</p>
+  <button type="button" class="water" data-water>Arroser</button>
+</div>
+
+<div class="linear-head">
+  <p>Mini-audit pour Diana · lecture d'un coup</p>
+  <button type="button" data-to-stories>Revenir aux stories</button>
+</div>
+
+<div class="stage" id="stage">
+  <aside class="panel" aria-label="Chapitres">
+    <p class="kicker">Mini-audit rien que pour Diana</p>
+    <p class="now" id="now-title">Le jour 6</p>
+    <p class="count" id="now-count">Story 1 sur 14</p>
+    <nav aria-label="Chapitres des stories"><ul class="hl-list" data-hl-list></ul></nav>
+    <button type="button" class="readall" data-readall>Tout lire d'un coup</button>
+    <p class="hint">Tape à droite pour avancer, à gauche pour revenir. Au clavier : flèches ou espace.</p>
+  </aside>
+
+  <div class="phone" id="phone">
+    <div class="bars" aria-hidden="true" id="bars"></div>
+    <div class="topline">
+      <span class="chap"><span class="dot ph" id="chap-dot"><img class="crop-bud" src="img/hero.jpg" alt=""></span><span id="chap-name">Jour 1 à 5</span></span>
+      <button type="button" class="readall-m" data-readall>Tout lire</button>
+    </div>
+    <p class="visually-hidden" aria-live="polite" id="status"></p>
+
+    <main class="deck" id="deck">
+      <!-- ============ JOUR 1 À 5 ============ -->
+      <section class="story s-hook" data-chapter="j15" data-title="Le jour 6 qui manque" aria-labelledby="h1">
+        <div class="hero-ph ph"><img src="img/hero.jpg" alt="Un bouton de pivoine encore fermé et vert, entre deux pivoines roses déjà ouvertes." width="1600" height="1067"></div>
+        <p class="tag">Mini-audit rien que pour Diana · Bloomup Finances</p>
+        <h1 id="h1">Diana, ton défi fait germer quelque chose en 5 jours. <em>Le sixième, rien ne fleurit.</em></h1>
+        <p class="lede">Le lien le plus précieux de ta page du défi, c'est le dernier. Celui qui dit « Découvre mes parcours ». Il ouvre une page qui n'existe pas.</p>
+        <p class="tapnext"><span class="only-stories">Tape à droite pour avancer · </span>5 minutes · une maquette et un simulateur à toucher</p>
+        <p class="credit">Photo : Karolina Bobek, Unsplash</p>
+      </section>
+
+      <section class="story s-kind" data-chapter="j15" data-title="Un compliment, puis 3 choses" aria-labelledby="h-kind">
+        <h2 id="h-kind" class="visually-hidden">Ce que j'en pense</h2>
+        <p class="say">Ta page du défi est vraiment bonne. Tu parles comme tes clientes, tu leur dis « Ce n'est pas ta faute » avant de leur demander quoi que ce soit. J'adore ta manière de faire.</p>
+        <p class="three">Mais j'ai remarqué <span>3 choses.</span></p>
+        <div class="mobile-hl"><p class="tapnext">Les chapitres, comme tes surlignes :</p><nav aria-label="Chapitres"><ul class="hl-list" data-hl-list></ul></nav></div>
+      </section>
+
+      <!-- ============ JOUR 6 ============ -->
+      <section class="story dark s-imagine linear-photo" data-chapter="j6" data-title="Ce que vit ta cliente" aria-labelledby="h-imagine">
+        <div class="bg ph" aria-hidden="true"><img class="crop-bud" src="img/hero.jpg" alt=""></div>
+        <p class="tag">1/3 · Le jour 6</p>
+        <h2 id="h-imagine" class="visually-hidden">Ce que vit ta cliente au jour 6</h2>
+        <p class="lines" data-words>Imagine ta cliente. Elle t'a trouvée sur Instagram. Elle a pris ton défi. Pendant 5 jours, elle a fait ses missions et regardé ses fuites d'argent en face. Elle est prête. Elle clique sur « Découvre mes parcours ». <span class="crash">« La page ne peut pas être trouvée. »</span></p>
+      </section>
+
+      <section class="story s-shot" data-chapter="j6" data-title="Elle clique ici" aria-labelledby="h-shot1">
+        <p class="tag">1/3 · Le jour 6</p>
+        <h2 id="h-shot1" class="mid">Le jour 5 est fini. Elle descend en bas de ta page.</h2>
+        <figure class="shot"><img src="img/preuve-defi-lien.jpg" alt="Capture du bas de la page du défi : bouton « Je reçois mon défi offert », puis dans le pied de page le lien « Envie d'aller plus loin ? Découvre mes parcours → »." width="440" height="414"><span class="ring" aria-hidden="true"></span></figure>
+        <p class="src cap">Capture du 16/12/2026, <a href="https://bloomupfinances.fr/defi/">bloomupfinances.fr/defi</a> → <a href="https://bloomupfinances.fr/programmes/">/programmes/</a></p>
+        <p class="tapnext"><span class="only-stories">Tape pour voir où mène « Découvre mes parcours ».</span></p>
+      </section>
+
+      <section class="story s-shot dark" data-chapter="j6" data-title="La page ne peut pas être trouvée" aria-labelledby="h-shot2">
+        <p class="tag">1/3 · Le jour 6</p>
+        <h2 id="h-shot2" class="mid">Elle clique. Voilà ce qu'elle voit.</h2>
+        <figure class="shot zoom"><img src="img/preuve-404.jpg" alt="Capture de la page ouverte par le lien : « La page ne peut pas être trouvée. Il semble que rien n'a été trouvé à cet emplacement. »" width="800" height="345"></figure>
+        <p class="src cap">Capture du 16/12/2026, <a href="https://bloomupfinances.fr/defi/">bloomupfinances.fr/defi</a> → <a href="https://bloomupfinances.fr/programmes/">/programmes/</a></p>
+        <p class="mid after">Tes programmes existent. La porte qui y mène, non.</p>
+      </section>
+      <section class="story s-journey" data-chapter="j6" data-title="Tout est déjà là" aria-labelledby="h-journey">
+        <p class="tag">1/3 · Le jour 6</p>
+        <h2 id="h-journey" class="big">Tout est déjà là. Sauf une étape.</h2>
+        <ol class="track">
+          <li class="stop"><span class="day">Le départ</span><h3>Ton Instagram</h3><p>2 003 abonnées. Ton lien en bio mène droit à ta page du défi.</p></li>
+          <li class="stop"><span class="day">Le clic</span><h3>Ta page du défi</h3><p>« Tu gagnes bien ta vie… mais il ne te reste quasiment rien à la fin du mois ? »</p></li>
+          <li class="stop"><span class="day">Jours 1 à 5</span><h3>Les 5 missions</h3><p>Ton guide de 19 pages. Elle fait le travail.</p></li>
+          <li class="stop broken"><span class="day">Le lien de fin</span><h3>Le jour 6</h3><p>« Découvre mes parcours → » ouvre une page introuvable.</p></li>
+        </ol>
+      </section>
+
+      <section class="story s-proof" data-chapter="j6" data-title="Ce que ça te coûte" aria-labelledby="h-proof">
+        <p class="tag">1/3 · Le jour 6</p>
+        <h2 id="h-proof" class="mid">Ce que ça te coûte : tes femmes les plus motivées, au moment exact où elles le sont. Le défi fait tout le travail de confiance. Et personne ne récolte.</h2>
+        <p>Sur ton accueil, les deux boutons « Je découvre les programmes » mènent à la même erreur.</p>
+        <p>Ton menu « Les programmes », lui, marche. Mais au jour 5, on ne remonte pas chercher un menu : on clique sur le bouton qu'on nous tend.</p>
+        <p>Tu as ta Bloomletter, et c'est une vraie force. Mais ta page du défi ne dit rien de l'après, et je n'ai pas vu de suite qui mène du jour 5 à tes programmes (je ne me suis pas inscrit au défi).</p>
+        <p class="src">Vérifié le 16/12/2026 : <a href="https://bloomupfinances.fr/defi/">bloomupfinances.fr/defi</a> → <a href="https://bloomupfinances.fr/programmes/">/programmes/</a> ; <a href="https://bloomupfinances.fr/">l'accueil</a> → <a href="https://bloomupfinances.fr/accompagnements-2/">/accompagnements-2/</a> ; lien en bio de <a href="https://www.instagram.com/bloomup.finances/">@bloomup.finances</a>.</p>
+      </section>
+
+      <section class="story s-quote" data-chapter="j6" data-title="Un mot" aria-label="Un mot d'Alexis">
+        <blockquote>C'est trop dommage, Diana. Ces femmes ont fait le plus dur : regarder leurs chiffres en face. Certaines auraient pris GoHER tout de suite. D'autres dans quelques semaines.<cite>Alexis</cite></blockquote>
+      </section>
+
+      <!-- ============ ET SI… ============ -->
+      <section class="story s-mock" data-chapter="etsi" data-title="Et si le jour 6 existait ?" aria-labelledby="h-mock">
+        <h2 id="h-mock" class="big">Et si le jour 6 existait ?</h2>
+        <div class="sticker">
+          <p class="q">La fin de ton défi, aujourd'hui et avec le jour 6</p>
+          <div class="poll" role="group" aria-label="Choisir la version de la maquette">
+            <button type="button" aria-pressed="true" data-view="today">Aujourd'hui</button>
+            <button type="button" aria-pressed="false" data-view="avec">Avec le jour 6</button>
+          </div>
+        </div>
+        <div class="mock" role="region" aria-label="Maquette : la page du défi et la boîte mail" aria-live="polite">
+          <div class="state st-today show" data-state="today">
+            <span class="state-label">Aujourd'hui</span>
+            <img src="img/preuve-defi-lien.jpg" alt="Le bas de ta page du défi, avec « Découvre mes parcours → »." width="440" height="414" class="mini-shot first">
+            <p class="arrow" aria-hidden="true">↓</p>
+            <img src="img/preuve-404.jpg" alt="La page ouverte : « La page ne peut pas être trouvée. »" width="800" height="345" class="mini-shot">
+            <p class="minicap">Vraies captures du 16/12/2026</p>
+          </div>
+          <div class="state st-avec" data-state="avec">
+            <span class="state-label">Avec le jour 6</span>
+            <div class="topf">
+              <b><span class="num">1</span>Reçois ton défi ✦</b>
+              <div class="form"><i>Ton prénom</i><i>Ton adresse e-mail</i><u>Let's go, je reçois mon défi</u></div>
+            </div>
+            <ul class="inbox">
+              <li><span class="num">2</span><div><small>Bloomup Finances · tout de suite</small><strong>Ta mission 1 : ton vrai reste à vivre</strong></div></li>
+              <li><span class="num">3</span><div><small>Jours 2 à 5 · un mail par mission</small><strong>Tu te paies en premier</strong></div></li>
+              <li class="d6"><span class="num">4</span><div><small>Jour 6</small><strong>Tu as ton chiffre. On en fait quoi ?</strong><em>→ GoHER ou BloomHER Mon Budget · ou un appel découverte</em></div></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="story s-changes" data-chapter="etsi" data-title="Ce qui change" aria-labelledby="h-changes">
+        <h2 id="h-changes" class="mid">Une suite après le défi, qui mène au jour 6.</h2>
+        <p>Une newsletter pour celles qui mettent du temps à passer à l'action : elle suit tes 5 missions, ouvre la porte du jour 6, puis passe le relais à ta Bloomletter.</p>
+        <ol class="changes">
+          <li><span class="num">1</span><div><b>L'adresse se laisse sur ta page.</b>Elle ne quitte pas ton site pour recevoir son défi.</div></li>
+          <li><span class="num">2</span><div><b>Tout de suite, le jour 1 arrive.</b>« Ta mission 1 : ton vrai reste à vivre », dans ton ton : sans jargon, sans culpabiliser.</div></li>
+          <li><span class="num">3</span><div><b>Un mail court par mission.</b>Les jours 2 à 5 gardent l'élan. Jour 5 : « Tu te paies en premier ».</div></li>
+          <li><span class="num">4</span><div><b>Jour 6 : « Tu as ton chiffre. On en fait quoi ? »</b>La porte vers GoHER ou BloomHER Mon Budget, ou ton appel découverte.</div></li>
+        </ol>
+        <p class="src">Ensuite, ta Bloomletter continue comme aujourd'hui. Je te montre le quoi. Les mails, on les écrit dans ta voix.</p>
+      </section>
+
+      <!-- ============ LE CALCUL ============ -->
+      <section class="story dark s-sim" data-chapter="calcul" data-title="Fais le calcul avec moi" aria-labelledby="h-sim">
+        <h2 id="h-sim" class="big">Fais le calcul avec moi.</h2>
+        <p>Je ne connais pas tes vrais chiffres, alors j'ai fait une estimation prudente. Bouge les curseurs avec les tiens.</p>
+        <div class="result" aria-live="polite">
+          <p class="lbl">Ce que tu laisses sur la table (mon estimation)</p>
+          <p class="table"><span id="x-gap">263 €</span><small>par mois, soit <span id="x-year">3 159 €</span> par an</small></p>
+          <div class="bud2 ph" aria-hidden="true"><img class="crop-bud" src="img/hero.jpg" alt=""><img class="crop-open" src="img/hero.jpg" alt=""></div>
+          <p class="rows"><span>Inscrites : <b id="x-leads">45</b>/mois</span><span>Aujourd'hui : <b id="x-today">88 €</b></span><span>Avec le jour 6 : <b id="x-avec">351 €</b></span></p>
+          <p class="women" id="x-women">Environ 8 femmes de plus par an qui passent du défi à ton programme. Chacune, c'est 390 €.</p>
+        </div>
+        <form class="fields" onsubmit="return false">
+          <p class="group">Aujourd'hui (mon estimation)</p>
+          <div class="field">
+            <label for="r-visits">Visites de ta page du défi par mois <output id="o-visits" for="r-visits">150</output></label>
+            <input type="range" id="r-visits" min="30" max="1000" step="10" value="150">
+            <p>Mon estimation : environ 7,5 % de tes 2 003 abonnées.</p>
+          </div>
+          <div class="field">
+            <label for="r-capture">Celles qui récupèrent le guide <output id="o-capture" for="r-capture">30 %</output></label>
+            <input type="range" id="r-capture" min="5" max="60" step="1" value="30">
+            <p>Mon estimation prudente, inscription Podia comprise.</p>
+          </div>
+          <div class="field">
+            <label for="r-price">Prix moyen d'un programme <output id="o-price" for="r-price">390 €</output></label>
+            <input type="range" id="r-price" min="179" max="590" step="1" value="390">
+            <p>Le prix affiché de <a href="https://boulevard.podia.com/goher-formation-en-autonomie">GoHER Mon Budget</a> (16/12/2026).</p>
+          </div>
+          <div class="field">
+            <label for="r-today">Celles qui achètent aujourd'hui <output id="o-today" for="r-today">0,5 %</output></label>
+            <input type="range" id="r-today" min="0" max="5" step="0.5" value="0.5">
+            <p>Mon estimation : le pont visible mène à une 404, certaines passent quand même.</p>
+          </div>
+          <p class="group">Avec le jour 6 (mon estimation)</p>
+          <div class="field lever">
+            <label for="r-lever">Celles qui achètent avec le jour 6 <output id="o-lever" for="r-lever">2 %</output></label>
+            <input type="range" id="r-lever" min="0.5" max="8" step="0.5" value="2">
+            <p>Mon estimation prudente, avec le jour 6 en place.</p>
+          </div>
+        </form>
+        <p class="disc">Ces chiffres sont des estimations : ajuste-les avec les tiens. Une projection, pas une promesse.</p>
+      </section>
+
+      <!-- ============ LE BOUTON ============ -->
+      <section class="story s-button" data-chapter="bouton" data-title="Le bouton qui change d'avis" aria-labelledby="h-button">
+        <p class="tag">2/3 · Le bouton qui change d'avis</p>
+        <h2 id="h-button" class="visually-hidden">Le bouton « je télécharge » mène à une inscription</h2>
+        <p class="says"><span class="lbl">Ton bouton dit</span>« Let's go, je télécharge mon défi ! »</p>
+        <p class="arrowdown" aria-hidden="true">↓ un clic, un autre site</p>
+        <p class="gets"><span class="lbl">Elle tombe sur</span>« Inscription · Compte · Adresse e‑mail · Continuer »</p>
+        <div class="txt">
+          <p>Ta page promet « Tu recevras ton guide par email ». Elle voulait un PDF. On lui demande d'ouvrir un compte, sur un autre site. Une partie s'arrête là.</p>
+          <p>Ce que ça te coûte : des inscrites perdues entre le clic et l'adresse. Sur ta meilleure page.</p>
+          <p class="src">Vérifié le 16/12/2026 : <a href="https://bloomupfinances.fr/defi/">ta page du défi</a> → <a href="https://boulevard.podia.com/le-guide-pour-reprendre-le-controle-de-ton-budget-en-5-jours">la fiche Podia du guide</a> → écran d'inscription.</p>
+        </div>
+      </section>
+
+      <!-- ============ LE POINT GARDÉ ============ -->
+      <section class="story s-locked" data-chapter="garde" data-title="Gardé pour l'appel" aria-labelledby="h-locked">
+        <p class="tag">3/3 · Gardé pour l'appel</p>
+        <h2 id="h-locked" class="big">Il y a un autre point. Il n'est même pas dans le calcul.</h2>
+        <p>Celui-là, je te le garde pour l'appel.</p>
+        <div class="sticker lockq">
+          <p class="q"><svg width="18" height="21" viewBox="0 0 26 30" aria-hidden="true"><rect x="2" y="13" width="22" height="15" rx="3" fill="#3A0057"/><path d="M7 13V9a6 6 0 0 1 12 0v4" fill="none" stroke="#3A0057" stroke-width="3"/></svg>Ta page Les programmes</p>
+          <div class="bars2" aria-hidden="true"><span></span><span></span><span></span></div>
+          <p class="p">Je te le montre en direct.</p>
+        </div>
+        <div class="sticker lockq">
+          <p class="q"><svg width="18" height="21" viewBox="0 0 26 30" aria-hidden="true"><rect x="2" y="13" width="22" height="15" rx="3" fill="#3A0057"/><path d="M7 13V9a6 6 0 0 1 12 0v4" fill="none" stroke="#3A0057" stroke-width="3"/></svg>Tes avis</p>
+          <div class="bars2" aria-hidden="true"><span></span><span></span><span></span></div>
+          <p class="p">Je te le montre en direct.</p>
+        </div>
+      </section>
+
+      <!-- ============ 3 POSSIBILITÉS ============ -->
+      <section class="story s-paths" data-chapter="trois" data-title="Trois possibilités" aria-labelledby="h-paths">
+        <h2 id="h-paths" class="big">Maintenant, tu as trois possibilités.</h2>
+        <ul class="quiz">
+          <li><b>Rien.</b>Ton défi continue de faire germer. Et chaque mois, les plus motivées tombent sur la même page vide.</li>
+          <li><b>Seule.</b>Franchement, tu peux. Réparer le lien, c'est deux minutes. Écrire six mails qui gardent l'élan sans sonner comme une pub, c'est autre chose.</li>
+          <li class="ours"><span class="pick">Celle que je te conseille</span><b>Ensemble.</b>J'écris la suite après le défi : une newsletter pour celles qui mettent du temps à passer à l'action, jusqu'au jour 6. Et je reprends le bas de ta page du défi. Toi, tu coaches. Moi, je trouve les mots.</li>
+        </ul>
+      </section>
+
+      <!-- ============ ON EN PARLE ============ -->
+      <section class="story dark s-month linear-photo" data-chapter="parle" data-title="Dans un mois" aria-labelledby="h-month">
+        <div class="bg ph" aria-hidden="true"><img src="img/hero.jpg" alt=""></div>
+        <h2 id="h-month" class="big">Dans un mois, peut-être.</h2>
+        <p>Un matin, tu ouvres Podia. Une inscription à GoHER est arrivée pendant la nuit. Elle a fait tes 5 missions la semaine d'avant. Le jour 6, la porte était ouverte.</p>
+      </section>
+
+      <section class="story s-cta" data-chapter="parle" data-title="On en parle 20 minutes ?" aria-labelledby="h-cta">
+        <div class="bud3 ph"><img class="crop-open" src="img/hero.jpg" alt="La pivoine ouverte, juste à côté du bouton."></div>
+        <h2 id="h-cta">Diana, on en parle 20 minutes ?</h2>
+        <p>J'ai pris le temps de tout regarder parce que ton défi mérite sa suite. Il ne manque que la porte. Comme tu dis : « It's time to bloom up ».</p>
+        <p class="reply">On le fait fleurir ensemble ? Réponds simplement à mon mail.</p>
+        <p class="ps"><strong>P.S.</strong> Même si on ne travaille pas ensemble, fais pointer dès aujourd'hui « Découvre mes parcours » et les deux boutons de ton accueil vers ta page « Les programmes ». Deux minutes, et tes plus motivées ne tombent plus sur une 404.</p>
+        <p class="name">Alexis</p>
+        <p class="role">Copywriter</p>
+        <p class="line">Formé à l'Académie de Copywriting. Avant, conseiller bancaire à La Poste : l'autre côté du guichet que tu connais par cœur.</p>
+        <p class="fine">Page préparée par Alexis pour Diana Boulevard (Bloomup Finances), ce n'est pas son site officiel. Constats du 16/12/2026. Chiffres du simulateur : estimations. Photo : <a href="https://unsplash.com/fr/photos/deux-pivoines-roses-avec-un-bouton-et-des-feuilles-vertes-C2dfRdVj8ng">Karolina Bobek, Unsplash</a> (licence Unsplash), recadrée. Tout investissement comporte un risque de perte en capital.</p>
+      </section>
+    </main>
+  </div>
+
+  <div class="navbtns">
+    <button type="button" data-prev aria-label="Story précédente">←</button>
+    <button type="button" data-next aria-label="Story suivante">→</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+  root.classList.add('js');
+  if(!reduce.matches) root.classList.add('can-stories');
+
+  /* Photo absente : fond de secours */
+  document.querySelectorAll('img').forEach(function(img){
+    function miss(){root.classList.add('no-photo');}
+    if(img.complete && img.naturalWidth===0) miss();
+    img.addEventListener('error',miss);
+  });
+
+  /* ---------- Chapitres (highlights) ---------- */
+  var CHAPTERS=[
+    {id:'j15',name:'Jour 1 à 5',in:'<img src="img/hero.jpg" alt="">',cls:'ph'},
+    {id:'j6',name:'Jour 6',in:'<img class="crop-bud" src="img/hero.jpg" alt="">',cls:'ph'},
+    {id:'etsi',name:'Et si…',in:'?',cls:''},
+    {id:'calcul',name:'Le calcul',in:'€',cls:'prune'},
+    {id:'bouton',name:'Le bouton',in:'2/3',cls:'sky'},
+    {id:'garde',name:'Le point gardé',in:'<svg width="22" height="26" viewBox="0 0 26 30" aria-hidden="true"><rect x="2" y="13" width="22" height="15" rx="3" fill="#3A0057"/><path d="M7 13V9a6 6 0 0 1 12 0v4" fill="none" stroke="#3A0057" stroke-width="3"/></svg>',cls:'lav'},
+    {id:'trois',name:'3 possibilités',in:'3',cls:''},
+    {id:'parle',name:'On en parle ?',in:'<img class="crop-open" src="img/hero.jpg" alt="">',cls:'ph'}
+  ];
+  var stories=[].slice.call(document.querySelectorAll('.story'));
+  document.querySelectorAll('[data-hl-list]').forEach(function(ul){
+    CHAPTERS.forEach(function(c){
+      var li=document.createElement('li');
+      li.innerHTML='<button type="button" class="hl-btn" data-chap="'+c.id+'"><span class="hl-ring"><span class="hl-in '+c.cls+'">'+c.in+'</span></span>'+c.name+'</button>';
+      ul.appendChild(li);
+    });
+  });
+
+  /* ---------- Mots qui s'allument (story 3) ---------- */
+  var wordsBox=document.querySelector('[data-words]'), wi=0;
+  (function split(node){
+    [].slice.call(node.childNodes).forEach(function(n){
+      if(n.nodeType===3){
+        var frag=document.createDocumentFragment();
+        n.textContent.split(/([ \n\t]+)/).forEach(function(t){
+          if(!t) return;
+          if(/^[ \n\t]+$/.test(t)){frag.appendChild(document.createTextNode(t));return;}
+          var s=document.createElement('span');s.className='w';s.textContent=t;s.style.setProperty('--i',wi++);frag.appendChild(s);
+        });
+        n.parentNode.replaceChild(frag,n);
+      } else if(n.nodeType===1) split(n);
+    });
+  })(wordsBox);
+
+  /* ---------- Maquette : sondage aujourd'hui / avec ---------- */
+  var views=document.querySelectorAll('.poll [data-view]');
+  views.forEach(function(b){b.addEventListener('click',function(){
+    var v=b.getAttribute('data-view');
+    views.forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});
+    document.querySelectorAll('.mock .state').forEach(function(s){s.classList.toggle('show',s.getAttribute('data-state')===v);});
+  });});
+
+  /* ---------- Simulateur ---------- */
+  var nf0=new Intl.NumberFormat('fr-FR',{maximumFractionDigits:0});
+  var nf1=new Intl.NumberFormat('fr-FR',{maximumFractionDigits:1});
+  function $(id){return document.getElementById(id);}
+  function eur(x){return nf0.format(Math.round(x))+' €';}
+  function calc(){
+    var v=+$('r-visits').value,c=+$('r-capture').value/100,p=+$('r-price').value,a=+$('r-today').value/100,l=+$('r-lever').value/100;
+    $('o-visits').textContent=nf0.format(v);
+    $('o-capture').textContent=nf0.format(c*100)+' %';
+    $('o-price').textContent=eur(p);
+    $('o-today').textContent=nf1.format(a*100)+' %';
+    $('o-lever').textContent=nf1.format(l*100)+' %';
+    var leads=v*c,today=leads*a*p,avec=leads*l*p,gap=Math.max(0,avec-today),w=Math.round(Math.max(0,leads*(l-a)*12));
+    $('x-leads').textContent=nf0.format(Math.round(leads));
+    $('x-today').textContent=eur(today);
+    $('x-avec').textContent=eur(avec);
+    $('x-gap').textContent=eur(gap);
+    $('x-year').textContent=eur(gap*12);
+    $('x-women').textContent=(w<1?'Moins d’une femme de plus par an':'Environ '+nf0.format(w)+(w>1?' femmes':' femme')+' de plus par an')+' qui passe'+(w>1?'nt':'')+' du défi à ton programme. Chacune, c’est '+eur(p)+'.';
+    var k=Math.min(1,Math.max(0,(l-a)/.04)),bud=document.querySelector('.bud2');
+    bud.style.setProperty('--open',(.8+k*.2).toFixed(3));bud.style.setProperty('--bloom',k.toFixed(3));
+  }
+  ['r-visits','r-capture','r-price','r-today','r-lever'].forEach(function(id){$(id).addEventListener('input',calc);});
+  calc();
+
+  /* ---------- Moteur des stories ---------- */
+  var phone=$('phone'),bars=$('bars'),cur=0,seenChap={},counted=false;
+  stories.forEach(function(s,i){
+    bars.appendChild(document.createElement('span')).appendChild(document.createElement('i'));
+    s.setAttribute('aria-roledescription','story');
+  });
+  var barEls=[].slice.call(bars.children);
+  function chapOf(i){return stories[i].getAttribute('data-chapter');}
+  function isStories(){return root.classList.contains('stories');}
+  function show(i){
+    cur=Math.max(0,Math.min(stories.length-1,i));
+    stories.forEach(function(s,k){
+      var on=k===cur;
+      s.classList.toggle('is-current',on);s.classList.toggle('is-past',k<cur);
+      if(isStories()){ if(on){s.removeAttribute('inert');s.removeAttribute('aria-hidden');s.scrollTop=0;} else {s.setAttribute('inert','');s.setAttribute('aria-hidden','true');} }
+    });
+    barEls.forEach(function(b,k){b.className=k<cur?'done':(k===cur?'on':'');});
+    var ch=chapOf(cur),C=CHAPTERS.filter(function(c){return c.id===ch;})[0];
+    seenChap[ch]=true;
+    document.querySelectorAll('.hl-btn').forEach(function(b){
+      var id=b.getAttribute('data-chap');
+      b.setAttribute('aria-current',String(id===ch));b.classList.toggle('seen',!!seenChap[id]&&id!==ch);
+    });
+    $('chap-name').textContent=C.name;
+    $('chap-dot').innerHTML=C.in;
+    $('chap-dot').className='dot hl-in '+C.cls;
+    root.classList.toggle('on-dark',stories[cur].classList.contains('dark'));
+    var t=stories[cur].getAttribute('data-title');
+    $('now-title').textContent=t;
+    $('now-count').textContent='Story '+(cur+1)+' sur '+stories.length+' · '+C.name;
+    if(isStories()) $('status').textContent='Story '+(cur+1)+' sur '+stories.length+' : '+t;
+    document.querySelector('[data-prev]').disabled=cur===0;
+    document.querySelector('[data-next]').disabled=cur===stories.length-1;
+    if(stories[cur].classList.contains('s-sim') && !counted && isStories()){counted=true;countUp();}
+  }
+  function countUp(){
+    var el=$('x-gap'),target=parseInt(el.textContent.replace(/\D/g,''),10)||0,t0=null;
+    (function tick(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/800);el.textContent=nf0.format(Math.round(target*k*(2-k)))+' €';if(k<1)requestAnimationFrame(tick);else calc();})(performance.now());
+  }
+  function next(){if(cur<stories.length-1)show(cur+1);}
+  function prev(){if(cur>0)show(cur-1);}
+  window.STORIES={next:next,prev:prev,show:show,count:stories.length,current:function(){return cur;}};
+
+  var interactive='a,button,input,label,select,textarea,output,.poll,.result';
+  phone.addEventListener('click',function(e){
+    if(!isStories()||e.target.closest(interactive)) return;
+    var sel=window.getSelection&&String(window.getSelection());if(sel) return;
+    var r=phone.getBoundingClientRect();
+    (e.clientX-r.left)<r.width*.3?prev():next();
+  });
+  var sx=null,sy=null;
+  phone.addEventListener('touchstart',function(e){
+    if(!isStories()||e.target.closest('input')){sx=null;return;}
+    sx=e.touches[0].clientX;sy=e.touches[0].clientY;
+  },{passive:true});
+  phone.addEventListener('touchend',function(e){
+    if(sx===null) return;
+    var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;
+    if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3){ dx<0?next():prev(); }
+  });
+  document.addEventListener('keydown',function(e){
+    if(!isStories()||root.classList.contains('intro-on')) return;
+    var t=e.target;
+    if(t.closest&&t.closest('input,textarea,select')) return;
+    if(e.key==='ArrowRight'){e.preventDefault();next();}
+    else if(e.key==='ArrowLeft'){e.preventDefault();prev();}
+    else if(e.key===' '&&!(t.closest&&t.closest('button,a'))){e.preventDefault();e.shiftKey?prev():next();}
+  });
+  document.querySelector('[data-prev]').addEventListener('click',prev);
+  document.querySelector('[data-next]').addEventListener('click',next);
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('.hl-btn');if(!b) return;
+    var id=b.getAttribute('data-chap'),i=stories.findIndex(function(s){return s.getAttribute('data-chapter')===id;});
+    if(isStories()) show(i); else stories[i].scrollIntoView();
+  });
+
+  /* ---------- Bascule stories / tout lire ---------- */
+  function toLinear(){
+    root.classList.remove('stories');root.classList.add('linear');root.classList.remove('on-dark');
+    stories.forEach(function(s){s.removeAttribute('inert');s.removeAttribute('aria-hidden');});
+    $('status').textContent='';
+    window.scrollTo(0,0);
+  }
+  function toStories(){
+    root.classList.remove('linear');root.classList.add('stories');show(cur);
+  }
+  document.querySelectorAll('[data-readall]').forEach(function(b){b.addEventListener('click',toLinear);});
+  document.querySelector('[data-to-stories]').addEventListener('click',toStories);
+
+  if(reduce.matches){ root.classList.add('linear'); show(0); }
+  else { root.classList.add('stories'); show(0); }
+  reduce.addEventListener&&reduce.addEventListener('change',function(m){if(m.matches){root.classList.remove('can-stories');toLinear();}});
+
+  /* ---------- Intro « Arroser » ---------- */
+  var intro=$('intro'),seen=false;
+  try{seen=sessionStorage.getItem('diana-intro')==='1';}catch(e){}
+  function closeIntro(){root.classList.remove('intro-on');try{sessionStorage.setItem('diana-intro','1');}catch(e){} phone.setAttribute('tabindex','-1');phone.focus({preventScroll:true});}
+  if(!reduce.matches&&!seen){
+    root.classList.add('intro-on');
+    var w=intro.querySelector('[data-water]');w.focus();
+    w.addEventListener('click',function(){intro.classList.add('watered');setTimeout(closeIntro,800);});
+    intro.querySelector('[data-skip]').addEventListener('click',closeIntro);
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&root.classList.contains('intro-on'))closeIntro();});
+  }
+})();
+</script>
+</body>
+</html>
