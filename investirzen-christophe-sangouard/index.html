@@ -1,0 +1,674 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Christophe, le train pour Amsterdam n'est pas affiché</title>
+<meta name="description" content="Mini-audit pour Christophe Sangouard (InvestirZen) : vos voyageurs descendent à Biarritz. Le train pour Amsterdam n'est pas affiché.">
+<meta property="og:title" content="Christophe, le train pour Amsterdam n'est pas affiché">
+<meta property="og:description" content="Le soir d'un live, votre bon de commande demande un virement.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Sofia+Sans+Condensed:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F4F5ED; --paper2:#E9EBDF; --ink:#1E2A30; --muted:#4D5D64; --line:#D3D7C8;
+  --night:#14191C; --night2:#1C2226; --flap:#262D32; --flap-ink:#F3EFE2; --flap-mute:#9AA6AB;
+  --amber:#F2B33D; --teal:#19AB9C; --teal-txt:#0C6A60; --slate:#3F6E7E; --slate-hi:#6899AA; --brick:#A3402A;
+  --f-title:"Newsreader",Georgia,serif; --f-body:"Open Sans","Segoe UI",sans-serif; --f-flap:"Sofia Sans Condensed","Arial Narrow",sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.62 var(--f-body);overflow-x:hidden}
+img,svg{max-width:100%;display:block}
+h1,h2,h3{font-family:var(--f-title);font-weight:600;line-height:1.1;letter-spacing:-.01em;margin:0 0 .45em;text-wrap:balance}
+p{margin:0 0 .95em}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+button{font:inherit;cursor:pointer;min-height:48px;min-width:48px;color:inherit}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:8px;top:-80px;z-index:120;background:var(--night);color:#fff;padding:12px 16px}
+.skip:focus{top:8px}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
+.narrow{max-width:760px}
+.src{font-size:.8rem;color:var(--muted);overflow-wrap:anywhere}
+.src a{color:inherit}
+.kicker{font:800 13px/1.3 var(--f-flap);letter-spacing:.14em;text-transform:uppercase;color:var(--teal-txt);margin:0 0 14px}
+.on-night .kicker{color:var(--amber)}
+
+/* ---------- Palettes (split-flap) ---------- */
+.flap{display:inline-flex;align-items:center;flex:none;gap:2px;font:800 1em/1 var(--f-flap);text-transform:uppercase;color:var(--flap-ink);white-space:nowrap}
+.flap .c{position:relative;display:inline-flex;align-items:center;justify-content:center;width:.8em;height:1.38em;background:linear-gradient(to bottom,#262D32 calc(50% - .5px),rgba(0,0,0,.7) calc(50% - .5px),rgba(0,0,0,.7) calc(50% + .5px),#2C3439 calc(50% + .5px));border-radius:2px;overflow:hidden}
+.flap .c.fl{animation:flip .09s linear}
+@keyframes flip{0%{transform:scaleY(1)}50%{transform:scaleY(.15)}100%{transform:scaleY(1)}}
+html:not(.js) .flap{letter-spacing:.12em;background:var(--flap);padding:.18em .3em;border-radius:2px}
+.amber{color:var(--amber)} .amber .c{color:var(--amber)}
+.teal-f .c{color:#7FE3D6}
+
+/* ---------- Bandeau d'annonce (fixe) ---------- */
+.annonce{position:fixed;left:0;right:0;top:0;z-index:80;height:46px;background:var(--night);display:flex;align-items:center;gap:12px;padding:0 14px;font-size:13px;transform:translateY(-100%);transition:transform .45s var(--ease)}
+.annonce.show{transform:none}
+.annonce .lbl{font:600 11px/1 var(--f-flap);letter-spacing:.14em;color:var(--flap-mute);text-transform:uppercase}
+.annonce .flap{align-self:center}
+.annonce .bar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--amber);transform-origin:0 50%;transform:scaleX(0)}
+@media (min-width:720px){.annonce{font-size:16px;padding:0 28px}}
+
+/* ---------- Intro ---------- */
+.intro{display:none}
+.js.motion .intro{display:flex;position:fixed;inset:0;z-index:100;background:var(--night);color:var(--flap-ink);flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;transition:opacity .3s var(--ease)}
+.intro.gone{opacity:0;pointer-events:none}
+.intro p{font:500 clamp(22px,4vw,34px)/1.25 var(--f-title);max-width:20em;margin:0 0 26px}
+.intro .row{font-size:clamp(20px,5.2vw,40px);margin-bottom:30px}
+.intro .act{display:flex;flex-direction:column;align-items:center;gap:10px}
+.intro .skipintro{background:none;border:0;color:var(--flap-mute);text-decoration:underline;font-size:.95rem;padding:0 12px}
+
+/* ---------- Boutons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border-radius:4px;background:var(--amber);color:#1B1606;font:700 1rem var(--f-body);text-decoration:none;border:0;letter-spacing:.01em}
+.btn:hover{background:#FFC657}
+.btn.dark{background:var(--slate);color:#fff}
+.btn.dark:hover{background:#335C6A}
+
+/* ---------- 1. Hero ---------- */
+.on-night{background:var(--night);color:var(--flap-ink)}
+.on-night a{color:var(--flap-ink)}
+.on-night .src{color:#B4BEC2}
+.hero{padding:70px 0 64px;min-height:100vh;min-height:100svh;display:flex;align-items:center}
+.hero .wrap{display:grid;gap:40px}
+.hero h1{font-size:clamp(33px,4vw,52px);font-weight:600;color:#fff}
+.hero h1 span{color:var(--amber)}
+.hero .hook{font-size:1.14em;max-width:33em;color:#DCE2E4}
+.money{margin:22px 0 4px;font:700 clamp(48px,7vw,84px)/1 var(--f-title);color:var(--amber);letter-spacing:-.025em}
+.money-note{font-size:1rem;color:#DCE2E4;margin:8px 0 0;max-width:30em}
+.go{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:28px}
+.go .meta{font-size:.9rem;color:#B4BEC2;margin:0}
+.board{background:#0D1113;border:1px solid #2B3338;border-radius:6px;padding:16px 12px 12px;box-shadow:0 40px 80px -40px rgba(0,0,0,.8)}
+.board .head,.board .r{display:grid;grid-template-columns:auto auto 1fr;gap:10px;align-items:center}
+.board .head{font:600 10px/1 var(--f-flap);letter-spacing:.16em;color:var(--flap-mute);text-transform:uppercase;padding:0 0 10px;border-bottom:1px solid #2B3338;margin-bottom:10px}
+.board .r{font-size:clamp(12px,3.25vw,23px);padding:6px 0}
+.board .voie{display:none}
+.board .legend{font-size:.78rem;color:#B4BEC2;margin:12px 2px 0;line-height:1.45}
+@media (min-width:720px){
+  .board{padding:24px 22px 18px}
+  .board .head,.board .r{grid-template-columns:auto auto auto 1fr}
+  .board .voie{display:inline-flex}
+}
+@media (min-width:1000px){
+  .hero .wrap{grid-template-columns:1.15fr 1fr;align-items:center;gap:56px}
+  .board .r{font-size:clamp(14px,1.45vw,22px)}
+}
+
+/* ---------- 2. Compliment ---------- */
+.kind{padding:110px 0 40px}
+.kind .say{font:500 clamp(22px,2.7vw,31px)/1.4 var(--f-title)}
+.kind .say q{font-style:italic;color:var(--teal-txt)}
+.kind .but{font:700 clamp(40px,7vw,78px)/1 var(--f-title);margin:.5em 0 0;letter-spacing:-.03em}
+.kind .but span{color:var(--brick)}
+
+/* ---------- 3. Parcours ---------- */
+.route{padding:70px 0 90px}
+.route h2{font-size:clamp(32px,5vw,56px)}
+.route .grid{display:grid;gap:34px}
+.tt{list-style:none;margin:24px 0 28px;padding:0;border-top:2px solid var(--ink)}
+.tt li{display:grid;grid-template-columns:64px 1fr;gap:2px 14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.tt .t{font:800 15px/1.4 var(--f-flap);letter-spacing:.06em;color:var(--muted);padding-top:3px}
+.tt h3{font:700 1.08rem/1.3 var(--f-body);margin:0 0 3px}
+.tt p{margin:0;font-size:.95rem}
+.tt .etat{display:inline-block;font:800 12px/1 var(--f-flap);letter-spacing:.12em;text-transform:uppercase;color:var(--teal-txt);margin-top:6px}
+.tt li.cut .t,.tt li.cut .etat{color:var(--brick)}
+.tt li.cut{background:repeating-linear-gradient(90deg,rgba(163,64,42,.07) 0 14px,transparent 14px 22px)}
+.vit{font:600 clamp(22px,2.5vw,27px)/1.38 var(--f-title);margin:0 0 1em}
+.proof{margin:0;background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.proof img{width:100%;height:auto}
+.proof figcaption{font-size:.82rem;color:var(--muted);padding:10px 14px;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.proof figcaption a{display:inline-flex;align-items:center;min-height:46px;max-width:100%}
+.hl{background:linear-gradient(rgba(242,179,61,.55),rgba(242,179,61,.55)) 0 88%/0% 40% no-repeat;transition:background-size 1s var(--ease) .2s}
+.is-in .hl,html:not(.motion) .hl{background-size:100% 40%}
+@media (min-width:900px){
+  .route .grid{grid-template-columns:1.15fr .85fr;gap:60px;align-items:start}
+  .route .stick{position:sticky;top:76px}
+}
+
+/* ---------- Citation ---------- */
+.quote{padding:96px 0;background:var(--paper2)}
+.quote blockquote{margin:0;font:500 clamp(25px,3.5vw,40px)/1.3 var(--f-title)}
+.quote cite{display:block;margin-top:18px;font:800 15px var(--f-flap);letter-spacing:.14em;text-transform:uppercase;font-style:normal;color:var(--muted)}
+
+/* ---------- 4. Simulateur ---------- */
+.calc{padding:100px 0}
+.calc h2{font-size:clamp(32px,5vw,56px)}
+.calc .grid{display:grid;gap:34px;margin-top:30px}
+.sl{padding:18px 0;border-top:1px solid var(--line)}
+.sl label{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:700}
+.sl output{font:800 1.45rem/1 var(--f-flap);color:var(--ink);white-space:nowrap}
+.sl .base{font-size:.86rem;color:var(--muted);margin:4px 0 0}
+.sl.lev output{color:var(--teal-txt)}
+.grp{font:800 13px/1.3 var(--f-flap);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:26px 0 4px}
+input[type=range]{width:100%;height:48px;margin:6px 0 0;background:transparent;-webkit-appearance:none;appearance:none}
+input[type=range]::-webkit-slider-runnable-track{height:6px;background:var(--line);border-radius:3px}
+input[type=range]::-moz-range-track{height:6px;background:var(--line);border-radius:3px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-11px;border-radius:50%;background:var(--slate);border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--slate);border:3px solid #fff}
+.sl.lev input[type=range]::-webkit-slider-thumb{background:var(--teal-txt)}
+.res{background:var(--night);color:var(--flap-ink);border-radius:6px;padding:24px 20px}
+.res dl{margin:0;display:grid;gap:0}
+.res .ln{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:12px 0;border-bottom:1px solid #2B3338}
+.res dt{font:600 13px/1.3 var(--f-flap);letter-spacing:.12em;text-transform:uppercase;color:var(--flap-mute)}
+.res dd{margin:0;font:800 1.5rem/1 var(--f-flap);white-space:nowrap}
+.res .gap dd{color:var(--amber)}
+.res .year{margin:22px 0 6px;font:700 clamp(40px,6.5vw,66px)/1 var(--f-title);color:var(--amber);letter-spacing:-.02em}
+.res .year small{display:block;font:400 .95rem/1.4 var(--f-body);color:#DCE2E4;margin-top:8px;letter-spacing:0}
+.res .row-motif .flap + .flap{margin-left:10px}
+.res .row-motif{font-size:clamp(12px,3.1vw,19px);margin:18px 0 6px}
+.res .fin{font:500 1.1rem/1.4 var(--f-title);font-style:italic;color:#DCE2E4;margin:14px 0 0}
+.calc .warn{font-size:.88rem;color:var(--muted);margin-top:16px}
+@media (min-width:900px){
+  .calc .grid{grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+  .calc .res{position:sticky;top:76px;padding:30px 30px}
+}
+
+/* ---------- 5. Proposition (maquette) ---------- */
+.prop{padding:100px 0;background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.prop h2{font-size:clamp(32px,5vw,56px)}
+.prop .grid{display:grid;gap:36px;margin-top:26px}
+.switch{display:inline-flex;border:2px solid var(--ink);border-radius:4px;overflow:hidden;margin:0 0 16px}
+.switch button{border:0;background:transparent;padding:0 18px;font-weight:700}
+.switch button[aria-pressed=true]{background:var(--ink);color:#fff}
+.mock{border:1px solid #C9CDC0;border-radius:8px;overflow:hidden;background:#F4F5ED;box-shadow:0 30px 60px -36px rgba(20,25,28,.5);font-family:Arial,Helvetica,sans-serif;color:#666}
+.mock .url{background:#E3E5DA;padding:8px 12px;font:12px/1.2 Arial,sans-serif;color:#555;border-bottom:1px solid #C9CDC0}
+.mock .bar{background:#5B8A9B;color:#fff;padding:10px 16px;font:700 20px/1 Arial,sans-serif;letter-spacing:.02em}
+.mock .bar span{opacity:.72;font-weight:400}
+.face{padding:18px 16px 20px}
+.face[hidden]{display:none}
+.face h4{font:700 17px/1.3 Arial,sans-serif;color:#666;text-align:center;margin:0 0 14px}
+.f-today .cols{display:grid;grid-template-columns:.9fr 1.1fr;gap:12px}
+.f-today .photo{background:#DADDD2;border-radius:6px;display:flex;align-items:center;justify-content:center;text-align:center;font:italic 12px/1.35 Arial,sans-serif;color:#5D6467;padding:10px;min-height:150px}
+.f-today ol{list-style:none;margin:0;padding:0;display:grid;gap:5px;font-size:12px;line-height:1.3;color:#666}
+.f-today li{display:flex;gap:6px;align-items:flex-start}
+.f-today li b{flex:none;background:#5B8A9B;color:#fff;width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;font-size:11px}
+.f-today .noprice{margin:14px 0 10px;text-align:center;font:700 12px/1.3 Arial,sans-serif;color:var(--brick);border:1px dashed var(--brick);padding:6px}
+.mbtn{display:block;text-align:center;background:#19AB9C;color:#fff;font:700 13px/1.2 Arial,sans-serif;padding:11px 8px;border-radius:4px}
+.f-with .eyebrow{font:700 12px/1.2 Arial,sans-serif;color:#0C6A60;text-align:center;letter-spacing:.06em;text-transform:uppercase;margin:0 0 6px}
+.f-with h4{font-size:19px;color:#3A4448}
+.video{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,#2E4650,#14191C);border-radius:6px;display:flex;align-items:center;justify-content:center;color:#fff;margin:0 0 12px}
+.video .play{width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center}
+.video .play::before{content:"";border-left:18px solid #14191C;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
+.video .cap{position:absolute;left:10px;bottom:8px;font:600 12px/1.2 Arial,sans-serif;background:rgba(0,0,0,.55);padding:4px 7px;border-radius:3px}
+.bars{display:grid;gap:6px;margin:0 0 12px}
+.bars span{display:block;height:8px;background:#D5D8CC;border-radius:2px}
+.bars span:nth-child(2){width:86%}.bars span:nth-child(3){width:64%}
+.priceblk{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff;border:1px solid #C9CDC0;border-radius:6px;padding:10px 12px;margin:0 0 10px;font:12px/1.3 Arial,sans-serif;color:#555}
+.priceblk b{font:700 20px/1 Arial,sans-serif;color:#3A4448}
+.pin{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--amber);color:#1B1606;font:800 13px/1 var(--f-body);flex:none}
+.f-with .pinrow{display:flex;gap:8px;align-items:flex-start}
+.f-with .pinrow > :last-child{flex:1;min-width:0}
+.mock-note{font-size:.8rem;color:var(--muted);margin:10px 0 0}
+.chg{list-style:none;margin:0 0 34px;padding:0}
+.chg li{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line);font:600 1.15rem/1.4 var(--f-title)}
+.chg li .pin{margin-top:3px}
+.concret h3{font-size:clamp(24px,3vw,32px);margin-top:10px}
+.concret dl{margin:0}
+.concret dt{font-weight:700;margin-top:18px}
+.concret dd{margin:4px 0 0;color:var(--muted)}
+.concret dd b{color:var(--ink);font-weight:600}
+@media (min-width:900px){
+  .prop .grid{grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+  .prop .stick{position:sticky;top:76px}
+}
+
+/* ---------- 6. Pistes sous cadenas ---------- */
+.locked{padding:96px 0}
+.locked h2{font-size:clamp(30px,4.4vw,48px);color:#fff}
+.lk{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid #2B3338}
+.lk li{display:grid;grid-template-columns:40px 1fr;gap:6px 14px;padding:18px 0;border-bottom:1px solid #2B3338;align-items:start}
+.lk svg{width:26px;height:26px;margin-top:2px}
+.lk h3{font:800 clamp(17px,2.4vw,22px)/1.25 var(--f-flap);letter-spacing:.06em;text-transform:uppercase;margin:0;color:var(--flap-ink)}
+.lk .ghost{display:grid;gap:6px;margin:10px 0 8px;max-width:420px}
+.lk .ghost span{display:block;height:8px;background:#2F373C;border-radius:2px}
+.lk .ghost span:nth-child(2){width:72%}
+.lk p{margin:0;font-size:.9rem;color:#B4BEC2}
+
+/* ---------- 7. Trois itinéraires ---------- */
+.ways{padding:100px 0 60px}
+.ways h2{font-size:clamp(32px,5vw,56px)}
+.way{display:grid;grid-template-columns:52px 1fr;gap:4px 18px;padding:26px 0;border-top:1px solid var(--line)}
+.way .l{font-size:30px}
+.way h3{font-size:clamp(22px,2.6vw,28px);margin:2px 0 6px}
+.way p{margin:0}
+.way.best{background:linear-gradient(90deg,rgba(25,171,156,.12),rgba(25,171,156,0));padding-left:12px;margin-left:-12px;border-top:2px solid var(--teal-txt)}
+.way .reco{display:block;font:800 12px/1 var(--f-flap);letter-spacing:.14em;text-transform:uppercase;color:var(--teal-txt);margin:0 0 8px}
+.get{margin:30px 0 0;padding:28px 0 0;border-top:2px solid var(--ink)}
+.get .livr{font:600 clamp(21px,2.5vw,27px)/1.35 var(--f-title);margin:0 0 26px}
+.line{list-style:none;margin:0;padding:0;position:relative;display:grid;gap:22px}
+.line::before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:4px;background:var(--slate-hi);border-radius:2px}
+.line li{position:relative;padding-left:40px}
+.line li::before{content:"";position:absolute;left:0;top:4px;width:22px;height:22px;border-radius:50%;background:var(--paper);border:4px solid var(--slate)}
+.line b{display:block;font:800 14px/1.3 var(--f-flap);letter-spacing:.1em;text-transform:uppercase;color:var(--slate)}
+@media (min-width:820px){
+  .line{grid-template-columns:repeat(3,1fr);gap:24px}
+  .line::before{left:8px;right:8px;top:9px;bottom:auto;width:auto;height:4px}
+  .line li{padding:40px 10px 0 0}
+}
+
+/* ---------- 8. Dans 1 mois ---------- */
+.month{padding:80px 0 100px}
+.month .txt{font:500 clamp(24px,3.3vw,38px)/1.38 var(--f-title)}
+.js.motion .month .w{opacity:.22;transition:opacity .35s linear}
+.js.motion .month .w.lit{opacity:1}
+
+/* ---------- 9. CTA ---------- */
+.cta{padding:100px 0 70px}
+.cta h2{font-size:clamp(30px,4.6vw,52px);color:#fff}
+.cta .row-cta{font-size:clamp(13px,3.4vw,26px);margin:0 0 30px;display:flex;gap:10px;flex-wrap:wrap}
+.reply{margin:28px 0 10px}
+.reply-note{margin:14px 0 0;font-weight:600;color:#fff}
+.js .reply-note{display:none}
+.js .reply-note.open{display:block}
+.ps{margin-top:40px;padding-top:24px;border-top:1px solid #2B3338;color:#DCE2E4}
+.sign{margin-top:40px}
+.sign .name{font:600 italic 2.4rem/1 var(--f-title);color:#fff;margin:0}
+.sign .role{font:800 14px/1.3 var(--f-flap);letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin:6px 0 8px}
+.sign .who{color:#DCE2E4;max-width:34em}
+footer{background:var(--night);color:#B4BEC2;font-size:.82rem;padding:26px 0 40px;border-top:1px solid #2B3338}
+footer a{color:inherit}
+
+/* ---------- Révélation ---------- */
+.js.motion [data-reveal]{opacity:0;transform:translateY(20px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.js.motion [data-reveal].is-in{opacity:1;transform:none}
+@media (min-width:720px){body{font-size:18px}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#calcul">Aller directement au calcul</a>
+
+<div class="annonce" id="annonce" aria-hidden="true">
+  <span class="lbl">Voie</span>
+  <span class="flap" id="annonce-flap" data-len="24">Biarritz → Amsterdam</span>
+  <span class="bar" id="bar"></span>
+</div>
+
+<div class="intro" id="intro" role="dialog" aria-modal="true" aria-labelledby="intro-t">
+  <p id="intro-t">Christophe, j'ai un départ à vous annoncer.</p>
+  <div class="row"><span class="flap amber" id="intro-flap" data-len="9">         </span></div>
+  <div class="act">
+    <button type="button" class="btn" id="intro-go">Afficher les départs</button>
+    <button type="button" class="skipintro" id="intro-skip">Passer l'intro</button>
+  </div>
+</div>
+
+<main>
+  <!-- 1. HERO -->
+  <section class="hero on-night" id="hero" data-annonce="Biarritz → Amsterdam" aria-labelledby="h-hero">
+    <div class="wrap">
+      <div>
+        <p class="kicker" data-reveal>Mini-audit pour Christophe · relevé le 18/12/2026</p>
+        <h1 id="h-hero" data-reveal>Christophe, vos voyageurs descendent à Biarritz. <span>Le train pour Amsterdam n'est pas affiché.</span></h1>
+        <p class="hook" data-reveal>Le soir d'un live, quand on a le plus envie de votre formation, votre bon de commande demande un virement.</p>
+        <p class="money" data-reveal><span data-count="26730">26 730</span> €</p>
+        <p class="money-note" data-reveal>par an restent sur le quai, selon mon estimation. Refaites le calcul avec vos chiffres.</p>
+        <div class="go" data-reveal>
+          <a class="btn" href="#calcul">Voir le calcul ↓</a>
+          <p class="meta">4 minutes · un simulateur à toucher</p>
+        </div>
+      </div>
+      <div class="board" data-reveal role="img" aria-label="Tableau des départs : Biarritz, 17 h, arrivé. Amsterdam, Montreux et Prague : non affichés.">
+        <div class="head" aria-hidden="true"><span>Heure</span><span>Destination</span><span class="voie">Voie</span><span>Information</span></div>
+        <div class="r" aria-hidden="true"><span class="flap" data-len="5">17:00</span><span class="flap" data-len="9">Biarritz</span><span class="flap voie" data-len="4">Live</span><span class="flap teal-f" data-len="11">Arrivé</span></div>
+        <div class="r" aria-hidden="true"><span class="flap" data-len="5">--:--</span><span class="flap" data-len="9">Amsterdam</span><span class="flap voie" data-len="4">-</span><span class="flap amber" data-len="11">Non affiché</span></div>
+        <div class="r" aria-hidden="true"><span class="flap" data-len="5">--:--</span><span class="flap" data-len="9">Montreux</span><span class="flap voie" data-len="4">-</span><span class="flap" data-len="11"></span></div>
+        <div class="r" aria-hidden="true"><span class="flap" data-len="5">--:--</span><span class="flap" data-len="9">Prague</span><span class="flap voie" data-len="4">-</span><span class="flap" data-len="11"></span></div>
+        <p class="legend">Biarritz : le <a href="https://www.facebook.com/ads/library/?id=1473208564871567">live du dimanche 8 novembre, 17 h</a>. Amsterdam, Montreux, Prague : les stratégies de votre formation (<a href="https://investirzen.com/sommaire-investirzen.pdf?v5">sommaire</a>).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. COMPLIMENT -->
+  <section class="kind" aria-label="Ce que j'ai vu">
+    <div class="wrap narrow">
+      <p class="say" data-reveal>Votre travail est sérieux, et ça se voit. Vos indicateurs PRT Bands et Extratrend, <a href="https://investirzen.com/avis-formation.php">112 votes</a> sur votre page d'avis, des partenaires qui vous invitent en live. Et une façon d'enseigner posée, sans promesse de rendement : <q>La bourse, ce n'est pas deviner le futur, mais s'attribuer les meilleures probabilités.</q></p>
+      <p class="but" data-reveal>Mais il manque <span>une étape.</span></p>
+    </div>
+  </section>
+
+  <!-- 3. PARCOURS -->
+  <section class="route" id="parcours" data-annonce="Le parcours" aria-labelledby="h-route">
+    <div class="wrap">
+      <h2 id="h-route" data-reveal>Tout est déjà là. Sauf une étape.</h2>
+      <div class="grid">
+        <div>
+          <ol class="tt">
+            <li data-reveal><span class="t">1</span><div><h3>Le live chez un partenaire</h3><p>Biarritz, dimanche 8 novembre, annoncé en publicité.</p><span class="etat">Départ</span></div></li>
+            <li data-reveal><span class="t">2</span><div><h3>Le pack du webinaire</h3><p>Les slides contre un e-mail (<a href="https://investirzen.com/pack/">/pack/</a>).</p><span class="etat">Correspondance</span></div></li>
+            <li class="cut" data-reveal><span class="t">3</span><div><h3>La page de la formation</h3><p>Sept points et une photo de banque d'images. Pas une seconde de votre voix, pas de prix (<a href="https://investirzen.com/formation.php">formation.php</a>).</p><span class="etat">Non affiché</span></div></li>
+            <li class="cut" data-reveal><span class="t">4</span><div><h3>Le bon de commande</h3><p>Le prix apparaît enfin : 1&nbsp;485&nbsp;€. Seul paiement : « Virement Bancaire ». Accès « au maximum 2 jours ouvrés » après (<a href="https://investirzen.com/cgv.php">CGV</a>, art. 6).</p><span class="etat">Guichet : virement</span></div></li>
+          </ol>
+          <p class="vit" data-reveal>Mettez-vous à sa place. Il vient de passer une heure avec vous. Il a entendu votre voix, vu votre méthode. Il clique.</p>
+          <p data-reveal>Plus de Christophe : une liste, un couple sur un canapé. Puis il faut ouvrir sa banque, ajouter un bénéficiaire, attendre deux jours, <span class="hl">sans remboursement possible.</span> Un virement, ça se remet au lendemain. Et le lendemain, l'envie du live est retombée.</p>
+        </div>
+        <div class="stick" data-reveal>
+          <figure class="proof">
+            <img src="img/preuve-bon-de-commande.jpg" width="556" height="592" alt="Capture du bon de commande InvestirZen : « Devenir Autonome, Zen et Performant: 1485€ », puis « Préférence de paiement : Virement Bancaire », un champ e-mail et le bouton « Cliquez pour continuer ».">
+            <figcaption>Votre bon de commande, le 18/12/2026 : le menu « Préférence de paiement » n'a qu'une option. <a href="https://investirzen.com/lp/devenir-membre.php">investirzen.com/lp/devenir-membre.php</a></figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="quote" aria-label="Un mot">
+    <div class="wrap narrow">
+      <blockquote data-reveal>« C'est trop dommage, Christophe. Ces voyageurs ont fait le trajet jusqu'à Biarritz avec vous. Certains auraient pris le train d'Amsterdam le soir même. D'autres dans quelques semaines. »<cite>Alexis</cite></blockquote>
+    </div>
+  </section>
+
+  <!-- 4. SIMULATEUR -->
+  <section class="calc" id="calcul" data-annonce="Le calcul" aria-labelledby="h-calc">
+    <div class="wrap">
+      <p class="kicker" data-reveal>Voie 3 · le calcul</p>
+      <h2 id="h-calc" data-reveal>Faites le calcul avec moi</h2>
+      <p class="narrow" data-reveal>Je ne connais pas vos vrais chiffres. Votre Google Analytics, si. Voici mon estimation prudente : bougez les curseurs.</p>
+      <div class="grid">
+        <div>
+          <p class="grp">Aujourd'hui (mon estimation)</p>
+          <div class="sl">
+            <label for="s-vis">Visiteurs de la page formation, par mois <output id="o-vis" for="s-vis">300</output></label>
+            <input type="range" id="s-vis" min="50" max="2000" step="10" value="300">
+            <p class="base">Hypothèse : 35 000 abonnés sur X, des lives ponctuels.</p>
+          </div>
+          <div class="sl">
+            <label for="s-prix">Prix de la formation <output id="o-prix" for="s-prix">1&nbsp;485&nbsp;€</output></label>
+            <input type="range" id="s-prix" min="300" max="3000" step="5" value="1485">
+            <p class="base">Votre bon de commande, le 18/12/2026.</p>
+          </div>
+          <div class="sl">
+            <label for="s-auj">Visiteurs qui achètent aujourd'hui <output id="o-auj" for="s-auj">0,3 %</output></label>
+            <input type="range" id="s-auj" min="0.1" max="2" step="0.1" value="0.3">
+            <p class="base">Prudent : ni vidéo, ni prix, virement seul.</p>
+          </div>
+          <p class="grp">Le levier</p>
+          <div class="sl lev">
+            <label for="s-avec">Visiteurs qui achètent avec la vidéo et sa page <output id="o-avec" for="s-avec">0,8 %</output></label>
+            <input type="range" id="s-avec" min="0.1" max="4" step="0.1" value="0.8">
+            <p class="base">Mon estimation prudente, pas un repère extérieur.</p>
+          </div>
+        </div>
+        <div class="res on-night" aria-live="polite">
+          <dl>
+            <div class="ln"><dt>Aujourd'hui</dt><dd><span id="r-auj">1 336,50 €</span> / mois</dd></div>
+            <div class="ln"><dt>Avec la vidéo</dt><dd><span id="r-avec">3 564 €</span> / mois</dd></div>
+            <div class="ln gap"><dt>Sur le quai</dt><dd><span id="r-gap">2 227,50 €</span> / mois</dd></div>
+          </dl>
+          <p class="year"><span id="r-an">26 730 €</span><small>par an, selon mon estimation</small></p>
+          <div class="row-motif" aria-hidden="true"><span class="flap" data-len="9">Amsterdam</span> <span class="flap amber" id="motif-calc" data-len="10">En attente</span></div>
+          <p class="fin">De quoi afficher le train d'Amsterdam à la fin de chaque live.</p>
+        </div>
+      </div>
+      <p class="warn" data-reveal>Ces chiffres sont des estimations : ajustez-les avec les vôtres. Une projection, pas une promesse.</p>
+    </div>
+  </section>
+
+  <!-- 5. PROPOSITION -->
+  <section class="prop" id="proposition" data-annonce="Ma proposition" aria-labelledby="h-prop">
+    <div class="wrap">
+      <h2 id="h-prop" data-reveal>Ce que je vous propose</h2>
+      <p class="narrow" data-reveal>Basculez pour voir ma proposition : le quoi, pas le texte final.</p>
+      <div class="grid">
+        <div class="stick">
+          <div class="switch" role="group" aria-label="Choisir la version de la page">
+            <button type="button" id="b-today" aria-pressed="true">Aujourd'hui</button>
+            <button type="button" id="b-with" aria-pressed="false">Avec la vidéo</button>
+          </div>
+          <div class="mock">
+            <div class="url">investirzen.com/formation.php</div>
+            <div class="bar">Investir<span>Zen</span>®</div>
+            <div class="face f-today" id="f-today">
+              <h4>Une formation de bourse en ligne pour devenir Autonome, Zen et Performant</h4>
+              <div class="cols">
+                <div class="photo">Photo de banque d'images : un couple sur un canapé</div>
+                <ol>
+                  <li><b>1</b>+ de 120 modules</li><li><b>2</b>plus de 300 graphiques</li><li><b>3</b>Plusieurs stratégies</li><li><b>4</b>money management</li><li><b>5</b>indicateurs et screeners</li><li><b>6</b>un salon de discussion</li><li><b>7</b>vos questions en direct</li>
+                </ol>
+              </div>
+              <p class="noprice">Prix : nulle part sur la page</p>
+              <span class="mbtn">JE SUIS LA FORMATION DÈS MAINTENANT ➜</span>
+            </div>
+            <div class="face f-with" id="f-with" hidden>
+              <div class="pinrow"><span class="pin">1</span><div><p class="eyebrow">Ma proposition · simulation</p><h4>Malgré toute votre bonne volonté, vous n'êtes toujours pas profitable ?</h4></div></div>
+              <div class="pinrow"><span class="pin">2</span><div class="video"><span class="play" aria-hidden="true"></span><span class="cap">Christophe vous présente la méthode</span></div></div>
+              <div class="bars" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="pinrow"><span class="pin">3</span><div><div class="priceblk"><span>La formation InvestirZen<br>et tout ce qui est inclus</span><b>1&nbsp;485&nbsp;€</b></div><span class="mbtn">Je commence maintenant</span></div></div>
+            </div>
+          </div>
+          <p class="mock-note">Simulation d'après <a href="https://investirzen.com/formation.php">formation.php</a> (18/12/2026). Le titre « Avec » est votre phrase.</p>
+        </div>
+        <div>
+          <ul class="chg" id="chg">
+            <li data-reveal><span class="pin">1</span>Il se reconnaît avant de lire une liste.</li>
+            <li data-reveal><span class="pin">2</span>Il retrouve la voix qu'il vient d'écouter en live.</li>
+            <li data-reveal><span class="pin">3</span>Il voit le prix et ce qu'il reçoit, puis paie dans la foulée.</li>
+          </ul>
+          <div class="concret" data-reveal>
+            <h3>Concrètement, ce que je mettrais en place</h3>
+            <dl>
+              <dt>Une vidéo de vente, en haut de la page, où vous présentez la formation.</dt>
+              <dd><b>Parce qu'</b>une formation écrite ne se feuillette pas avant 1&nbsp;485&nbsp;€.</dd>
+              <dt>Une page de vente réécrite autour de cette vidéo.</dt>
+              <dd><b>Parce qu'</b>il doit se reconnaître avant de découvrir 120 modules.</dd>
+              <dt>Le prix et ce qui est inclus, sur la page.</dt>
+              <dd><b>Parce qu'</b>il ne veut pas le découvrir au dernier clic.</dd>
+              <dt>Une fin de page qui mène à un paiement immédiat.</dt>
+              <dd><b>Parce qu'</b>un virement se remet au lendemain.</dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. PISTES SOUS CADENAS -->
+  <section class="locked on-night" data-annonce="Autres pistes" aria-labelledby="h-lock">
+    <div class="wrap narrow">
+      <h2 id="h-lock" data-reveal>J'ai repéré d'autres pistes.</h2>
+      <p data-reveal>Elles ne sont pas dans le calcul. Je vous les montre pendant l'appel.</p>
+      <ul class="lk">
+        <li data-reveal><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2" fill="#F2B33D"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="#F2B33D" stroke-width="2.2"/></svg><div><h3>La page d'après-live</h3><div class="ghost" aria-hidden="true"><span></span><span></span></div><p>Je vous le montre en direct.</p></div></li>
+        <li data-reveal><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2" fill="#F2B33D"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="#F2B33D" stroke-width="2.2"/></svg><div><h3>Une newsletter pour ceux qui mettent du temps à passer à l'action</h3><div class="ghost" aria-hidden="true"><span></span><span></span></div><p>Je vous le montre en direct.</p></div></li>
+        <li data-reveal><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2" fill="#F2B33D"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="#F2B33D" stroke-width="2.2"/></svg><div><h3>Le paiement par carte, annoncé dans vos CGV</h3><div class="ghost" aria-hidden="true"><span></span><span></span></div><p>Je vous le montre en direct.</p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 7. TROIS ITINÉRAIRES -->
+  <section class="ways" data-annonce="Trois itinéraires" aria-labelledby="h-ways">
+    <div class="wrap narrow">
+      <h2 id="h-ways" data-reveal>Trois itinéraires possibles</h2>
+      <div class="way" data-reveal><span class="flap l" aria-hidden="true">A</span><div><h3>Vous ne changez rien</h3><p>Au prochain live, certains achèteront quand même, par virement. Les autres resteront sur le quai, et personne ne saura combien.</p></div></div>
+      <div class="way" data-reveal><span class="flap l" aria-hidden="true">B</span><div><h3>Vous le faites seul</h3><p>Franchement, vous pouvez. Vos webinaires prouvent que vous savez parler face caméra. Mais une vidéo qui vend sans forcer, c'est un autre exercice qu'un cours.</p></div></div>
+      <div class="way best" data-reveal><span class="flap l amber" aria-hidden="true">C</span><div><span class="reco">Celui que je vous conseille</span><h3>On le fait ensemble</h3><p>Vous enseignez. Je trouve les mots. J'écris la vidéo et la page dans votre ton posé, vous gardez la main sur chaque phrase.</p></div></div>
+      <div class="get" data-reveal>
+        <p class="kicker">Ce que vous obtenez</p>
+        <p class="livr">Une vidéo de vente et la page qui la porte, pour que celui qui sort d'un live retrouve votre voix, voie votre prix et puisse commencer.</p>
+        <ol class="line">
+          <li><b>Semaines 1 et 2</b>Je plonge dans vos avis, vos lives et votre sommaire.</li>
+          <li><b>Semaines 3 et 4</b>J'écris, vous relisez, vous validez.</li>
+          <li><b>Ensuite</b>On regarde ensemble l'effet, au prochain live.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. DANS 1 MOIS -->
+  <section class="month" aria-labelledby="h-month">
+    <div class="wrap narrow">
+      <p class="kicker" id="h-month">Dans 1 mois</p>
+      <p class="txt" id="month-txt">Imaginez un dimanche soir de live. Un voyageur clique, vous retrouve en vidéo, voit ce qu'il reçoit et son prix. Il commence le soir même. Le lendemain, il pose sa première question dans le salon de discussion.</p>
+    </div>
+  </section>
+
+  <!-- 9. CTA -->
+  <section class="cta on-night" id="cta" data-annonce="Amsterdam · voie 1" aria-labelledby="h-cta">
+    <div class="wrap narrow">
+      <div class="row-cta" aria-hidden="true"><span class="flap" data-len="9">Amsterdam</span><span class="flap teal-f" id="cta-flap" data-len="11">À l'heure</span><span class="flap" data-len="6">Voie 1</span></div>
+      <h2 id="h-cta" data-reveal>Christophe, je vous montre en 20 minutes à quoi ressemblerait votre page de vente, avec sa vidéo ?</h2>
+      <p data-reveal>Des stratégies qui portent des noms de villes, ça ne s'oublie pas. Votre méthode mérite une page qui vend sans forcer, aussi zen que votre formation. Et si ce n'est pas pour vous, je vous le dirai franchement.</p>
+      <div class="reply" data-reveal>
+        <button type="button" class="btn" id="want" aria-expanded="false" aria-controls="reply-note">Je veux voir la maquette</button>
+        <p class="reply-note" id="reply-note">Répondez simplement à mon mail. Je vous prépare la maquette.</p>
+      </div>
+      <p class="ps" data-reveal><strong>P.S.</strong> Même si on ne travaille pas ensemble : votre ebook s'appelle « 20 conseils » sur <a href="https://investirzen.com/astuces.php">sa page d'inscription</a> et « 20 Leçons » sur la page de remerciement. Un seul titre rassure celui qui vient de s'inscrire.</p>
+      <div class="sign" data-reveal>
+        <p class="name">Alexis</p>
+        <p class="role">Copywriter</p>
+        <p class="who">Ancien conseiller bancaire à La Poste. Au guichet, j'ai appris qu'on vend mieux en expliquant simplement qu'en forçant.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    Page préparée par Alexis pour Christophe Sangouard (InvestirZen). Ce n'est pas son site officiel.<br>
+    Constats relevés le 18/12/2026 sur <a href="https://investirzen.com/">investirzen.com</a> et dans la Bibliothèque publicitaire Meta. Les chiffres du simulateur sont des estimations.<br>
+    Tout investissement comporte un risque de perte en capital.
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  root.classList.add('js');
+  if(!reduce) root.classList.add('motion');
+  var CH='ABCDEFGHIJKLMNOPRSTUVZ0123456789';
+
+  /* ---- Palettes ---- */
+  function pad(t,n){t=t||'';while(t.length<n)t+=' ';return t.slice(0,n);}
+  function build(el){
+    var txt=el.textContent.replace(/\s+$/,'');var n=+el.getAttribute('data-len')||txt.length;
+    el.textContent='';el._n=n;el._cells=[];
+    var vh=document.createElement('span');vh.className='vh';vh.textContent=txt.trim();el.appendChild(vh);el._vh=vh;
+    var t=pad(txt.toUpperCase(),n);
+    for(var i=0;i<n;i++){var c=document.createElement('span');c.className='c';c.setAttribute('aria-hidden','true');c.textContent=t[i]===' '?' ':t[i];el.appendChild(c);el._cells.push(c);}
+  }
+  function flapTo(el,txt,done){
+    if(!el._cells) build(el);
+    var t=pad(txt.toUpperCase(),el._n);el._vh.textContent=txt;
+    if(reduce){el._cells.forEach(function(c,i){c.textContent=t[i]===' '?' ':t[i];});done&&done();return;}
+    var left=el._n;
+    el._cells.forEach(function(c,i){
+      var target=t[i]===' '?' ':t[i];
+      if(c.textContent===target){if(--left===0&&done)done();return;}
+      var k=2+Math.floor(Math.random()*4)+Math.floor(i/3);
+      (function step(){
+        c.classList.remove('fl');void c.offsetWidth;c.classList.add('fl');
+        if(k--<=0){c.textContent=target;if(--left===0&&done)done();return;}
+        c.textContent=CH[Math.floor(Math.random()*CH.length)];
+        setTimeout(step,48);
+      })();
+    });
+  }
+  document.querySelectorAll('.flap').forEach(build);
+
+  /* ---- Nombres ---- */
+  function fr(x){var r=Math.round(x*100)/100;var d=(r%1!==0)?2:0;return r.toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d}).replace(/ | /g,' ');}
+
+  /* ---- Intro ---- */
+  var intro=document.getElementById('intro');
+  function closeIntro(){intro.classList.add('gone');document.body.style.overflow='';setTimeout(function(){intro.style.display='none';},320);heroIn();}
+  if(!reduce){
+    document.body.style.overflow='hidden';
+    document.getElementById('intro-go').addEventListener('click',function(){flapTo(document.getElementById('intro-flap'),'Amsterdam',function(){setTimeout(closeIntro,120);});});
+    document.getElementById('intro-skip').addEventListener('click',closeIntro);
+    document.getElementById('intro-go').focus();
+  }
+
+  /* ---- Révélation ---- */
+  var all=document.querySelectorAll('[data-reveal]');
+  if(reduce||!('IntersectionObserver' in window)){all.forEach(function(e){e.classList.add('is-in');});}
+  else{
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px',threshold:.12});
+    all.forEach(function(e){io.observe(e);});
+  }
+
+  /* ---- Compteur du hero ---- */
+  var heroDone=false;
+  function heroIn(){
+    if(heroDone||reduce)return;heroDone=true;
+    var el=document.querySelector('[data-count]');var to=+el.getAttribute('data-count');var t0=performance.now();
+    (function f(now){var p=Math.min(1,(now-t0)/1100);el.textContent=fr(Math.round(to*(1-Math.pow(1-p,3))));if(p<1)requestAnimationFrame(f);})(t0);
+  }
+
+  /* ---- Bandeau d'annonce + progression ---- */
+  var ann=document.getElementById('annonce'),annF=document.getElementById('annonce-flap'),bar=document.getElementById('bar'),hero=document.getElementById('hero');
+  var cur='Biarritz → Amsterdam',tick=false;
+  function onScroll(){
+    tick=false;
+    var h=document.documentElement.scrollHeight-innerHeight;bar.style.transform='scaleX('+(h>0?scrollY/h:0)+')';
+    ann.classList.toggle('show',scrollY>hero.offsetHeight*.6);
+    var mid=innerHeight*.45,label=null;
+    document.querySelectorAll('[data-annonce]').forEach(function(s){var b=s.getBoundingClientRect();if(b.top<mid&&b.bottom>mid)label=s.getAttribute('data-annonce');});
+    if(label&&label!==cur){cur=label;flapTo(annF,label);}
+  }
+  addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(onScroll);}},{passive:true});
+  onScroll();
+
+  /* ---- Simulateur ---- */
+  var s={vis:document.getElementById('s-vis'),prix:document.getElementById('s-prix'),auj:document.getElementById('s-auj'),avec:document.getElementById('s-avec')};
+  var motif=document.getElementById('motif-calc'),mT;
+  function pct(v){return (+v).toLocaleString('fr-FR',{minimumFractionDigits:1,maximumFractionDigits:1})+' %';}
+  function calc(){
+    var v=+s.vis.value,p=+s.prix.value,a=+s.auj.value/100,w=+s.avec.value/100;
+    var ra=v*a*p,rw=v*w*p,g=Math.max(0,rw-ra);
+    document.getElementById('o-vis').textContent=fr(v);
+    document.getElementById('o-prix').textContent=fr(p)+' €';
+    document.getElementById('o-auj').textContent=pct(s.auj.value);
+    document.getElementById('o-avec').textContent=pct(s.avec.value);
+    document.getElementById('r-auj').textContent=fr(ra)+' €';
+    document.getElementById('r-avec').textContent=fr(rw)+' €';
+    document.getElementById('r-gap').textContent=fr(g)+' €';
+    document.getElementById('r-an').textContent=fr(g*12)+' €';
+    clearTimeout(mT);mT=setTimeout(function(){flapTo(motif,g>0?'En attente':'À quai');},260);
+  }
+  Object.keys(s).forEach(function(k){s[k].addEventListener('input',calc);});
+  calc();
+
+  /* ---- Maquette ---- */
+  var bT=document.getElementById('b-today'),bW=document.getElementById('b-with'),fT=document.getElementById('f-today'),fW=document.getElementById('f-with'),touched=false;
+  function show(w){bT.setAttribute('aria-pressed',w?'false':'true');bW.setAttribute('aria-pressed',w?'true':'false');fT.hidden=w;fW.hidden=!w;}
+  bT.addEventListener('click',function(){touched=true;show(false);});
+  bW.addEventListener('click',function(){touched=true;show(true);});
+  if('IntersectionObserver' in window){
+    var chg=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!touched){show(true);chg.disconnect();}});},{rootMargin:'-40% 0px -40% 0px'});
+    chg.observe(document.getElementById('chg'));
+  }
+
+  /* ---- Dans 1 mois : les mots s'allument ---- */
+  var mt=document.getElementById('month-txt');
+  if(!reduce){
+    var words=mt.textContent.split(' ');mt.textContent='';
+    var spans=words.map(function(w,i){var sp=document.createElement('span');sp.className='w';sp.textContent=w;mt.appendChild(sp);if(i<words.length-1)mt.appendChild(document.createTextNode(' '));return sp;});
+    var mf=false;
+    function light(){mf=false;var b=mt.getBoundingClientRect();var p=(innerHeight*.85-b.top)/(b.height+innerHeight*.3);p=Math.max(0,Math.min(1,p));var n=Math.round(p*spans.length);spans.forEach(function(sp,i){sp.classList.toggle('lit',i<n);});}
+    addEventListener('scroll',function(){if(!mf){mf=true;requestAnimationFrame(light);}},{passive:true});light();
+  }
+
+  /* ---- CTA : le départ s'affiche ---- */
+  var ctaF=document.getElementById('cta-flap');
+  if(!reduce&&'IntersectionObserver' in window){
+    flapTo(ctaF,'Non affiché');
+    var ci=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){setTimeout(function(){flapTo(ctaF,"À l'heure");},350);ci.disconnect();}});},{threshold:.5});
+    ci.observe(document.querySelector('.row-cta'));
+  }
+
+  /* ---- Réponse ---- */
+  var want=document.getElementById('want'),note=document.getElementById('reply-note');
+  want.addEventListener('click',function(){var o=!note.classList.contains('open');note.classList.toggle('open',o);want.setAttribute('aria-expanded',o?'true':'false');});
+})();
+</script>
+</body>
+</html>
