@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Julien, ça mord. Mais ta ligne n'a pas d'hameçon.</title>
+<meta name="description" content="Mini-audit pour Julien Flot (Graphseo Bourse) : ton public te connaît en vidéo, ta page Stratégie du Moindre Risque n'en a aucune.">
+<meta property="og:title" content="Julien, ça mord. Mais ta ligne n'a pas d'hameçon.">
+<meta property="og:description" content="1 500 vidéos sur YouTube. Pas une seconde sur ta page de vente.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Instrument+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#F4EFE6; --cream2:#EAE3D5; --ink:#16283A; --muted:#4B5866; --line:#D4CBBA;
+  --lake:#2F5D58; --lake-pale:#E2EBE7; --deep:#0F2530; --deep2:#183744; --on-deep:#EAF1EE; --on-deep-mute:#A9C2BC;
+  --orange:#E2601C; --orange-txt:#A3400B; --orange-hi:#F39457;
+  --f-title:"Poppins","Segoe UI",sans-serif; --f-body:"Instrument Sans","Segoe UI",sans-serif; --f-mono:"Space Mono",ui-monospace,monospace;
+  --ease:cubic-bezier(.2,.7,.2,1); --rig:0px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 17px/1.6 var(--f-body);overflow-x:hidden}
+img,svg{max-width:100%;display:block}
+h1,h2,h3{font-family:var(--f-title);font-weight:700;line-height:1.1;letter-spacing:-.02em;margin:0 0 .45em;text-wrap:balance}
+p{margin:0 0 .9em}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+button{font:inherit;cursor:pointer;min-height:48px;min-width:48px;color:inherit}
+.visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:8px;top:-80px;z-index:90;background:var(--ink);color:#fff;padding:12px 16px}
+.skip:focus{top:8px}
+.tag{display:block;font:700 11px/1.3 var(--f-mono);letter-spacing:.09em;text-transform:uppercase;color:var(--orange-txt);margin:0 0 14px}
+.src{font-size:.8rem;color:var(--muted);overflow-wrap:anywhere}
+.band{padding:84px 22px}
+.col{max-width:740px;margin:0 auto}
+@media (min-width:900px){
+  :root{--rig:72px}
+  body{font-size:18px}
+  .band{padding:110px 56px 110px calc(56px + var(--rig))}
+  .col{margin:0 0 0 max(0px,calc((100vw - var(--rig) - 112px - 1040px)/2))}
+}
+
+/* ---------- Le fil (motif) : vertical sur ordinateur, horizontal sur mobile ---------- */
+.rig{position:fixed;z-index:60;pointer-events:none;color:var(--ink)}
+.rig .ln{position:absolute;background:currentColor;opacity:.4}
+.rig .float{position:absolute;will-change:transform}
+.rig .float svg{transition:transform .6s var(--ease)}
+.rig .hook{position:absolute;opacity:0;transition:opacity .5s var(--ease)}
+.rig.hooked .hook{opacity:1}
+.rig.on-deep{color:var(--on-deep)}
+@media (max-width:899px){
+  .rig{left:0;right:0;top:0;height:34px;background:rgba(244,239,230,.94);border-bottom:1px solid var(--line)}
+  .rig.on-deep{background:rgba(15,37,48,.94);border-color:#24485A}
+  .rig .ln{left:0;right:0;top:19px;height:1.5px}
+  .rig .float{left:4px;top:3px;width:11px;height:30px}
+  .rig .float svg{width:11px;height:30px}
+  .rig .hook{display:none}
+}
+@media (min-width:900px){
+  .rig{left:0;top:0;bottom:0;width:var(--rig)}
+  .rig .ln{left:35px;top:0;bottom:0;width:1.5px}
+  .rig .float{left:24px;top:24px;width:24px;height:64px}
+  .rig .float svg{width:24px;height:64px}
+  .rig .hook{left:28px;top:92px;width:16px;height:28px}
+}
+.rig.dip .float svg{transform:translateY(5px) rotate(-8deg)}
+.rig.struck .float svg{transform:translateY(14px) rotate(-18deg)}
+
+/* ---------- Révélation ---------- */
+.js.motion [data-reveal]{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.js.motion [data-reveal].is-in{opacity:1;transform:none}
+
+/* ---------- 1. Hero : la surface ---------- */
+.hero{padding-top:64px;padding-bottom:0;background:linear-gradient(180deg,#F7F2E9 0%,var(--cream) 58%,var(--lake-pale) 100%)}
+.hero h1{font-size:clamp(36px,6.6vw,66px);font-weight:800}
+.hero h1 em{font-style:normal;color:var(--lake)}
+.hero .hook-line{font:600 clamp(19px,2.3vw,24px)/1.4 var(--f-title);max-width:30em;margin:18px 0 0}
+.money{display:block;margin:26px 0 4px;font:800 clamp(48px,10vw,92px)/1 var(--f-title);color:var(--orange-txt);letter-spacing:-.035em}
+.money small{display:block;font:600 1rem/1.4 var(--f-body);color:var(--ink);letter-spacing:0;margin-top:10px}
+.go{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:999px;background:var(--ink);color:#fff;font:700 1rem var(--f-body);text-decoration:none;border:0}
+.btn:hover{background:var(--lake)}
+.meta{font-size:.9rem;color:var(--muted);margin:0}
+.pond{margin:40px -22px 0;position:relative}
+.pond svg{width:100%;height:auto}
+.pond .ring{transform-box:fill-box;transform-origin:50% 50%}
+.js.motion .pond .ring{animation:ring 2.4s var(--ease) both}
+.js.motion .pond .ring.r2{animation-delay:.35s}
+.js.motion .pond .ring.r3{animation-delay:.7s}
+@keyframes ring{from{opacity:0;transform:scale(.35)}to{opacity:1;transform:none}}
+.pond figcaption{position:absolute;right:22px;bottom:14px;font:400 11px var(--f-mono);color:var(--on-deep-mute);max-width:60%;text-align:right}
+@media (min-width:900px){.pond{margin:48px -56px 0 calc(-56px - var(--rig))}}
+
+/* ---------- 2. Compliment : texte géant qui s'allume ---------- */
+.kind{background:var(--lake-pale)}
+.kind .say{font:600 clamp(22px,2.9vw,32px)/1.4 var(--f-title);letter-spacing:-.01em}
+.kind .say span{transition:opacity .6s var(--ease)}
+.js.motion .kind .say span{opacity:.22}
+.js.motion .kind .say span.lit{opacity:1}
+.kind .but{font:800 clamp(40px,6.4vw,70px)/1.02 var(--f-title);margin:.55em 0 0;letter-spacing:-.03em}
+.kind .but span{color:var(--orange-txt)}
+
+/* ---------- 3. Parcours : le fil plombé ---------- */
+.journey{background:var(--lake-pale);padding-top:20px}
+.journey h2,.sim h2,.mock h2,.box h2,.paths h2{font-size:clamp(32px,4.8vw,50px)}
+.thread{position:relative;list-style:none;margin:28px 0 34px;padding:0 0 0 46px}
+.thread::before{content:"";position:absolute;left:15px;top:6px;bottom:38px;width:2px;background:var(--ink);transform-origin:50% 0;transform:scaleY(var(--draw,1))}
+.thread li{position:relative;padding:0 0 26px}
+.thread li::before{content:"";position:absolute;left:-38px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--ink);border:3px solid var(--lake-pale)}
+.thread .k{display:block;font:700 11px/1.5 var(--f-mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.thread h3{font-size:1.3rem;margin:2px 0 4px}
+.thread p{margin:0}
+.thread li.cut::before{background:var(--lake-pale);border:2px dashed var(--orange-txt);width:18px;height:18px;left:-39px}
+.thread li.cut .k,.thread li.cut h3{color:var(--orange-txt)}
+.thread li.cut::after{content:"";position:absolute;left:-31px;top:-26px;height:30px;border-left:2px dashed var(--orange-txt)}
+.screens{margin:30px 0 10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 16px 14px}
+.screens .row{display:grid;grid-template-columns:repeat(24,1fr);gap:3px;align-items:end;height:74px;position:relative}
+.screens .row i{display:block;height:46px;border-radius:2px;background:#D9D3C6}
+.screens .row i.m{background:#9DB3AE}
+.screens .row i.t{background:var(--lake)}
+.screens .row i.b{background:var(--orange);height:68px}
+.screens .lg{display:flex;flex-wrap:wrap;gap:6px 16px;margin:12px 0 0;padding:0;list-style:none;font-size:.86rem}
+.screens .lg li::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.screens figcaption{font-size:.8rem;line-height:1.5;color:var(--muted);margin-top:10px;overflow-wrap:anywhere}
+.screens figcaption a{display:inline-block;padding:13px 0;margin:-13px 0}
+.hl{background:linear-gradient(var(--orange-hi),var(--orange-hi)) 0 100%/0% 34% no-repeat;transition:background-size 1s var(--ease) .2s}
+.is-in .hl,html:not(.motion) .hl{background-size:100% 34%}
+.wait{font:700 clamp(25px,3.4vw,36px)/1.2 var(--f-title);margin:30px 0 12px}
+
+/* ---------- Citation ---------- */
+.quote{background:var(--deep);color:var(--on-deep)}
+.quote blockquote{margin:0;font:600 italic clamp(23px,3vw,32px)/1.38 var(--f-title)}
+.quote cite{display:block;margin-top:20px;font:700 .95rem var(--f-body);font-style:normal;color:var(--orange-hi)}
+
+/* ---------- 4. Simulateur : l'eau profonde ---------- */
+.sim{background:var(--deep);color:var(--on-deep);padding-top:20px}
+.sim .tag{color:var(--orange-hi)}
+.sim .src{color:var(--on-deep-mute)}
+.gauge{margin-top:24px;display:grid;gap:0;border-top:1px solid #2C5161}
+.res{display:grid;grid-template-columns:1fr auto;gap:6px 20px;align-items:center;padding:22px 0;border-bottom:1px solid #2C5161}
+.res .lbl{grid-column:1/-1;margin:0;font:700 11px var(--f-mono);letter-spacing:.07em;text-transform:uppercase;color:var(--on-deep-mute)}
+.res .big{margin:0;font:800 clamp(40px,6.4vw,60px)/1 var(--f-title);color:var(--orange-hi);letter-spacing:-.025em}
+.res .big small{display:block;font:600 .95rem/1.4 var(--f-body);color:var(--on-deep);letter-spacing:0;margin-top:8px}
+.res .mini{width:60px;height:110px}
+.res .mini g{transition:transform .5s var(--ease)}
+.res .rows{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:2px 22px;font-size:.9rem;margin:6px 0 0}
+.res .rows b{font-family:var(--f-mono);font-weight:700;font-size:.9em}
+.res .catch{grid-column:1/-1;margin:6px 0 0;font:600 italic 1.02rem/1.4 var(--f-title);color:#fff}
+.fields{margin:0;padding:6px 0 0}
+.grp{font:700 11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--orange-hi);margin:18px 0 0}
+.field{padding:10px 0 4px;border-bottom:1px solid #24485A}
+.field label{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:700;font-size:1rem}
+.field output{font:700 .92rem var(--f-mono);color:#fff;white-space:nowrap}
+.field p{margin:0 0 4px;font-size:.84rem;color:var(--on-deep-mute)}
+.field.lever label,.field.lever output{color:var(--orange-hi)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;margin:0;touch-action:pan-y}
+input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:2px;background:#3B6474}
+input[type=range]::-moz-range-track{height:3px;border-radius:2px;background:#3B6474}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:30px;border-radius:9px 9px 6px 6px;background:linear-gradient(var(--orange) 0 50%,#F7F3EA 50%);border:2px solid var(--ink);margin-top:-14px}
+input[type=range]::-moz-range-thumb{width:14px;height:26px;border-radius:8px 8px 5px 5px;background:linear-gradient(var(--orange) 0 50%,#F7F3EA 50%);border:2px solid var(--ink)}
+.disc{font-size:.86rem;color:var(--on-deep-mute);margin-top:16px}
+
+/* ---------- 5. Maquette ---------- */
+.mock{background:var(--cream)}
+.toggle{display:inline-grid;grid-template-columns:1fr 1fr;border:2px solid var(--ink);border-radius:999px;overflow:hidden;margin:6px 0 18px}
+.toggle button{border:0;background:transparent;padding:0 20px;font:700 .95rem var(--f-body)}
+.toggle button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.browser{border:1px solid #CFC6B5;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -38px rgba(22,40,58,.6)}
+.browser .bar{display:flex;align-items:center;gap:6px;padding:9px 12px;background:var(--cream2);border-bottom:1px solid #DDD4C3}
+.browser .bar i{width:9px;height:9px;border-radius:50%;background:#C9BFAC}
+.browser .bar span{margin-left:8px;font:400 11px var(--f-mono);color:var(--muted);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.state{display:none}
+html:not(.js) .state{display:block}
+html:not(.js) .state + .state{border-top:4px solid var(--ink)}
+.js .state.show{display:block;animation:fadein .4s var(--ease)}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.state-lbl{display:none;font:700 11px var(--f-mono);text-transform:uppercase;color:var(--muted);padding:8px 14px 0}
+html:not(.js) .state-lbl{display:block}
+.st-today .bandeau{background:#1A5C96;color:#FFE14D;font:800 15px/1.3 "Lato",var(--f-title);text-transform:uppercase;text-align:center;padding:14px 16px;margin:0}
+.st-today .body{padding:16px 18px 6px;font-size:14px;color:#333}
+.st-today .body p{margin:0 0 10px}
+.st-today .gl{display:block;height:8px;border-radius:4px;background:#E4E0D8;margin:0 0 8px}
+.st-today .facts{display:flex;flex-wrap:wrap;gap:6px 18px;padding:10px 18px 14px;border-top:1px dashed #D6CEBF;font:700 12px var(--f-mono);color:var(--orange-txt);margin:0}
+.st-avec{padding:20px 20px 18px;font-size:14px;line-height:1.45;color:#16283A}
+.st-avec .h{font:800 22px/1.2 var(--f-title);margin:0 0 6px}
+.st-avec .sub{color:#4B5866;margin:0 0 12px}
+.vid{position:relative;border-radius:10px;overflow:hidden;background:linear-gradient(160deg,#183744,#0F2530 70%);aspect-ratio:16/8;display:flex;align-items:center;justify-content:center;color:#fff}
+.vid .play{width:58px;height:58px;border-radius:50%;background:rgba(244,239,230,.95);display:flex;align-items:center;justify-content:center}
+.vid .play::after{content:"";border-left:17px solid #16283A;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
+.vid .who{position:absolute;left:14px;bottom:10px;font:700 13px var(--f-body)}
+.vid svg{position:absolute;right:12px;top:10px;width:110px;height:52px}
+.st-avec .one{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:14px}
+.st-avec .one u{text-decoration:none;background:var(--orange-txt);color:#fff;font-weight:700;border-radius:999px;padding:10px 18px}
+.st-avec .one small{color:#4B5866}
+.st-avec .proof{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:14px 0 0;padding-top:12px;border-top:1px dashed #D6CEBF}
+.st-avec .proof .bfm{font:800 12px var(--f-title);letter-spacing:.04em;border:1.5px solid #16283A;border-radius:4px;padding:3px 7px}
+.st-avec .proof .tm{flex:1;min-width:140px;display:grid;gap:5px}
+.st-avec .proof .tm i{display:block;height:7px;border-radius:4px;background:#DCE6E2}
+.st-avec .proof .tm i+i{width:70%}
+.pin{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--orange-txt);color:#fff;font:700 11px var(--f-mono);flex:none;vertical-align:middle;margin-right:6px}
+.mock-note{font-size:.84rem;color:var(--muted);margin-top:10px}
+.todo{list-style:none;margin:22px 0 0;padding:0}
+.todo li{display:grid;grid-template-columns:30px 1fr;gap:10px;padding:16px 0;border-top:1px solid var(--line)}
+.todo li b{display:block;font:700 1.14rem/1.3 var(--f-title);margin-bottom:3px}
+.todo li .pin{margin:3px 0 0}
+@media (min-width:1180px){
+  .mock .split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:start;max-width:1040px}
+  .mock .split .stick{position:sticky;top:60px}
+  .mock .split h3{margin-top:0!important}
+}
+
+/* ---------- 6. La boîte à pêche (cadenas) ---------- */
+.box{background:var(--lake-pale)}
+.tackle{margin-top:22px;border:2px solid var(--ink);border-radius:10px;background:#fff;display:grid}
+.tackle > div{display:grid;grid-template-columns:30px 1fr;gap:4px 12px;align-items:center;padding:16px 18px}
+.tackle > div + div{border-top:2px solid var(--ink)}
+.tackle h3{font-size:1.08rem;margin:0}
+.tackle .bars{grid-column:2;display:grid;gap:6px;filter:blur(2.5px);opacity:.75}
+.tackle .bars span{display:block;height:9px;border-radius:5px;background:#C9D6D2}
+.tackle .bars span:nth-child(2){width:68%}
+.tackle p{grid-column:2;margin:2px 0 0;font-size:.84rem;color:var(--muted)}
+@media (min-width:900px){
+  .tackle{grid-template-columns:repeat(3,1fr)}
+  .tackle > div{grid-template-columns:1fr;align-content:start}
+  .tackle > div + div{border-top:0;border-left:2px solid var(--ink)}
+  .tackle .bars,.tackle p{grid-column:1}
+}
+
+/* ---------- 7. Trois possibilités ---------- */
+.paths ol.opts{list-style:none;margin:24px 0 0;padding:0;border-top:2px solid var(--ink)}
+.opts > li{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:20px 0;border-bottom:1px solid var(--line)}
+.opts > li .n{font:800 2.5rem/1 var(--f-title);color:#B9B1A1}
+.opts > li b{display:block;font:700 1.3rem var(--f-title);margin-bottom:2px}
+.opts > li.ours{background:var(--ink);color:#fff;padding:20px 18px;border-radius:14px;border:0;margin-top:12px}
+.opts > li.ours .n{color:var(--orange-hi)}
+.opts > li.ours .pick{display:block;font:700 11px var(--f-mono);text-transform:uppercase;letter-spacing:.07em;color:var(--orange-hi);margin-bottom:4px}
+.get{margin-top:40px}
+.get h3{font-size:1.55rem}
+.time{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);border-top:2px dashed var(--lake)}
+.time li{padding:14px 14px 0 0;font-size:.94rem;position:relative}
+.time li::before{content:"";position:absolute;top:-8px;left:0;width:14px;height:14px;border-radius:50%;background:var(--lake);border:3px solid var(--cream)}
+.time b{display:block;font:700 11px var(--f-mono);text-transform:uppercase;letter-spacing:.05em;color:var(--lake);margin:4px 0 4px}
+@media (max-width:560px){.time{grid-template-columns:1fr;border-top:0;border-left:2px dashed var(--lake);padding-left:18px}.time li{padding:0 0 16px}.time li::before{left:-27px;top:3px}}
+
+/* ---------- 8. Dans un mois ---------- */
+.month{background:var(--lake);color:#fff}
+.month h2{font-size:clamp(30px,4.2vw,44px)}
+.month .scene{font:600 clamp(21px,2.6vw,28px)/1.48 var(--f-title);margin:0}
+
+/* ---------- 9. CTA ---------- */
+.cta h2{font-size:clamp(32px,4.9vw,52px)}
+.cta .catch-fig{width:84px;height:120px;margin:0 0 18px}
+.reply{margin-top:24px}
+.reply-note{margin:14px 0 0;font-weight:700}
+.js .reply-note[hidden]{display:none}
+.ps{margin-top:32px;padding-top:18px;border-top:1px solid var(--line);font-size:.96rem}
+.sign .name{font:800 2.2rem var(--f-title);margin:30px 0 0}
+.sign .role{font:700 11px var(--f-mono);text-transform:uppercase;letter-spacing:.09em;color:var(--orange-txt);margin:0 0 8px}
+.sign .line{color:var(--muted);font-size:.96rem}
+footer{padding:26px 22px 44px;font-size:.78rem;color:var(--muted);border-top:1px solid var(--line)}
+@media (min-width:900px){footer{padding:26px 56px 48px calc(56px + var(--rig))}}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#calcul">Aller directement au calcul</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="bouchon" viewBox="0 0 24 64">
+      <rect x="11" y="0" width="2" height="14" fill="#E2601C"/>
+      <path d="M12 12C19 16 21 23 20.6 28H3.4C3 23 5 16 12 12Z" fill="#E2601C" stroke="#16283A" stroke-width="1.2"/>
+      <path d="M3.4 28H20.6C20 33 16.5 38 12 42.5 7.5 38 4 33 3.4 28Z" fill="#F7F3EA" stroke="#16283A" stroke-width="1.2"/>
+      <rect x="11.2" y="42" width="1.6" height="15" fill="#16283A"/>
+      <circle cx="12" cy="59.5" r="2.2" fill="none" stroke="#16283A" stroke-width="1.2"/>
+    </symbol>
+    <symbol id="hamecon" viewBox="0 0 16 28">
+      <circle cx="10" cy="2.5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <path d="M10 4.5V19a5 5 0 0 1-10 0V16l2.6 2.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="rig" id="rig" aria-hidden="true">
+  <span class="ln"></span>
+  <span class="float" id="float"><svg><use href="#bouchon"/></svg></span>
+  <span class="hook" id="hook"><svg width="16" height="28"><use href="#hamecon"/></svg></span>
+</div>
+
+<main>
+  <!-- 1. HERO -->
+  <section class="band hero" data-step="hero" aria-labelledby="h1">
+    <div class="col">
+      <span class="tag">Mini-audit rien que pour Julien · Graphseo Bourse</span>
+      <h1 id="h1">Julien, ça mord. <em>Mais ta ligne n'a pas d'hameçon.</em></h1>
+      <p class="hook-line">Tu as tourné 1 500 vidéos. Ta page Stratégie du Moindre Risque, à 797 €, n'en a pas une.</p>
+      <p class="money">28 692 €<small>par an qui repartent dans l'eau, selon mon estimation.</small></p>
+      <div class="go">
+        <a class="btn" href="#calcul">Voir le calcul ↓</a>
+        <p class="meta">4 minutes · un simulateur et une maquette à toucher</p>
+      </div>
+      <p class="src" style="margin-top:22px">Tes mots, sur ta page Mon histoire : « <a href="https://graphseobourse.fr/graphseo-et-julien/">vous apprendre à pêcher par vous-même</a> ». Alors parlons pêche.</p>
+    </div>
+    <figure class="pond">
+      <svg viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Un bouchon orange et blanc posé sur l'eau, des ronds autour. Sous la surface, la ligne descend et s'arrête net : pas d'hameçon.">
+        <defs>
+          <linearGradient id="eau" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F5D58"/><stop offset="1" stop-color="#0F2530"/></linearGradient>
+          <linearGradient id="ciel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2EBE7" stop-opacity="0"/><stop offset="1" stop-color="#E2EBE7"/></linearGradient>
+        </defs>
+        <rect width="1200" height="110" fill="url(#ciel)"/>
+        <rect y="108" width="1200" height="192" fill="url(#eau)"/>
+        <path d="M0 108 Q150 103 300 108 T600 108 T900 108 T1200 108" fill="none" stroke="#9DB3AE" stroke-width="1.5"/>
+        <g fill="none" stroke="#CFE0DA" stroke-width="1.4">
+          <ellipse class="ring" cx="820" cy="110" rx="46" ry="7" opacity=".9"/>
+          <ellipse class="ring r2" cx="820" cy="110" rx="96" ry="13" opacity=".55"/>
+          <ellipse class="ring r3" cx="820" cy="110" rx="158" ry="20" opacity=".3"/>
+        </g>
+        <line x1="820" y1="40" x2="1200" y2="-40" stroke="#16283A" stroke-width="1.2" opacity=".5"/>
+        <use href="#bouchon" x="802" y="56" width="36" height="96"/>
+        <path d="M820 150 V236" stroke="#EAF1EE" stroke-width="1.4"/>
+        <path d="M820 236 v12" stroke="#F39457" stroke-width="1.4" stroke-dasharray="3 3"/>
+        <text x="836" y="246" fill="#F39457" font-family="Space Mono, monospace" font-size="13">pas d'hameçon</text>
+        <g fill="#A9C2BC" opacity=".55"><path d="M560 214c14-9 30-9 44 0-14 9-30 9-44 0zm44 0 10-7v14z"/><path d="M970 252c12-7 26-7 38 0-12 7-26 7-38 0zm38 0 8-6v12z"/></g>
+      </svg>
+      <figcaption>Illustration</figcaption>
+    </figure>
+  </section>
+
+  <!-- 2. COMPLIMENT -->
+  <section class="band kind" data-step="kind" aria-labelledby="h-kind">
+    <div class="col">
+      <h2 id="h-kind" class="visually-hidden">Ce que j'en pense</h2>
+      <p class="say"><span>Tu publies tes perfs année par année.</span> <span>Tu racontes tes pertes, les 1 000 premiers euros compris.</span> <span>Tu continues de « bouffer du graph » après 20 ans.</span> <span>Ta page Académie raconte Bastien au barbecue mieux que bien des pros. J'adore ta manière de faire.</span></p>
+      <p class="but" data-reveal>Mais il manque <span>une étape.</span></p>
+    </div>
+  </section>
+
+  <!-- 3. PARCOURS -->
+  <section class="band journey" id="parcours" data-step="journey" aria-labelledby="h-journey">
+    <div class="col">
+      <span class="tag">Ce que tu as aujourd'hui</span>
+      <h2 id="h-journey">Tout est déjà là. Sauf une étape.</h2>
+      <ol class="thread" id="thread">
+        <li data-reveal><span class="k">Le lancer</span><h3>Ta chaîne YouTube</h3><p>67,2 k abonnés, 1 500 vidéos. Ton public te connaît en vidéo.</p></li>
+        <li data-reveal><span class="k">La touche</span><h3>Le clic</h3><p>Sous tes vidéos : « La stratégie que j'utilise au quotidien ». Sur ton site : le bouton orange « MA STRATEGIE ».</p></li>
+        <li class="cut" data-reveal><span class="k">Le ferrage</span><h3>Ta page Stratégie du Moindre Risque</h3><p>797 €. 3 360 mots. Pas une seconde de vidéo.</p></li>
+      </ol>
+      <div data-reveal>
+        <p>Mets-toi à sa place. Il sort d'une de tes vidéos. Il clique. <span class="hl">Et ta voix disparaît.</span> À la place : un bandeau, puis l'histoire de Martin, « l'ami d'un ami ».</p>
+        <p>Celui qui est prêt cherche où cliquer. Ton premier bouton arrive à l'écran 18 sur 24. Celui qui doute cherche une preuve à côté du prix. Tes six témoignages sont cinq écrans plus haut. BFM Bourse et les 50 de « Ils ont réussi » sont sur d'autres pages.</p>
+      </div>
+      <figure class="screens" data-reveal>
+        <div class="row" role="img" aria-label="Ta page en 24 écrans : l'histoire de Martin à l'écran 1, les modules à l'écran 11, six témoignages à l'écran 13, le prix et le premier bouton à l'écran 18, la FAQ à l'écran 23.">
+          <i class="m"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="m"></i><i></i><i class="t"></i><i></i><i></i><i></i><i></i><i class="b"></i><i></i><i></i><i></i><i></i><i class="m"></i><i></i>
+        </div>
+        <ul class="lg">
+          <li style="--c:#9DB3AE">1 : Martin · 11 : les modules · 23 : la FAQ</li>
+          <li style="--c:#2F5D58">13 : six témoignages</li>
+          <li style="--c:#E2601C">18 : le prix et le premier bouton</li>
+        </ul>
+        <figcaption>Ta page écran par écran (ordinateur), mesurée le 18/12/2026 sur <a href="https://graphseobourse.fr/strategie-du-moindre-risque">graphseobourse.fr/strategie-du-moindre-risque</a>. Sur mobile : bouton à l'écran 26 sur 34. Chaîne : <a href="https://www.youtube.com/channel/UCiHAIS2qHFMNy2T3ESTpHNQ/videos">YouTube</a>, même date.</figcaption>
+      </figure>
+      <p class="wait" data-reveal>Le bouchon a plongé. Personne n'a ferré.</p>
+    </div>
+  </section>
+
+  <section class="band quote" data-step="quote" aria-label="Un mot d'Alexis">
+    <div class="col">
+      <blockquote data-reveal>« C'est trop dommage, Julien. Ces gens te connaissent déjà. Certains auraient pris la stratégie le soir même. D'autres avaient juste besoin de te voir la montrer une fois. »</blockquote>
+      <cite>Alexis</cite>
+    </div>
+  </section>
+
+  <!-- 4. SIMULATEUR -->
+  <section class="band sim" id="calcul" data-step="sim" aria-labelledby="h-sim">
+    <div class="col">
+      <span class="tag">Ton calcul</span>
+      <h2 id="h-sim">Fais le calcul avec moi.</h2>
+      <p>Je ne connais pas tes vrais chiffres, alors j'ai fait une estimation prudente. Bouge les curseurs avec les tiens.</p>
+      <div class="gauge">
+        <div class="res" aria-live="polite">
+          <p class="lbl">Ce qui repart dans l'eau (mon estimation)</p>
+          <p class="big"><span id="x-gap">2 391 €</span><small>par mois, soit <span id="x-year">28 692 €</span> par an</small></p>
+          <svg class="mini" viewBox="0 0 60 110" aria-hidden="true"><path d="M0 34 Q15 31 30 34 T60 34" fill="none" stroke="#A9C2BC" stroke-width="1.4"/><g id="mini-float"><use href="#bouchon" x="18" y="4" width="24" height="64"/></g></svg>
+          <p class="rows"><span>Aujourd'hui : <b id="x-today">3 985 €</b>/mois</span><span>Avec la vidéo et la page : <b id="x-avec">6 376 €</b>/mois</span></p>
+          <p class="catch" id="x-catch">Environ 3 ventes de plus par mois : trois touches qui ferrent.</p>
+        </div>
+        <form class="fields" onsubmit="return false">
+          <p class="grp">Aujourd'hui (mon estimation)</p>
+          <div class="field">
+            <label for="r-visits">Visites par mois sur ta page de vente <output id="o-visits" for="r-visits">1 000</output></label>
+            <input type="range" id="r-visits" min="200" max="6000" step="50" value="1000">
+            <p>Ton site annonce « 10M+ visiteurs depuis 2012 », environ 60 000 par mois. J'en prends moins de 2 %.</p>
+          </div>
+          <div class="field">
+            <label for="r-cart">Panier <output id="o-cart" for="r-cart">797 €</output></label>
+            <input type="range" id="r-cart" min="400" max="1200" step="1" value="797">
+            <p>Ton prix : 797 €, ou 3 × 267 €.</p>
+          </div>
+          <div class="field">
+            <label for="r-today">Visiteurs qui achètent <output id="o-today" for="r-today">0,5 %</output></label>
+            <input type="range" id="r-today" min="0.1" max="2" step="0.1" value="0.5">
+            <p>Mon estimation prudente : une page longue, sans vidéo, un bouton à l'écran 18.</p>
+          </div>
+          <p class="grp">Avec une vidéo de vente et sa page (mon estimation)</p>
+          <div class="field lever">
+            <label for="r-lever">Visiteurs qui achètent <output id="o-lever" for="r-lever">0,8 %</output></label>
+            <input type="range" id="r-lever" min="0.1" max="3" step="0.1" value="0.8">
+            <p>Mon hypothèse prudente : 0,3 point de plus, sans repère extérieur.</p>
+          </div>
+        </form>
+      </div>
+      <p class="disc">Ces chiffres sont des estimations : ajuste-les avec les tiens. Une projection, pas une promesse.</p>
+    </div>
+  </section>
+
+  <!-- 5. MAQUETTE -->
+  <section class="band mock" data-step="mock" aria-labelledby="h-mock">
+    <div class="col split">
+      <div class="stick">
+        <span class="tag">Ce que je te propose</span>
+        <h2 id="h-mock">Une vidéo de vente, et une page qui la porte.</h2>
+        <div class="toggle" role="group" aria-label="Choisir la version de la maquette">
+          <button type="button" aria-pressed="true" data-view="today">Aujourd'hui</button>
+          <button type="button" aria-pressed="false" data-view="avec">Ma proposition</button>
+        </div>
+        <div class="browser" role="region" aria-label="Maquette du haut de ta page Stratégie du Moindre Risque" aria-live="polite">
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>graphseobourse.fr/strategie-du-moindre-risque</span></div>
+          <div class="state st-today show" data-state="today">
+            <span class="state-lbl">Aujourd'hui</span>
+            <p class="bandeau">Arrêtez de brûler vos économies par manque de stratégie !</p>
+            <div class="body">
+              <p>L'histoire de « l'ami d'un ami (Martin) »…</p>
+              <span class="gl"></span><span class="gl" style="width:88%"></span><span class="gl" style="width:94%"></span><span class="gl" style="width:60%"></span>
+            </div>
+            <p class="facts"><span>Vidéo : aucune</span><span>Premier bouton : écran 18</span><span>BFM : pas sur la page</span></p>
+          </div>
+          <div class="state st-avec" data-state="avec">
+            <span class="state-lbl">Ma proposition</span>
+            <p class="h"><span class="pin">1</span>Plus tu regardes de vidéos sur la bourse, moins tu sais quoi faire lundi ?</p>
+            <p class="sub">La stratégie que j'utilise au quotidien. Je te la montre, graph à l'écran.</p>
+            <div class="vid"><span class="play" aria-hidden="true"></span><span class="who"><span class="pin">2</span>Julien te montre sa stratégie</span>
+              <svg viewBox="0 0 110 52" aria-hidden="true"><path d="M4 40 L22 32 L36 36 L54 20 L70 26 L88 10 L106 14" fill="none" stroke="#F39457" stroke-width="2"/><g><rect x="4" y="46" width="34" height="4" fill="#6FA08F"/><rect x="38" y="46" width="34" height="4" fill="#E2601C"/><rect x="72" y="46" width="34" height="4" fill="#6FA08F"/></g></svg>
+            </div>
+            <div class="one"><u><span class="pin">3</span>Je découvre la stratégie</u><small>797 € ou 3 × 267 €</small></div>
+            <div class="proof"><span class="pin">4</span><span class="bfm">VU SUR BFM BOURSE</span><span class="tm" aria-label="Témoignages de tes élèves"><i></i><i></i></span></div>
+          </div>
+        </div>
+        <p class="mock-note">Simulation au tu, comme tes vidéos. L'idée, pas le texte final.</p>
+      </div>
+      <div>
+        <h3 style="font-size:1.6rem;margin-top:46px" data-step="concret">Concrètement, ce que je mettrais en place.</h3>
+        <ol class="todo">
+          <li data-reveal><span class="pin">1</span><div><b>Une vidéo de vente en haut de ta page.</b>Parce que ton lecteur arrive de YouTube. Avant de payer 797 €, il a besoin de te voir montrer ta stratégie, comme il te voit chaque semaine.</div></li>
+          <li data-reveal><span class="pin">2</span><div><b>Un bouton juste sous la vidéo, et la page réordonnée autour.</b>Parce que celui qui te suit depuis des années est déjà convaincu. Il ne devrait pas lire 17 écrans pour trouver où cliquer.</div></li>
+          <li data-reveal><span class="pin">3</span><div><b>Tes preuves à côté du prix : BFM Bourse et tes élèves.</b>Parce que c'est au moment de payer qu'il se demande « et si ça ne marche pas pour moi ? ».</div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. CADENAS -->
+  <section class="band box" data-step="locked" aria-labelledby="h-locked">
+    <div class="col">
+      <h2 id="h-locked">J'ai repéré d'autres pistes.</h2>
+      <p>Elles ne sont pas dans le calcul. Je te les montre pendant l'appel.</p>
+      <div class="tackle">
+        <div data-reveal><svg width="22" height="26" viewBox="0 0 26 30" aria-hidden="true"><rect x="2" y="13" width="22" height="15" rx="3" fill="#16283A"/><path d="M7 13V9a6 6 0 0 1 12 0v4" fill="none" stroke="#16283A" stroke-width="3"/></svg><h3>Ta page Académie des Graphs</h3><div class="bars" aria-hidden="true"><span></span><span></span></div><p>Je te le montre en direct.</p></div>
+        <div data-reveal><svg width="22" height="26" viewBox="0 0 26 30" aria-hidden="true"><rect x="2" y="13" width="22" height="15" rx="3" fill="#16283A"/><path d="M7 13V9a6 6 0 0 1 12 0v4" fill="none" stroke="#16283A" stroke-width="3"/></svg><h3>Ta page de paiement</h3><div class="bars" aria-hidden="true"><span></span><span></span></div><p>Je te le montre en direct.</p></div>
+        <div data-reveal><svg width="22" height="26" viewBox="0 0 26 30" aria-hidden="true"><rect x="2" y="13" width="22" height="15" rx="3" fill="#16283A"/><path d="M7 13V9a6 6 0 0 1 12 0v4" fill="none" stroke="#16283A" stroke-width="3"/></svg><h3>Ta page Avenir PEI</h3><div class="bars" aria-hidden="true"><span></span><span></span></div><p>Je te le montre en direct.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. TROIS POSSIBILITÉS + CE QUE TU OBTIENS -->
+  <section class="band paths" data-step="paths" aria-labelledby="h-paths">
+    <div class="col">
+      <h2 id="h-paths">Maintenant, tu as trois possibilités.</h2>
+      <ol class="opts">
+        <li data-reveal><span class="n">1</span><div><b>Rien.</b>Ta page continue de vendre à ceux qui lisent jusqu'à l'écran 18. Les autres retournent sur YouTube regarder ta prochaine vidéo. Gratuite.</div></li>
+        <li data-reveal><span class="n">2</span><div><b>Seul.</b>Franchement, tu peux : tu es à l'aise face caméra, et tu as déjà tourné 14 minutes pour l'Académie. Mais une vidéo qui fait décider ne s'écrit pas comme une vidéo YouTube.</div></li>
+        <li class="ours" data-reveal><span class="n">3</span><div><span class="pick">Celle que je te conseille</span><b>Ensemble.</b>J'écris ta vidéo de vente et sa page, avec tes mots. Tu tournes, et tu gardes ton temps pour tes graphs. Moi, je trouve les mots qui font passer à l'achat.</div></li>
+      </ol>
+      <div class="get" data-reveal>
+        <h3>Ce que tu obtiens.</h3>
+        <p>Le texte de ta vidéo de vente, et ta page Stratégie du Moindre Risque réécrite autour, pour que celui qui arrive de YouTube retrouve ta voix avant de payer.</p>
+        <ol class="time">
+          <li><b>Semaines 1 et 2</b>Je plonge dans tes vidéos, ta page et les mots de tes élèves.</li>
+          <li><b>Semaines 3 et 4</b>J'écris. Tu relis, tu valides, tu tournes.</li>
+          <li><b>Ensuite</b>On regarde ensemble ce que ça change sur ta page.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. DANS UN MOIS -->
+  <section class="band month" data-step="month" aria-labelledby="h-month">
+    <div class="col">
+      <h2 id="h-month">Dans un mois, peut-être.</h2>
+      <p class="scene" data-reveal>Un mardi matin, tu ouvres SendOwl. Une vente est arrivée pendant que tu tournais ta vidéo du jour. Il t'a regardé montrer un graph, et il a cliqué juste en dessous. Cette fois, ça a ferré.</p>
+    </div>
+  </section>
+
+  <!-- 9. CTA -->
+  <section class="band cta" data-step="cta" aria-labelledby="h-cta">
+    <div class="col">
+      <svg class="catch-fig" viewBox="0 0 84 120" aria-hidden="true"><path d="M0 40 Q21 36 42 40 T84 40" fill="none" stroke="#2F5D58" stroke-width="1.5"/><use href="#bouchon" x="26" y="18" width="24" height="64" transform="rotate(-16 38 50)"/><g color="#16283A"><use href="#hamecon" x="34" y="84" width="16" height="28"/></g><path d="M38 76 V86" stroke="#16283A" stroke-width="1.2"/></svg>
+      <h2 id="h-cta">Julien, je te montre en 20 minutes à quoi ressemblerait ta page de vente, avec sa vidéo ?</h2>
+      <p>J'ai tout lu parce que tu fais ce que peu font en bourse : montrer tes chiffres, pertes comprises. Il ne manque que l'hameçon. Et si ce n'est pas pour toi, je te le dis franchement.</p>
+      <div class="reply">
+        <button type="button" class="btn" id="want" aria-expanded="false" aria-controls="reply-note">Je veux voir la maquette</button>
+        <p class="reply-note" id="reply-note">Réponds simplement à mon mail. Je te prépare la maquette.</p>
+      </div>
+      <p class="ps"><strong>P.S.</strong> Même si on ne travaille pas ensemble : sur ta <a href="https://graphseobourse.fr/formations-en-bourse-pour-devenir-un-meilleur-investisseur/">page Formations</a>, le lien « Mon algorithme d'aide à la décision » mène à <a href="https://graphseo.leadpages.co/comment-d-tecter-les-bonnes-actions/">une page 404</a> (vérifié le 18/12/2026). Deux minutes pour le rediriger.</p>
+      <div class="sign">
+        <p class="name">Alexis</p>
+        <p class="role">Copywriter</p>
+        <p class="line">Formé à l'Académie de Copywriting, ancien conseiller bancaire à La Poste. Toi, tu as tradé des années à côté de ton poste de cadre. Moi, j'ai quitté le guichet pour écrire.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Page préparée par Alexis pour Julien Flot (Graphseo Bourse). Ce n'est pas son site officiel. Constats du 18/12/2026. Les chiffres du simulateur sont des estimations. Tout investissement comporte un risque de perte en capital.
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+  root.classList.add('js');
+  if(!reduce.matches) root.classList.add('motion');
+  function $(id){return document.getElementById(id);}
+  var rig=$('rig'), flt=$('float'), hook=$('hook');
+
+  /* ---------- Le fil : le bouchon suit la lecture ---------- */
+  var DEEP={quote:1,sim:1,month:1};
+  var cur='hero', mockAvec=false, ticking=false;
+  function place(){
+    ticking=false;
+    var h=document.documentElement.scrollHeight-innerHeight, p=h>0?Math.min(1,Math.max(0,scrollY/h)):0;
+    if(reduce.matches) p=0;
+    if(innerWidth>=900){
+      var d=p*(innerHeight-130);
+      flt.style.transform='translateY('+d+'px)'; hook.style.transform='translateY('+d+'px)';
+    } else {
+      flt.style.transform='translateX('+(p*(innerWidth-22))+'px)'; hook.style.transform='';
+    }
+  }
+  function paint(){
+    var hooked = reduce.matches || ['concret','locked','paths','month','cta'].indexOf(cur)>-1 || (cur==='mock'&&mockAvec);
+    rig.classList.toggle('hooked',hooked);
+    rig.classList.toggle('dip',cur==='journey'||cur==='sim'||cur==='quote');
+    rig.classList.toggle('struck',cur==='cta'||cur==='month');
+    rig.classList.toggle('on-deep',!!DEEP[cur]);
+  }
+  addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(place);}},{passive:true});
+  addEventListener('resize',place);
+  place(); paint();
+
+  /* ---------- Révélations, étapes, fil plombé qui se déroule ---------- */
+  var thread=$('thread');
+  if(!reduce.matches && 'IntersectionObserver' in window){
+    var rv=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');rv.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px',threshold:.12});
+    document.querySelectorAll('[data-reveal]').forEach(function(x){rv.observe(x);});
+    var lit=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('lit');lit.unobserve(e.target);}});},{rootMargin:'0px 0px -35% 0px',threshold:1});
+    document.querySelectorAll('.kind .say span').forEach(function(x){lit.observe(x);});
+    var steps=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){cur=e.target.getAttribute('data-step');paint();if(cur==='sim')countUp();}});},{rootMargin:'-45% 0px -45% 0px',threshold:0});
+    document.querySelectorAll('[data-step]').forEach(function(x){steps.observe(x);});
+    var drawTick=false;
+    function draw(){drawTick=false;var r=thread.getBoundingClientRect();var k=(innerHeight*.8-r.top)/(r.height||1);thread.style.setProperty('--draw',Math.max(0,Math.min(1,k)).toFixed(3));}
+    addEventListener('scroll',function(){if(!drawTick){drawTick=true;requestAnimationFrame(draw);}},{passive:true});
+    draw();
+  } else {
+    document.querySelectorAll('[data-reveal]').forEach(function(x){x.classList.add('is-in');});
+    document.querySelectorAll('.kind .say span').forEach(function(x){x.classList.add('lit');});
+  }
+
+  /* ---------- Maquette ---------- */
+  var views=document.querySelectorAll('.toggle [data-view]');
+  views.forEach(function(b){b.addEventListener('click',function(){
+    var v=b.getAttribute('data-view');
+    views.forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});
+    document.querySelectorAll('.browser .state').forEach(function(s){s.classList.toggle('show',s.getAttribute('data-state')===v);});
+    mockAvec=(v==='avec'); paint();
+  });});
+
+  /* ---------- Simulateur ---------- */
+  var nf0=new Intl.NumberFormat('fr-FR',{maximumFractionDigits:0}), nf1=new Intl.NumberFormat('fr-FR',{minimumFractionDigits:1,maximumFractionDigits:1});
+  function sp(s){return s.replace(/ /g,' ');}
+  function eur(x){return sp(nf0.format(Math.round(x)))+' €';}
+  var gapNow=0;
+  function calc(){
+    var v=+$('r-visits').value,c=+$('r-cart').value,t=+$('r-today').value/100,l=+$('r-lever').value/100;
+    $('o-visits').textContent=sp(nf0.format(v));
+    $('o-cart').textContent=eur(c);
+    $('o-today').textContent=nf1.format(t*100)+' %';
+    $('o-lever').textContent=nf1.format(l*100)+' %';
+    var today=v*t*c, avec=v*l*c, gap=Math.max(0,avec-today), pm=Math.max(0,v*(l-t));
+    gapNow=gap;
+    $('x-today').textContent=eur(today);
+    $('x-avec').textContent=eur(avec);
+    $('x-gap').textContent=eur(gap);
+    $('x-year').textContent=eur(gap*12);
+    var n=Math.round(pm), y=Math.round(pm*12);
+    $('x-catch').textContent = y<1 ? 'Moins d’une vente de plus par an : le bouchon ne bouge pas.' :
+      n>=2 ? 'Environ '+sp(nf0.format(n))+' ventes de plus par mois : '+(n===3?'trois':sp(nf0.format(n)))+' touches qui ferrent.' :
+      'Environ '+y+(y>1?' ventes':' vente')+' de plus par an : '+(y>1?'autant de touches qui ferrent.':'une touche qui ferre.');
+    var dive=Math.max(0,Math.min(34,gap/2391*16));
+    $('mini-float').style.transform='translateY('+dive.toFixed(1)+'px)';
+  }
+  ['r-visits','r-cart','r-today','r-lever'].forEach(function(id){$(id).addEventListener('input',calc);});
+  calc();
+  var counted=false;
+  function countUp(){
+    if(counted||reduce.matches) return; counted=true;
+    var e=$('x-gap'),target=Math.round(gapNow),t0=null;
+    (function tick(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/800);e.textContent=eur(target*k*(2-k));if(k<1)requestAnimationFrame(tick);else calc();})(performance.now());
+  }
+
+  /* ---------- CTA ---------- */
+  var want=$('want'),note=$('reply-note');
+  note.hidden=true;
+  want.addEventListener('click',function(){note.hidden=false;want.setAttribute('aria-expanded','true');note.setAttribute('tabindex','-1');note.focus();});
+})();
+</script>
+</body>
+</html>
