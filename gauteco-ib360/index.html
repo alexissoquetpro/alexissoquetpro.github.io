@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Gauthier, ta classe est pleine.</title>
+<meta name="description" content="Un petit audit pour Gauthier : la page « complet » d'IB360, un calcul à régler et une proposition.">
+<meta property="og:title" content="Gauthier, ta classe est pleine.">
+<meta property="og:description" content="La page « complet » d'IB360, un calcul à régler, une proposition.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --mur:#e6ebdf; --mur2:#f4f6ef; --soub:#1f5b4d; --soub2:#174539; --tab:#14181c; --tab2:#1d2328; --craie:#f3f1e8; --craie-d:#c3c9c6;
+  --bois:#d79a2b; --cyan:#04a9fb; --bleu:#00588a; --ink:#14201d; --doux:#47564f; --ligne:#b7c2b4;
+  --t:"Montserrat",system-ui,sans-serif; --c:"Caveat Brush","Segoe Print",cursive; --ease:cubic-bezier(.2,.7,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--mur);color:var(--ink);font:400 17px/1.6 var(--t);overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3{margin:0 0 .5em;text-wrap:balance}
+h2{font:800 clamp(2rem,4.9vw,3.9rem)/1.08 var(--t);letter-spacing:-.03em}
+h3{font:800 1.3rem/1.25 var(--t);letter-spacing:-.01em}
+p{margin:0 0 1em}
+a{color:inherit;text-underline-offset:3px}
+.w{width:100%;max-width:1160px;margin:0 auto;padding:0 22px}
+.src{font-size:.82rem;color:var(--doux);overflow-wrap:anywhere}
+.craie{font-family:var(--c);font-weight:400;letter-spacing:0}
+:focus-visible{outline:3px solid var(--bleu);outline-offset:3px}
+.nuit :focus-visible,#hero :focus-visible{outline-color:#fff}
+button,.btn{font:inherit;min-height:48px;cursor:pointer}
+.btn{display:inline-flex;align-items:center;padding:0 28px;border:0;border-radius:4px;background:var(--cyan);color:#06151f;font-weight:800;text-decoration:none}
+.btn:hover{filter:brightness(1.1)}
+.skip{position:absolute;left:8px;top:-60px;z-index:20;background:#fff;color:var(--ink);padding:10px 14px}
+.skip:focus{top:8px}
+#progress{position:fixed;inset:0 0 auto;height:4px;background:var(--bois);transform-origin:0 50%;transform:scaleX(0);z-index:15}
+.suite{position:relative;z-index:1;background:var(--mur)}
+.js.motion [data-rv]{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.js.motion [data-rv].in{opacity:1;transform:none}
+
+/* 1. HERO : le titre est écrit sur le vrai tableau de la photo */
+#hero{position:relative;background:#0c0f10;color:#fff;overflow:hidden;min-height:max(100svh,61vw)}
+.scene{position:absolute;inset:0;transform-origin:38vw 19vw;will-change:transform}
+.photo{position:absolute;left:0;top:0;width:128vw;aspect-ratio:1600/1067;background:url(img/hero.jpg) 0 0/100% 100%}
+.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,13,14,.05) 0,rgba(10,13,14,.12) 40%,rgba(10,13,14,.8) 45%,rgba(10,13,14,.88) 58%,#0c0f10 82%)}
+.tableau{position:absolute;left:8vw;top:6.6vw;width:62vw;height:25.6vw;display:flex;flex-direction:column;justify-content:center;transform:rotate(1.3deg);color:var(--craie)}
+.sur{font:400 1.7vw/1.2 var(--c);color:#f2c46a;margin:0 0 .5em}
+h1{font:400 4.5vw/1.07 var(--c);margin:0;text-shadow:0 0 1px rgba(243,241,232,.5)}
+.mini{display:none}
+.bas{position:relative;max-width:none;padding:38.5vw 8vw 34px}
+.bas .g{display:grid;grid-template-columns:1fr 1.1fr;gap:50px;align-items:start}
+.sous{font-size:1.2rem;line-height:1.5;max-width:24em}
+.argent{font:800 clamp(1.7rem,3.3vw,2.9rem)/1.05 var(--t);letter-spacing:-.03em;margin:0 0 .25em}
+.argent+p{color:#d8dcd6;font-size:.98rem;max-width:34em}
+.go{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+.go span{font-size:.9rem;color:#c9cfca}
+
+/* 2. COMPLIMENT */
+.bravo{padding:110px 0 120px;background:linear-gradient(var(--mur) calc(100% - 46px),var(--soub) 0)}
+.bravo p{font:600 clamp(1.45rem,3.3vw,2.6rem)/1.32 var(--t);letter-spacing:-.02em;margin:0;max-width:22em}
+
+/* 3. PARCOURS */
+#parcours{padding:90px 0;background:var(--mur2)}
+.duo{display:grid;gap:34px;margin-top:20px}
+.preuve{margin:0}
+.cap{position:relative;overflow:hidden;border-radius:6px;background:#111}
+.spot{position:absolute;left:0;top:0;width:100%;height:100%;border:3px solid var(--bois);border-radius:6px;box-shadow:0 0 0 900px rgba(12,16,18,.68);opacity:0;transition:left .7s var(--ease),top .7s var(--ease),width .7s var(--ease),height .7s var(--ease),opacity .4s}
+.preuve figcaption{font-size:.82rem;color:var(--doux)}.preuve figcaption a{display:inline-block;padding:14px 0}.prop{font:400 1.5rem/1.2 var(--c);color:#f2c46a;margin:0 0 14px;text-align:center}
+.etapes{display:grid;gap:32px}
+.etapes h3{font-size:1.5rem}
+.etapes p{margin:0 0 .8em;max-width:33em}.etapes p:last-child{margin:0}
+.etapes .casse h3{font-size:clamp(1.8rem,3.4vw,2.7rem);line-height:1.12;color:var(--bleu)}
+.perso{margin:64px 0 0;font:400 clamp(1.7rem,3.6vw,2.8rem)/1.25 var(--c);color:var(--soub);max-width:25em}
+.perso cite{display:block;font:600 1rem var(--t);margin-top:.7em;color:var(--ink)}
+
+/* 4. LE CALCUL, au tableau */
+.nuit{color:var(--craie);background:var(--tab) radial-gradient(90% 60% at 65% 30%,#232a30,transparent)}
+#calcul{padding:90px 0;border-top:12px solid var(--bois);border-bottom:12px solid var(--bois)}
+#calcul h2{font:400 clamp(2.8rem,7vw,5.6rem)/1 var(--c);letter-spacing:0}
+#calcul .intro{max-width:42em;color:var(--craie-d)}
+.sim{display:grid;gap:40px;margin-top:32px}.sim>*{min-width:0}
+.etq{font:400 1.45rem var(--c);color:#f2c46a;margin:0 0 12px}
+.reg{margin-bottom:16px}
+.reg label{display:flex;justify-content:space-between;gap:14px;font-weight:600;line-height:1.35}
+.reg output{white-space:nowrap;font:400 1.4rem/1 var(--c);color:#f2c46a}
+.reg p{font-size:.86rem;color:var(--craie-d);margin:0}
+input[type=range]{width:100%;height:48px;margin:0;accent-color:var(--cyan);cursor:pointer}
+.batons{min-height:92px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin:0 0 14px}
+.batons svg{height:66px;width:auto;overflow:visible}
+.batons path{fill:none;stroke:var(--craie);stroke-width:5;stroke-linecap:round}
+.batons span{font:400 1.4rem var(--c)}
+.lg{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px dashed #56605f}
+.lg b{white-space:nowrap}
+.gros{font:400 clamp(3.1rem,6.6vw,5.2rem)/1.05 var(--c);color:#f2c46a;margin:.2em 0 .1em}
+.res small{display:block;font-size:.86rem;color:var(--craie-d);line-height:1.55;margin-top:12px}
+
+/* 5. MAQUETTE */
+#piece{padding:96px 0;background:var(--mur)}
+.a{max-width:19em}
+.bascule{display:inline-flex;gap:4px;background:var(--tab);padding:5px;border-radius:6px;margin:14px 0 24px}
+.bascule button{border:0;background:none;color:#dfe5e1;padding:0 20px;border-radius:4px;font-weight:600}
+.bascule button[aria-pressed=true]{background:var(--craie);color:var(--ink)}
+.maq{border-radius:8px;overflow:hidden;background:#0b0c0d}
+.url{background:#d4dace;color:#36433d;font-size:.76rem;padding:9px 16px;overflow-wrap:anywhere}
+.face{min-height:520px;padding:34px 18px;display:grid;place-items:center}
+.face[hidden]{display:none}
+.face>div{width:100%;max-width:640px}.js.motion .face>div{animation:pose .6s var(--ease)}
+@keyframes pose{from{opacity:0;transform:translateY(16px)}}
+.carte{background:#f4f6f8;color:#111;width:100%;max-width:640px;border-radius:0 0 18px 18px;padding:26px 24px;text-align:center;font-size:.95rem}
+.lgo{font:800 1.4rem/1 var(--t);color:#2b2140;margin:0 0 20px}
+.carte .ti{font:800 1.55rem/1.2 var(--t);margin:0 0 16px}
+.deux{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:center;font-size:.86rem;line-height:1.4}
+.bt{background:#0073c9;color:#fff;border-radius:3px;padding:14px;font-weight:600}
+.ch{background:#fff;border:1px solid #8b959c;border-radius:3px;text-align:left;padding:12px 14px;margin:0 0 10px;color:#4f5960}
+.carte .fin{font-size:.85rem;margin:14px 0 0;color:#444}
+.note{font-size:.82rem;color:var(--doux);margin:12px 0 0}
+.effets{display:grid;gap:14px;margin:44px 0 0;padding:0;list-style:none}
+.effets li{font:400 1.6rem/1.25 var(--c);color:var(--soub)}
+.concret{margin-top:52px}
+.concret h3{font-size:1.6rem}
+.concret dl{margin:0}
+.concret dl div{padding:20px 0;border-top:2px solid var(--ink)}
+.concret dt{font-weight:800;font-size:1.15rem;margin-bottom:6px}.concret dd{margin:0;max-width:38em}
+
+/* 6. CADENAS */
+#appel{padding:80px 0;background:var(--soub);color:#fff}
+#appel h2{max-width:14em}
+.cad{display:flex;gap:20px;align-items:center;padding:22px 0;border-top:1px solid #5d9183}
+.cad svg{flex:none;width:30px;height:30px}
+.cad h3{margin:0;flex:1.3}
+.barres{flex:1;display:flex;gap:8px;opacity:.4;filter:blur(3px)}
+.barres i{height:11px;background:#fff;flex:3}.barres i+i{flex:2}.barres i+i+i{flex:1}
+
+/* 7. TROIS POSSIBILITÉS */
+#choix{padding:96px 0 90px;background:var(--mur2)}
+.opt{display:grid;gap:2px 22px;grid-template-columns:52px 1fr;margin-top:30px}
+.opt>span{font:400 3.4rem/.9 var(--c);color:var(--soub);grid-row:span 2}
+.opt h3{margin:0 0 .2em;font-size:1.45rem}.opt p{margin:0;max-width:38em}
+.opt.nous h3{color:var(--bleu);font-size:clamp(1.7rem,3vw,2.3rem)}
+.obt{margin-top:60px}
+.obt>p{font-size:1.25rem;line-height:1.45;max-width:34em}
+.frise{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:22px}
+.frise li{padding-left:22px;border-left:4px solid var(--soub)}
+.frise b{display:block;font:400 1.5rem/1.2 var(--c);color:var(--soub)}
+.mois{margin:70px 0 0;font:400 clamp(1.55rem,3.3vw,2.4rem)/1.35 var(--c);max-width:28em}
+.mois b{display:block;font:800 1rem var(--t);margin-bottom:.8em}
+
+/* 8. CTA */
+#cta{position:relative;padding:96px 0 80px;border-top:12px solid var(--bois)}
+#cta h2{font:400 clamp(2.5rem,6.2vw,5rem)/1.04 var(--c);letter-spacing:0;max-width:16em}
+#cta .av{max-width:35em;color:var(--craie-d)}
+.mot{font-size:.95rem;color:var(--craie-d);margin:12px 0 0}
+.sign{margin-top:50px}
+.sign strong{font:400 2.3rem/1.2 var(--c)}
+.sign p{color:var(--craie-d);max-width:33em;margin:.2em 0 0}
+.ps{margin-top:60px;padding-top:30px;border-top:1px dashed #56605f;display:grid;gap:24px}
+.ps>*{min-width:0}.ps p{max-width:36em}
+.onglet{background:#33393e;border-radius:8px 8px 0 0;padding:10px 10px 0;align-self:start}
+.onglet b{display:inline-block;max-width:100%;background:#f1f3f4;color:#202124;font:600 .92rem/1.2 var(--t);padding:13px 22px;border-radius:8px 8px 0 0}
+.onglet i{display:block;margin:0 -10px;background:#f1f3f4;color:#444;font-style:normal;font-size:.76rem;padding:11px 14px;overflow-wrap:anywhere}
+.onglet+p{font-size:.82rem;color:var(--craie-d);margin:10px 0 0}
+dialog{border:0;padding:32px 28px;max-width:460px;width:calc(100% - 40px);background:var(--mur2);color:var(--ink);border-top:10px solid var(--bois);border-radius:4px}
+dialog::backdrop{background:rgba(8,12,14,.8)}
+dialog h2{font:400 2.5rem/1.1 var(--c);letter-spacing:0}
+footer{position:relative;z-index:1;background:#0b0e10;color:#b9c1bd;font-size:.82rem;padding:28px 0 40px}
+
+@media (max-width:719px){
+  #hero{min-height:0}
+  .scene{transform:none!important}
+  .photo{width:640px;left:-6px}
+  .photo::after{background:linear-gradient(180deg,rgba(12,15,16,0) 0,rgba(12,15,16,.1) 160px,#0c0f10 300px)}
+  .tableau{position:relative;left:auto;top:auto;width:auto;height:auto;display:block;transform:none;padding:250px 22px 0}
+  .mini{display:block;position:absolute;left:44px;top:58px;width:290px;text-align:center;font:400 2.4rem/1.1 var(--c);transform:rotate(1.5deg)}
+  .gd{display:none}.sur{font-size:1.3rem}h1{font-size:2.55rem}
+  .scene{position:relative}.scene .photo{position:absolute}
+  .bas{padding:24px 22px 40px}.bas .g{grid-template-columns:1fr;gap:18px}
+  .deux{grid-template-columns:1fr}
+  .cad{flex-wrap:wrap}.cad h3{flex:1 1 70%}.barres{flex:1 1 100%}
+  .js .spot{display:none}
+}
+@media (min-width:720px){
+  body{font-size:18px}
+  .js.motion #hero{position:sticky;top:0}
+  .duo{grid-template-columns:.85fr 1.15fr;gap:64px;align-items:start}
+  .preuve{order:2;position:sticky;top:11vh}
+  .js.motion .etapes{gap:0}
+  .js.motion .etapes article{min-height:50vh;display:flex;flex-direction:column;justify-content:center}
+  .sim{grid-template-columns:1.1fr .9fr;gap:76px}
+  .res{position:sticky;top:50px;align-self:start}
+  .effets{grid-template-columns:repeat(3,1fr);gap:40px}
+  .concret{display:grid;grid-template-columns:.7fr 1.3fr;gap:50px}
+  .obt{display:grid;grid-template-columns:1fr 1fr;gap:20px 60px}.obt h3,.obt .frise{grid-column:1/-1}.obt h3{margin:0}
+  .frise{grid-template-columns:repeat(3,1fr);gap:0;margin-top:14px}
+  .frise li{border:0;border-top:4px solid var(--soub);padding:14px 28px 0 0}
+  .opt:nth-of-type(2){margin-left:0}
+  .ps{grid-template-columns:1.1fr .9fr;gap:60px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#calcul">Aller au calcul</a>
+<div id="progress" aria-hidden="true"></div>
+<main>
+
+<section id="hero" aria-labelledby="h1">
+  <div class="scene" id="scene">
+    <div class="photo" role="img" aria-label="Une salle de classe vide et sombre&nbsp;: un grand tableau noir et des rangées de chaises en bois"></div>
+    <div class="tableau">
+      <span class="mini" aria-hidden="true">IB360&nbsp;: complet</span>
+      <p class="sur">Petit audit rien que pour Gauthier</p>
+      <h1 id="h1">Gauthier, ta classe est pleine. <br class="gd">Et à la porte, personne ne note <br class="gd">le nom de ceux qui arrivent trop tard.</h1>
+    </div>
+  </div>
+  <div class="w bas" id="bas"><div class="g">
+    <p class="sous">Ta page «&nbsp;complet&nbsp;» leur dit de ne pas manquer la prochaine session. Elle ne leur demande pas où les prévenir.</p>
+    <div>
+      <p class="argent">Environ 1&#8239;782&nbsp;€ par an</p>
+      <p>laissés sur la table, selon mon estimation. Pas une fortune. Mais ces gens-là avaient déjà cliqué sur «&nbsp;je suis prêt&nbsp;».</p>
+      <div class="go"><a class="btn" href="#parcours">Entrer dans la classe ↓</a><span>4 minutes, un calcul à toucher</span></div>
+    </div>
+  </div></div>
+</section>
+
+<div class="suite">
+<section class="bravo" aria-label="Ce que j'aime"><div class="w">
+  <p data-rv>Ton travail est super. J'adore ta manière d'expliquer la bourse aux Belges&nbsp;: simple, transparente, sans chichi. Il manque juste une feuille à l'entrée.</p>
+</div></section>
+
+<section id="parcours" aria-labelledby="h-p"><div class="w">
+  <h2 id="h-p" data-rv>Tout est déjà là. Sauf une étape.</h2>
+  <div class="duo">
+    <figure class="preuve">
+      <div class="cap"><img src="img/preuve-complet.jpg" width="1216" height="1034" alt="Ta page «&nbsp;IB360 est COMPLET&nbsp;!&nbsp;»&nbsp;: le texte, ton adresse mail et un bouton vers l'Académie GautEco"><div class="spot" id="spot" aria-hidden="true"></div></div>
+      <figcaption><a href="https://gautecoo.systeme.io/ib360complet">Ta page «&nbsp;complet&nbsp;»</a>, capturée le 24/12/2026.</figcaption>
+    </figure>
+    <div class="etapes" id="etapes">
+      <article><h3>Il est décidé.</h3><p>Sur <a href="https://gautecoo.systeme.io/ai-revolution--ok-daed14f2-57590186">ta page de vente</a>, il clique sur «&nbsp;OUI, Je Suis Prêt(e) à Me former&nbsp;». Et il arrive ici. Plus de place.</p></article>
+      <article><h3>On lui dit de guetter la suite.</h3><p>«&nbsp;Ne manque pas la prochaine session.&nbsp;» D'accord. Mais c'est quand&nbsp;? Et qui le prévient&nbsp;?</p></article>
+      <article class="casse"><h3>Ici, il ne peut pas laisser son adresse.</h3><p>Pas de champ, pas de date. Il peut t'écrire un mail, oui. Toi, tu le ferais, juste pour demander à être prévenu&nbsp;?</p></article>
+      <article><h3>Alors on l'envoie faire un détour.</h3><p>Direction <a href="https://gautecoo.systeme.io/gauteco-store">ta petite boutique</a>. Tu y offres deux ebooks, et chacun inscrit à ta newsletter. Elle existe, et c'est très bien.</p><p>Mais ni cette page, ni la boutique ne lui disent que c'est là qu'il saura quand ça rouvre. Tu expliques en vidéo que tu y annonces tes nouveautés (<a href="https://www.youtube.com/watch?v=4qDdta0c3oc&amp;t=108s">24/11/2026, 1:48</a>). Lui, il est sur ta page.</p></article>
+    </div>
+  </div>
+  <blockquote class="perso" data-rv>C'est trop dommage, Gauthier. Celui-là, tu n'avais plus à le convaincre. Il fallait juste lui garder sa chaise.<cite>Alexis</cite></blockquote>
+</div></section>
+
+<section id="calcul" class="nuit" aria-labelledby="h-c"><div class="w">
+  <h2 id="h-c" data-rv>Fais le calcul avec moi.</h2>
+  <p class="intro">Je ne connais pas tes vrais chiffres, alors j'ai fait une estimation prudente. Tout se règle&nbsp;: mets les tiens.</p>
+  <div class="sim">
+    <div>
+      <p class="etq">Aujourd'hui (mon estimation)</p>
+      <div class="reg"><label for="c-v">Personnes qui arrivent sur «&nbsp;complet&nbsp;», par mois <output id="o-v" for="c-v">50</output></label>
+        <input type="range" id="c-v" min="10" max="150" step="10" value="50"><p>Base&nbsp;: hypothèse basse, pour une chaîne à 29,8&nbsp;k abonnés.</p></div>
+      <div class="reg"><label for="c-m">Mois complets dans l'année <output id="o-m" for="c-m">6</output></label>
+        <input type="range" id="c-m" min="1" max="11" step="1" value="6"><p>Base&nbsp;: hypothèse. Entre tes deux premières sessions, c'était environ 2 mois (<a href="https://www.youtube.com/watch?v=CxbY04PXRSA&amp;t=73s">vidéo du 15/01/2026</a>). Pour celle-ci, je ne sais pas.</p></div>
+      <p class="etq">Avec la page d'attente et la newsletter</p>
+      <div class="reg"><label for="c-a">Ceux qui laisseraient leur adresse <output id="o-a" for="c-a">20&nbsp;%</output></label>
+        <input type="range" id="c-a" min="5" max="40" step="5" value="20"><p>Base&nbsp;: hypothèse, une personne sur cinq, en plus de celles qui passent déjà par ta boutique.</p></div>
+      <div class="reg"><label for="c-r">Parmi eux, ceux qui achèteraient à la réouverture <output id="o-r" for="c-r">10&nbsp;%</output></label>
+        <input type="range" id="c-r" min="2" max="20" step="1" value="10"><p>Base&nbsp;: hypothèse, un sur dix. Seulement ceux qui ne seraient pas revenus sans nouvelles de toi.</p></div>
+      <div class="reg"><label for="c-p">Ce que tu encaisses par vente <output id="o-p" for="c-p">297&nbsp;€</output></label>
+        <input type="range" id="c-p" min="197" max="497" step="10" value="297"><p>Base&nbsp;: les 359,37&nbsp;€ TVA comprise de <a href="https://www.youtube.com/watch?v=CxbY04PXRSA&amp;t=498s">ta vidéo du 15/01/2026</a>, sans les 21&nbsp;% de TVA.</p></div>
+    </div>
+    <div class="res" aria-live="polite">
+      <p class="etq">Un bâton par élève retrouvé, sur un an</p>
+      <div class="batons" id="batons" aria-hidden="true"><svg viewBox="0 0 74 66"><path d="M8 5 6 60M24 4 25 61M41 6 39 60M57 4 58 61M0 50 70 14"/></svg><svg viewBox="0 0 14 66"><path d="M8 5 6 60"/></svg></div>
+      <div class="lg"><span>Adresses gardées</span><b id="r-ad">60</b></div>
+      <div class="lg"><span>Élèves en plus</span><b id="r-el">6</b></div>
+      <div class="lg"><span>En moyenne, par mois</span><b><span id="r-m">149</span>&nbsp;€</b></div>
+      <p class="gros"><span id="r-an">1&#8239;782</span>&nbsp;€ par an</p>
+      <span>De quoi racheter quelques craies.</span>
+      <small>Je compte sur l'année, avec au moins une réouverture dedans. L'argent arriverait ce jour-là, pas chaque mois. Et si ta session se remplit de toute façon, ce gain demande d'ouvrir quelques places de plus.</small>
+      <small>Ces chiffres sont des estimations. Une projection, pas une promesse.</small>
+    </div>
+  </div>
+</div></section>
+
+<section id="piece" aria-labelledby="h-g"><div class="w">
+  <h2 id="h-g" class="a" data-rv>Ce que je te propose&nbsp;: une page où l'on peut t'attendre.</h2>
+  <div class="bascule" role="group" aria-label="Choisir la version de la page">
+    <button type="button" data-f="auj" aria-pressed="true">Aujourd'hui</button>
+    <button type="button" data-f="avec" aria-pressed="false">Ma proposition</button>
+  </div>
+  <div class="maq">
+    <div class="url">gautecoo.systeme.io/ib360complet</div>
+    <div class="face" id="f-auj"><div class="carte">
+      <p class="lgo">IB360</p><p class="ti">IB360 est COMPLET&nbsp;!</p>
+      <p>«&nbsp;Ne manque pas la prochaine session&nbsp;»</p>
+      <div class="deux"><span>«&nbsp;Tu peux retourner à la boutique et télécharger mon Ebook gratuit&nbsp;»</span><span class="bt">Académie GautEco</span></div>
+    </div></div>
+    <div class="face" id="f-avec" hidden><div><p class="prop">Ma proposition (simulation)</p><div class="carte">
+      <p class="lgo">IB360</p><p class="ti">C'est complet. Mais je note ton nom.</p>
+      <p>Tu veux ta place à la prochaine session&nbsp;? Dis-moi où te prévenir.</p>
+      <div class="ch">Ton prénom</div><div class="ch">Ton mail</div><div class="bt">Préviens-moi à la réouverture</div>
+      <p class="fin">En attendant, tu reçois de mes nouvelles.</p>
+    </div></div></div>
+  </div>
+  <p class="note">Aujourd'hui&nbsp;: reconstitué d'après ta page, le 24/12/2026. Ma proposition&nbsp;: une simulation, pas le texte final.</p>
+  <ul class="effets">
+    <li data-rv>Il laisse son adresse là où il est.</li>
+    <li data-rv>Il sait qu'il sera prévenu.</li>
+    <li data-rv>Il ne t'oublie pas entre-temps.</li>
+  </ul>
+  <div class="concret">
+    <h3>Concrètement, ce que je mettrais en place</h3>
+    <dl>
+      <div><dt>Une page d'attente pour la prochaine session</dt><dd>Parce que celui qui vient de cliquer «&nbsp;je suis prêt&nbsp;» ne devrait pas avoir à chercher où laisser son adresse.</dd></div>
+      <div><dt>Une newsletter pour ceux qui mettent du temps à passer à l'action</dt><dd>Parce qu'entre aujourd'hui et ta réouverture, l'envie retombe. Ta newsletter actuelle, d'après ce que tu en dis, donne des nouvelles à tout le monde. Celle-ci parlerait à celui qui attend sa place.</dd></div>
+    </dl>
+  </div>
+</div></section>
+
+<section id="appel" aria-labelledby="h-f"><div class="w">
+  <h2 id="h-f" data-rv>Le reste, on le voit à l'appel.</h2>
+  <p>J'ai repéré d'autres pistes. Elles ne sont pas dans le calcul. Je te les montre en direct.</p>
+  <div class="cad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><h3>La prochaine session, avec la TVA dans le prix</h3><div class="barres" aria-hidden="true"><i></i><i></i><i></i></div></div>
+  <div class="cad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><h3>Tes ateliers de 2027</h3><div class="barres" aria-hidden="true"><i></i><i></i><i></i></div></div>
+</div></section>
+
+<section id="choix" aria-labelledby="h-x"><div class="w">
+  <h2 id="h-x" data-rv>Trois possibilités.</h2>
+  <div class="opt" data-rv><span aria-hidden="true">1</span><h3>Tu ne changes rien.</h3><p>La page continue de dire «&nbsp;complet&nbsp;», poliment. Et de laisser repartir des gens décidés.</p></div>
+  <div class="opt" data-rv><span aria-hidden="true">2</span><h3>Tu le fais seul.</h3><p>Franchement, tu peux. Tu as déjà monté tout IB360 le soir et les week-ends. Mais trouver les mots qui donnent envie d'attendre, c'est autre chose.</p></div>
+  <div class="opt nous" data-rv><span aria-hidden="true">3</span><h3>On le fait ensemble.</h3><p>Tu enseignes. Je m'occupe des mots, et de ceux qui attendent dans le couloir.</p></div>
+  <div class="obt">
+    <h3>Ce que tu obtiens</h3>
+    <p>Une page d'attente et une newsletter, pour que celui qui arrive trop tard ait encore envie d'être là quand tu rouvres.</p>
+    <ol class="frise">
+      <li><b>Semaines 1 et 2</b>Je plonge dans tes vidéos et les mots de tes élèves.</li>
+      <li><b>Semaines 3 et 4</b>J'écris, tu relis, tu valides.</li>
+      <li><b>Ensuite</b>On regarde ensemble ce que ça change.</li>
+    </ol>
+  </div>
+  <p class="mois" data-rv><b>Dans 1 mois, peut-être</b>Un soir, après ta journée, tu ouvrirais ta liste d'attente. Des prénoms seraient arrivés pendant que tu travaillais. Et tu te dirais&nbsp;: «&nbsp;Punaise, ils sont déjà là.&nbsp;»</p>
+</div></section>
+
+<section id="cta" class="nuit" aria-labelledby="h-a"><div class="w">
+  <h2 id="h-a" data-rv>Gauthier, je te montre en 20 minutes à quoi ressemblerait ta page&nbsp;?</h2>
+  <p class="av">J'ai pris le temps de regarder parce qu'un programme 100&nbsp;% belge, fait par quelqu'un qui préfère les petits groupes aux grandes promesses, ça ne court pas les rues.</p>
+  <button type="button" class="btn" id="want" aria-haspopup="dialog">Je veux voir la maquette</button>
+  <p class="mot">Tu réponds à mon mail, et c'est tout. Pas de chipotage.</p>
+  <div class="sign"><strong>Alexis, Copywriter</strong><p>J'ai quitté le salariat pour me mettre à mon compte. Alors un projet construit le soir, après le boulot, ça me parle.</p></div>
+  <aside class="ps" aria-label="Post-scriptum">
+    <div><p><strong>P.S.</strong> Un petit cadeau, même si on ne travaille pas ensemble. L'onglet de ta page de vente affiche «&nbsp;IA BUSINESS MASTER&nbsp;». Celui de ta page «&nbsp;complet&nbsp;» affiche «&nbsp;Page de remerciement&nbsp;».</p><p>Sans doute des restes d'un modèle. Deux titres à changer, et ton visiteur sait qu'il est bien chez toi.</p></div>
+    <div><div class="onglet"><b>IA BUSINESS MASTER</b><i>gautecoo.systeme.io/ai-revolution--ok…</i></div><p>L'onglet, redessiné d'après <a href="https://gautecoo.systeme.io/ai-revolution--ok-daed14f2-57590186">ta page de vente</a>, le 24/12/2026.</p></div>
+  </aside>
+</div></section>
+</div>
+</main>
+
+<dialog id="dlg" aria-labelledby="h-d">
+  <h2 id="h-d">Réponds à mon mail.</h2>
+  <p>Un simple «&nbsp;montre-moi&nbsp;» suffit. On trouve 20 minutes, et je te montre ta page.</p>
+  <button type="button" class="btn" id="fermer">D'accord</button>
+</dialog>
+
+<footer><div class="w">
+  Page préparée par Alexis pour Gauthier (GautEco). Ce n'est pas son site officiel.<br>
+  Constats relevés le 24/12/2026. Les chiffres du simulateur sont des estimations.<br>
+  Tout investissement comporte un risque de perte en capital.<br>
+  <a href="https://www.pexels.com/photo/rows-of-wooden-chairs-in-blassroom-24030289/">Photo&nbsp;: ZhiCheng Zhang, Pexels</a>
+</div></footer>
+
+<script>
+(function(){
+  var R=document.documentElement,$=function(i){return document.getElementById(i);},all=function(s){return [].slice.call(document.querySelectorAll(s));};
+  var calme=matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window), large=matchMedia('(min-width:720px)');
+  R.classList.add('js'); if(!calme) R.classList.add('motion');
+
+  if(!calme){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -7% 0px',threshold:.1});
+    all('[data-rv]').forEach(function(x){io.observe(x);});
+  }
+
+  /* le cadre qui se déplace sur la capture : gauche, haut, largeur, hauteur en % */
+  var Z=[[25,19,51,15],[24,58.6,52,6.4],[18,58.6,64,15.6],[1.5,75,97,23]], arts=all('#etapes article'), spot=$('spot'), hero=$('hero'), scene=$('scene'), bas=$('bas'), cur=-2, att=false;
+  function caler(){hero.style.top=(!calme&&large.matches)?Math.min(0,innerHeight-hero.offsetHeight)+'px':'';}
+  function defile(){
+    att=false; var H=innerHeight,h=R.scrollHeight-H;
+    $('progress').style.transform='scaleX('+(h>0?scrollY/h:0)+')';
+    if(calme||!large.matches){scene.style.transform='';bas.style.opacity='';return;}
+    if(scrollY<H*1.6){var p=Math.min(scrollY/H,1.2);scene.style.transform='scale('+(1+p*.22)+')';bas.style.opacity=Math.max(0,1-p*1.5);}
+    var n=-1; arts.forEach(function(a,i){var q=a.getBoundingClientRect(); if(q.top+q.height/2<H*.66) n=i;});
+    if(n!==cur){cur=n; spot.style.opacity=n<0?0:1; if(n>=0) ['left','top','width','height'].forEach(function(k,i){spot.style[k]=Z[n][i]+'%';});}
+  }
+  addEventListener('scroll',function(){if(!att){att=true;requestAnimationFrame(defile);}},{passive:true});
+  addEventListener('resize',function(){caler();defile();}); addEventListener('load',caler); caler(); defile();
+
+  /* simulateur */
+  var f0=new Intl.NumberFormat('fr-FR',{maximumFractionDigits:0}),f1=new Intl.NumberFormat('fr-FR',{maximumFractionDigits:1}),N='\u00a0';
+  var B=['M8 5 6 60','M24 4 25 61','M41 6 39 60','M57 4 58 61','M0 50 70 14'];
+  function calc(){
+    var v=+$('c-v').value,m=+$('c-m').value,a=+$('c-a').value,r=+$('c-r').value,p=+$('c-p').value;
+    $('o-v').textContent=f0.format(v); $('o-m').textContent=m; $('o-a').textContent=a+N+'%'; $('o-r').textContent=r+N+'%'; $('o-p').textContent=p+N+'€';
+    var ad=v*m*a/100, el=ad*r/100, an=Math.round(el*p);
+    $('r-ad').textContent=f0.format(ad); $('r-el').textContent=f1.format(el); $('r-m').textContent=f0.format(an/12); $('r-an').textContent=f0.format(an);
+    var n=Math.round(el), t=Math.min(n,40), h='';
+    for(var i=0;i<t;i+=5){var k=Math.min(5,t-i); h+='<svg viewBox="0 0 '+(k>3?74:k*17+2)+' 66"><path d="'+B.slice(0,k).join('')+'"/></svg>';}
+    if(n>40) h+='<span>et '+f0.format(n-40)+' de plus</span>';
+    $('batons').innerHTML=h||'<span>moins d\'un élève</span>';
+  }
+  ['v','m','a','r','p'].forEach(function(k){$('c-'+k).addEventListener('input',calc);}); calc();
+
+  /* bascule */
+  all('.bascule button').forEach(function(b){b.addEventListener('click',function(){
+    all('.bascule button').forEach(function(x){x.setAttribute('aria-pressed',x===b);});
+    $('f-auj').hidden=b.dataset.f!=='auj'; $('f-avec').hidden=b.dataset.f!=='avec';
+  });});
+
+  /* fenêtre du CTA */
+  var d=$('dlg');
+  $('want').addEventListener('click',function(){d.showModal?d.showModal():d.setAttribute('open','');});
+  $('fermer').addEventListener('click',function(){d.close?d.close():d.removeAttribute('open');});
+  d.addEventListener('click',function(e){if(e.target===d) d.close();});
+})();
+</script>
+</body>
+</html>
