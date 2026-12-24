@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Albine, ta recette est écrite. Il manque le geste.</title>
+<meta name="description" content="Un mini-audit pour Albine : la page de Matrimoine 360, un calcul à régler et une proposition.">
+<meta property="og:title" content="Albine, ta recette est écrite. Il manque le geste.">
+<meta property="og:description" content="Une page de vente, un calcul à régler, une proposition.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Handlee&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sapin:#17301a; --sapin2:#22422a; --lav:#efeaf4; --lav2:#d9daf0; --papier:#fffdf8; --corail:#ff7347; --corail-f:#b53a12;
+  --ink:#17301a; --doux:#4c5d4f; --clair:#f4f1f7; --clair-d:#c0cfc1; --nuit:#14100a; --ligne:#c9cbe6;
+  --t:"Anton","Arial Narrow",sans-serif; --b:"Inter",system-ui,sans-serif; --m:"Handlee","Comic Sans MS",cursive;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--lav);color:var(--ink);font:400 17px/1.6 var(--b);overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3{font-family:var(--t);font-weight:400;line-height:1.12;margin:0 0 .5em;text-wrap:balance}
+h2{font-size:clamp(2.2rem,5.6vw,4.3rem)}
+p{margin:0 0 1em}
+a{color:inherit;text-underline-offset:3px}
+.w{width:100%;max-width:1140px;margin:0 auto;padding:0 22px}
+.src{font-size:.82rem;color:var(--doux);overflow-wrap:anywhere}
+:focus-visible{outline:3px solid var(--corail-f);outline-offset:3px}
+.sombre :focus-visible,#hero :focus-visible{outline-color:#fff}
+button,.btn{font:inherit;min-height:48px;cursor:pointer}
+.btn{display:inline-flex;align-items:center;padding:0 28px;border:0;border-radius:2px;background:var(--corail);color:#1d0f07;font-weight:700;text-decoration:none}
+.btn:hover{filter:brightness(1.07)}
+.skip{position:absolute;left:8px;top:-60px;z-index:20;background:#fff;color:var(--ink);padding:10px 14px}
+.skip:focus{top:8px}
+#progress{position:fixed;inset:0 0 auto;height:3px;background:var(--corail);transform-origin:0 50%;transform:scaleX(0);z-index:15}
+
+/* le motif : la ligne de fiche, cochée à chaque étape */
+.coche{display:flex;align-items:center;gap:.6em;font:400 1.35rem/1.2 var(--m);margin:0 0 .8em;color:var(--corail-f)}
+.sombre .coche{color:#ffa283}
+.case{flex:none;width:22px;height:22px;border:2px solid currentColor;border-radius:3px;position:relative}
+.case::after{content:"";position:absolute;left:5px;top:-3px;width:8px;height:16px;border:solid currentColor;border-width:0 3px 3px 0;transform:rotate(42deg)}
+.case.vide{border-style:dashed}.case.vide::after{display:none}
+
+/* apparitions */
+.js.motion [data-rv]{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.js.motion [data-rv].in{opacity:1;transform:none}
+.js.motion .coche .case::after{opacity:0;transform:rotate(42deg) scale(.3);transition:opacity .3s .5s,transform .4s .5s var(--ease)}
+.js.motion .coche.in .case::after,.js.motion .fiche .case::after{opacity:1;transform:rotate(42deg)}
+
+/* 1. HERO */
+#hero{position:relative;color:#fff;background:var(--nuit);overflow:hidden}
+.photo{position:absolute;inset:0;overflow:hidden;background:linear-gradient(120deg,#17120b,#3a2a16 70%,#6b4e27)}
+.photo i{position:absolute;inset:0;background:url(img/hero.jpg) 60% 60%/cover no-repeat;transform-origin:78% 62%;will-change:transform}
+.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(16,12,7,.94) 0,rgba(16,12,7,.88) 45%,rgba(16,12,7,.3) 66%,rgba(16,12,7,.12)),linear-gradient(0deg,rgba(16,12,7,.6),transparent 30%)}
+#hero .w{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:56px;padding-bottom:48px}
+#hero .txt{max-width:700px}
+.sur{font:400 1.25rem/1.3 var(--m);color:#ffb59b;margin-bottom:.8em}
+h1{font-size:clamp(2.35rem,5vw,4.3rem)}
+h1 em{font-style:normal;color:var(--corail)}
+.sous{font-size:1.15rem;max-width:33em}
+.argent{font:400 clamp(2rem,4.2vw,3.2rem)/1.1 var(--t);color:#fff;margin:.7em 0 .25em}
+.argent+p{font-size:.98rem;max-width:36em;color:#e9e0d2}
+.go{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:1.4em}
+.go span{font-size:.92rem;color:#d9cfbf}
+#hero .src{color:#cdc3b3;margin:1.6em 0 0;max-width:46em}
+
+/* 2. LA FICHE collante */
+.bravo{padding:110px 0 40px}
+.bravo p{font-size:clamp(1.25rem,2.4vw,1.75rem);line-height:1.45;max-width:30em;margin:0}
+#parcours{padding:60px 0 90px}
+.duo{display:grid;gap:36px;margin-top:24px}
+.fiche{background:var(--papier);border-radius:4px;padding:26px 24px 20px;box-shadow:0 24px 50px -28px rgba(23,48,26,.5);font-family:var(--m)}
+.fiche .titre{font-size:1.7rem;line-height:1.2;padding-bottom:12px;border-bottom:2px solid var(--corail);margin:0}
+.fiche ul{list-style:none;margin:0;padding:0}
+.fiche li{display:flex;gap:14px;align-items:center;min-height:54px;padding:8px 0;border-bottom:1px solid var(--ligne);font-size:1.22rem;line-height:1.25;transition:background .5s,opacity .5s}
+.fiche .case{color:var(--sapin)}
+.fiche li.trou .case{color:var(--corail-f)}
+.fiche li.trou{color:var(--corail-f)}
+.js.motion .duo .fiche li{opacity:.38}
+.js.motion .duo .fiche li.on{opacity:1}
+.etapes{display:grid;gap:34px}
+.etapes h3{font-size:1.65rem;margin-bottom:.35em}
+.etapes p{margin:0;max-width:34em}
+.etapes .casse h3{color:var(--corail-f);font-size:clamp(2rem,4vw,3rem)}
+#parcours .src{margin:34px 0 0}
+
+/* 3. LA MAIN : texte géant qui s'allume */
+#main-txt{padding:100px 0;background:var(--lav2)}
+.geant{font:400 clamp(2.5rem,8.4vw,7rem)/1.12 var(--t);margin:0 0 .3em}
+.js.motion .geant span{opacity:.16;transition:opacity .5s}
+.js.motion .geant span.on{opacity:1}
+.main-g{display:grid;gap:26px;margin-top:22px}
+.main-g p{max-width:35em;margin:0;font-size:1.08rem}
+.perso{margin:0;font:400 1.5rem/1.4 var(--m)}
+.perso cite{display:block;font-style:normal;margin-top:.5em;color:var(--corail-f)}
+
+/* 4. SIMULATEUR */
+.sombre{background:var(--sapin);color:var(--clair)}
+#calcul{padding:100px 0}
+#calcul .intro{max-width:41em;color:var(--clair-d);font-size:1.08rem}
+.sim{display:grid;gap:40px;margin-top:36px}
+.sim>*{min-width:0}
+.etq{font:400 1.25rem var(--m);color:#ffa283;margin:0 0 14px}
+.reg{margin-bottom:20px}
+.reg label{display:flex;justify-content:space-between;gap:14px;font-weight:700}
+.reg output{white-space:nowrap;color:#ffa283}
+.reg p{font-size:.88rem;color:var(--clair-d);margin:0}
+input[type=range]{width:100%;height:48px;margin:0;accent-color:var(--corail);cursor:pointer}
+.note-c{background:var(--papier);color:var(--ink);border-radius:4px;padding:26px 24px;align-self:start}
+.note-c .haut{font:400 1.5rem/1.25 var(--m);border-bottom:2px solid var(--corail);padding-bottom:10px;margin:0 0 6px}
+.lg{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--ligne)}
+.lg b{white-space:nowrap}
+.parts{display:flex;flex-wrap:wrap;gap:6px;padding:16px 0 4px;min-height:66px}
+.parts i{width:20px;height:26px;border-radius:2px;background:linear-gradient(var(--sapin2) 5px,var(--lav2) 5px)}
+.parts i.plus{background:linear-gradient(#8e2c0c 5px,var(--corail) 5px)}
+.parts em{font:400 1.1rem var(--m);align-self:center}
+.gros{font:400 clamp(2.4rem,5vw,3.5rem)/1.1 var(--t);color:var(--corail-f);margin:.15em 0}
+.note-c small{font-size:.85rem;color:var(--doux);display:block;margin-top:12px;line-height:1.5}
+
+/* 5. MAQUETTE */
+#geste{padding:100px 0;background:var(--papier)}
+.bascule{display:flex;max-width:520px;border-bottom:2px solid var(--ligne);margin:10px 0 28px}
+.bascule button{flex:1;border:0;background:none;color:var(--doux);font:400 1.2rem var(--t);padding:6px 8px 12px;border-bottom:5px solid transparent;margin-bottom:-2px}
+.bascule button[aria-pressed=true]{color:var(--ink);border-color:var(--corail)}
+.maq-g{display:grid;gap:40px}
+.ecran{border:1px solid #cfcfe0;border-radius:8px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -34px rgba(23,48,26,.55)}
+.url{background:#eceaf2;color:#4d4a5c;font-size:.74rem;padding:9px 14px}
+.face{padding:18px 18px 22px;min-height:480px}
+.face[hidden]{display:none}
+.js.motion .face{animation:pose .6s var(--ease)}
+@keyframes pose{from{opacity:0;transform:translateY(14px)}}
+.nav{display:flex;justify-content:space-between;align-items:center;font-size:.7rem;font-weight:700;margin-bottom:14px}
+.logo{width:36px;height:36px;border-radius:50%;background:var(--lav2);color:var(--corail-f);display:grid;place-items:center;font:italic 400 1rem Georgia,serif}
+.v-t{font:400 1.02rem/1.3 var(--t);text-align:center;margin:0 0 12px}
+.v-b{background:var(--lav2);margin:0 -18px 16px;padding:12px 18px;text-align:center;font:400 1.3rem/1.2 var(--t)}
+.v-g{display:grid;grid-template-columns:1fr 1.15fr;gap:14px;font-size:.8rem;line-height:1.45}
+.v-img{background:#e3d7c5;border-radius:6px;display:grid;place-items:center;text-align:center;min-height:150px;padding:10px;color:#4f4230}
+.v-g b{display:block;font:400 1.15rem var(--t);color:var(--corail-f);margin-bottom:4px}
+.zeros{display:grid;grid-template-columns:repeat(3,1fr);margin:18px 0 0;padding:14px 0 0;border-top:1px dashed var(--corail-f);text-align:center;font-size:.78rem}
+.zeros b{display:block;font:400 2rem/1.1 var(--t);color:var(--corail-f)}
+.vid{position:relative;aspect-ratio:16/9;border-radius:6px;background:linear-gradient(140deg,#2b4d32,#17301a);color:#fff;display:grid;place-items:center}
+.vid::before{content:"";width:62px;height:62px;border-radius:50%;background:var(--corail)}
+.vid::after{content:"";position:absolute;border-left:19px solid #1d0f07;border-top:12px solid transparent;border-bottom:12px solid transparent;transform:translateX(3px)}
+.vid span{position:absolute;left:14px;bottom:10px;font:400 1.15rem var(--m)}
+.blocs{margin:12px 0 0;font-size:.86rem}
+.blocs div{display:grid;grid-template-columns:104px 1fr;gap:12px;padding:11px 0;border-bottom:1px solid var(--ligne)}
+.blocs dt{font:400 1rem var(--t)}.blocs dd{margin:0}
+.leg{font-size:.82rem;color:var(--doux);margin:12px 0 0}
+.effets p{font:400 1.45rem/1.35 var(--m);margin:0 0 .75em}
+.concret{margin-top:28px}
+.concret h3{font-size:1.5rem}
+
+/* 6. AU FRIGO */
+#frigo{padding:90px 0;background:var(--lav2)}
+.bacs{margin-top:26px;border-top:2px solid var(--sapin)}
+.bac{display:grid;grid-template-columns:30px 1fr;gap:6px 18px;padding:24px 0;border-bottom:2px solid var(--sapin)}
+.bac svg{width:28px;height:28px;margin-top:3px}
+.bac h3{font-size:1.45rem;margin:0}
+.barres{grid-column:2;display:flex;gap:10px;filter:blur(3px);opacity:.4}
+.barres i{height:10px;background:var(--sapin);flex:3}.barres i+i{flex:2}.barres i+i+i{flex:1}
+
+/* 7. TROIS FAÇONS */
+#choix{padding:100px 0 90px}
+.facon{display:grid;gap:4px 40px;padding:26px 0;border-top:1px solid #b9b5c9}
+.facon h3{font-size:clamp(1.7rem,3.4vw,2.5rem);margin:0}
+.facon p{margin:0;max-width:36em}
+.facon.nous h3{color:var(--corail-f)}
+.obt{margin-top:30px;padding-top:34px;border-top:4px solid var(--corail)}
+.obt>p{font-size:clamp(1.2rem,2.3vw,1.6rem);line-height:1.4;max-width:32em}
+.temps{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:20px}
+.temps li{border-top:2px solid var(--sapin);padding-top:12px}
+.temps b{display:block;font:400 1.25rem var(--m);color:var(--corail-f)}
+.mois{margin:64px 0 0;font:400 clamp(1.4rem,2.9vw,2rem)/1.45 var(--m);max-width:27em}
+.mois b{display:block;font:400 1.4rem var(--t);margin-bottom:.4em}
+
+/* 8. CTA */
+#cta{padding:100px 0 90px}
+.cta-g{display:grid;gap:44px;align-items:center}
+.mot{color:var(--clair-d);font-size:.95rem;margin:14px 0 0}
+#cta .fiche{color:var(--ink);transform:rotate(1.5deg)}
+.sign{margin-top:46px}
+.sign strong{display:block;font:400 2.2rem/1.2 var(--m)}
+.sign p{color:var(--clair-d);max-width:32em;margin:.3em 0 0}
+.ps{margin-top:64px;padding-top:34px;border-top:1px solid #4a6a50;display:grid;gap:28px}
+.ps>*{min-width:0}
+.ps figure{margin:0}.ps img{width:100%;border-radius:4px}
+.ps .fl{font:400 1.2rem var(--m);margin:10px 0;color:#ffa283}
+.ps figcaption{font-size:.82rem;color:var(--clair-d);margin-top:10px;overflow-wrap:anywhere}
+.ps figcaption a{display:inline-block;padding:12px 0}
+dialog{border:0;padding:32px 28px;border-radius:4px;max-width:460px;width:calc(100% - 40px);background:var(--papier);color:var(--ink);border-top:6px solid var(--corail)}
+dialog::backdrop{background:rgba(10,20,12,.75)}
+dialog h2{font-size:2rem}
+footer{background:#0f2112;color:#b9c9bb;font-size:.82rem;padding:30px 0 40px}
+
+@media (max-width:719px){
+  .photo i{height:310px;bottom:auto;background-size:820px auto;background-position:right -8px top -185px;transform-origin:50% 50%}
+  .photo::after{background:linear-gradient(180deg,rgba(16,12,7,.12) 0,rgba(16,12,7,.25) 180px,#14100a 308px)}
+  .photo{background:linear-gradient(180deg,#5b4222,#14100a 310px)}
+  #hero .w{padding-top:280px;justify-content:flex-start}
+}
+@media (min-width:720px){
+  body{font-size:18px}
+  .duo{grid-template-columns:.95fr 1.05fr;gap:80px;align-items:start}
+  .duo .fiche{position:sticky;top:14vh}
+  .etapes{gap:0}
+  .etapes article{min-height:46vh;display:flex;flex-direction:column;justify-content:center}
+  .main-g{grid-template-columns:1.1fr .9fr;gap:70px}
+  .sim{grid-template-columns:1.08fr .92fr;gap:70px}
+  .note-c{position:sticky;top:40px}
+  .maq-g{grid-template-columns:1.1fr .9fr;gap:64px;align-items:center}
+  .face{padding:22px 26px 26px}.v-b{margin:0 -26px 18px}
+  .facon{grid-template-columns:1fr 1.1fr;align-items:center}
+  .temps{grid-template-columns:repeat(3,1fr);gap:28px}
+  .cta-g{grid-template-columns:1.25fr .75fr;gap:70px}
+  .ps{grid-template-columns:.8fr 1.2fr;gap:56px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#calcul">Aller au calcul</a>
+<div id="progress" aria-hidden="true"></div>
+<main>
+
+<section id="hero" aria-labelledby="h1">
+  <div class="photo" role="img" aria-label="Un plan de travail sombre : un vieux carnet de recettes manuscrit ouvert, un saladier de farine et des mains qui cassent un œuf"><i></i></div>
+  <div class="w"><div class="txt">
+    <p class="sur">Petit audit rien que pour Albine</p>
+    <h1 id="h1">Albine, il y a 14 femmes en photo sur ta page de vente. <em>Aucune ne s'appelle Albine.</em></h1>
+    <p class="sous">Ta recette est écrite, et bien écrite. Mais sur cette page, personne ne te voit la faire.</p>
+    <p class="argent">Environ 5&#8239;400&nbsp;€ par an</p>
+    <p>laissés sur la table, selon mon estimation. Je pars d'un prix supposé de 1&#8239;500&nbsp;€, parce que je n'ai pas trouvé le tien sur ton site. Tu règles tout plus bas.</p>
+    <div class="go"><a class="btn" href="#parcours">Lire la fiche ↓</a><span>4 minutes, un calcul à toucher</span></div>
+    <p class="src"><a href="https://www.investisoeurs.com/a729427c-e047-40bf-aef4-ee20fbe0973d">Page Matrimoine 360</a>, relue le 24/12/2026. Je compte les femmes des grandes photos, portraits de clientes compris, pas celles des petits écrans du bas.</p>
+  </div></div>
+</section>
+
+<section class="bravo" aria-label="Ce que j'aime"><div class="w">
+  <p data-rv>Ton travail est super. J'adore ta manière de parler d'argent : claire, exigeante, sans jamais faire peur. Il manque juste une ligne à la fiche.</p>
+</div></section>
+
+<section id="parcours" aria-labelledby="h-p"><div class="w">
+  <h2 id="h-p" data-rv>Tout est déjà là. Sauf une étape.</h2>
+  <div class="duo">
+    <div class="fiche" id="fiche">
+      <p class="titre">Matrimoine 360, la recette d'Albine</p>
+      <ul>
+        <li class="on"><span class="case"></span>Celle qui doute</li>
+        <li><span class="case"></span>Les 4 paliers</li>
+        <li class="trou"><span class="case vide"></span>Celle qui montre le geste</li>
+        <li><span class="case"></span>L'appel, ou la liste d'attente</li>
+      </ul>
+    </div>
+    <div class="etapes" id="etapes">
+      <article><h3>Elle arrive</h3><p>Elle gagne bien sa vie. Elle décide au hasard avec son argent. Depuis ton Linktree, elle ouvre la page de Matrimoine 360.</p></article>
+      <article><h3>Elle lit</h3><p>Les 4 paliers, les coachings en tête-à-tête, la hotline. Plus de sept écrans sur ordinateur.</p></article>
+      <article class="casse"><h3>Elle te cherche</h3><p>Pas de vidéo. Pas une fois ton prénom. Ni tes 6 ans en banque d'investissement, ni l'argent que toi aussi tu laissais dormir. Cette histoire existe : elle est sur <a href="https://www.investisoeurs.com/about">ta page À propos</a>.</p></article>
+      <article><h3>On lui demande de se lancer</h3><p>Six mois avec quelqu'un que la page ne lui a jamais présenté. Alors elle se dit « plus tard ».</p></article>
+    </div>
+  </div>
+  <p class="src"><a href="https://linktr.ee/investisoeurs">Ton Linktree</a>, <a href="https://www.investisoeurs.com/a729427c-e047-40bf-aef4-ee20fbe0973d">ta page de vente</a>, paliers ouverts, relus le 24/12/2026.</p>
+</div></section>
+
+<section id="main-txt" aria-labelledby="h-m"><div class="w">
+  <h2 class="geant" id="h-m">« Je te prends par la main, vraiment. »</h2>
+  <p class="src">Ta phrase, sur <a href="https://www.investisoeurs.com/">ton accueil</a>, le 24/12/2026.</p>
+  <div class="main-g">
+    <p data-rv>Une recette de famille, ça ne se transmet pas avec une fiche. On regarde faire. On voit la main, on entend la voix, et on se dit : d'accord, je peux y arriver. Sur ta page de vente, la main n'y est pas. Et chaque femme qui repart sans réserver, c'est un accompagnement qui ne commence pas.</p>
+    <blockquote class="perso" data-rv>C'est trop dommage, Albine. Certaines auraient réservé dans la minute. D'autres à ta prochaine ouverture.<cite>Alexis</cite></blockquote>
+  </div>
+</div></section>
+
+<section id="calcul" class="sombre" aria-labelledby="h-c"><div class="w">
+  <p class="coche" data-ck><span class="case"></span>Les portions</p>
+  <h2 id="h-c" data-rv>Fais le calcul avec moi.</h2>
+  <p class="intro">Je ne connais pas tes vrais chiffres, alors tout est supposé, avec prudence. Mets les tiens. Et si Matrimoine 360 est complet, comme l'annonce <a href="https://tally.so/r/VLXKjj">ta liste d'attente</a>, lis-le pour ta réouverture.</p>
+  <div class="sim">
+    <div>
+      <p class="etq">Aujourd'hui (mon estimation)</p>
+      <div class="reg"><label for="c-v">Visiteuses de la page par mois <output id="o-v" for="c-v">120</output></label>
+        <input type="range" id="c-v" min="40" max="400" step="10" value="120"><p>Base : environ 3&#8239;200 abonnés Instagram et aucune pub trouvée, au 23/12/2026.</p></div>
+      <div class="reg"><label for="c-a">Celles qui réservent un appel <output id="o-a" for="c-a">2&nbsp;%</output></label>
+        <input type="range" id="c-a" min="0.5" max="5" step="0.5" value="2"><p>Base : hypothèse prudente.</p></div>
+      <div class="reg"><label for="c-c">Appels qui deviennent clientes <output id="o-c" for="c-c">25&nbsp;%</output></label>
+        <input type="range" id="c-c" min="5" max="60" step="5" value="25"><p>Base : hypothèse, une sur quatre.</p></div>
+      <div class="reg"><label for="c-p">Prix de l'accompagnement <output id="o-p" for="c-p">1&#8239;500&nbsp;€</output></label>
+        <input type="range" id="c-p" min="300" max="4000" step="100" value="1500"><p>Base : pure hypothèse pour 6 mois de suivi. À toi de mettre le vrai.</p></div>
+      <p class="etq">Avec la vidéo et la page refaite</p>
+      <div class="reg"><label for="c-l">Réservations en plus <output id="o-l" for="c-l">+1&nbsp;point</output></label>
+        <input type="range" id="c-l" min="0" max="3" step="0.5" value="1"><p>Base : mon hypothèse, sans repère extérieur. Mets 0 si tu n'y crois pas.</p></div>
+    </div>
+    <div class="note-c" aria-live="polite">
+      <p class="haut">Une petite fiche par cliente, sur un an</p>
+      <div class="parts" id="parts" aria-hidden="true"></div>
+      <div class="lg"><span>Aujourd'hui</span><b><span id="r0">7,2</span> clientes</b></div>
+      <div class="lg"><span>Avec toi sur la page</span><b><span id="r1">10,8</span> clientes</b></div>
+      <div class="lg"><span>Laissé sur la table, par mois</span><b><span id="rm">450</span>&nbsp;€</b></div>
+      <p class="gros"><span id="ra">5&#8239;400</span>&nbsp;€ par an</p>
+      <span>De quoi remplir un joli carnet.</span>
+      <small>Ces chiffres sont des estimations : ajuste-les avec les tiens. Une projection, pas une promesse.</small>
+    </div>
+  </div>
+</div></section>
+
+<section id="geste" aria-labelledby="h-g"><div class="w">
+  <p class="coche" data-ck><span class="case"></span>Le geste</p>
+  <h2 id="h-g" data-rv>Ce que je te propose : une vidéo de vente, et la page qui la porte.</h2>
+  <div class="bascule" role="group" aria-label="Choisir la version de la page">
+    <button type="button" data-f="auj" aria-pressed="true">Aujourd'hui</button>
+    <button type="button" data-f="avec" aria-pressed="false">Ma proposition</button>
+  </div>
+  <div class="maq-g">
+    <div>
+      <div class="ecran">
+        <div class="url">investisoeurs.com · Matrimoine 360</div>
+        <div class="face" id="f-auj">
+          <div class="nav"><span class="logo" aria-hidden="true">I's</span><span>Matrimoine 360</span></div>
+          <p class="v-t">Pour les femmes qui font de leur mieux avec leur argent mais qui sont fatiguées de douter…</p>
+          <p class="v-b">6 mois pour investir sereinement</p>
+          <div class="v-g"><div class="v-img">Photo d'une femme, sans prénom</div><div><b>Matrimoine 360</b>« Tu épargnes comme tu peux. Tu gères correctement ton argent. »</div></div>
+          <div class="zeros"><span><b>0</b>vidéo</span><span><b>0</b>« Albine »</span><span><b>0</b>prix</span></div>
+        </div>
+        <div class="face" id="f-avec" hidden>
+          <div class="nav"><span class="logo" aria-hidden="true">I's</span><span>Ma proposition</span></div>
+          <p class="v-b">Matrimoine 360</p>
+          <div class="vid"><span>Albine se présente</span></div>
+          <dl class="blocs">
+            <div><dt>Toi</dt><dd>la banque d'investissement, la conseillère, la sœur</dd></div>
+            <div><dt>Le chemin</dt><dd>les 4 paliers, et ce qu'elle reçoit</dd></div>
+            <div><dt>Le prix</dt><dd>dit clairement</dd></div>
+            <div><dt>Les places</dt><dd>ouvertes ou complètes, elle le sait</dd></div>
+          </dl>
+        </div>
+      </div>
+      <p class="leg">Aujourd'hui : reconstitué d'après ta page, le 24/12/2026. Ma proposition : une simulation, sans texte final.</p>
+    </div>
+    <div>
+      <div class="effets">
+        <p data-rv>Elle t'a vue et entendue avant de réserver.</p>
+        <p data-rv>Elle sait ce qu'elle reçoit, et combien ça coûte.</p>
+        <p data-rv>Si c'est complet, elle sait qui elle attend.</p>
+      </div>
+      <div class="concret">
+        <h3>Concrètement, ce que je mettrais en place</h3>
+        <p><b>Une vidéo de vente</b>, parce qu'avant de te confier ses décisions d'argent pendant six mois, elle veut te rencontrer.</p>
+        <p><b>La page de vente refaite autour</b>, parce qu'une fois convaincue par toi, elle cherche le programme, le prix et le bouton au même endroit.</p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="frigo" aria-labelledby="h-f"><div class="w">
+  <h2 id="h-f" data-rv>Le reste, je le garde au frigo.</h2>
+  <p>J'ai repéré d'autres pistes. Elles ne sont pas dans le calcul. Je te les montre pendant l'appel.</p>
+  <div class="bacs">
+    <div class="bac" data-rv><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><h3>Ta liste d'attente ne dit pas quand ça rouvre</h3><div class="barres" aria-hidden="true"><i></i><i></i><i></i></div></div>
+    <div class="bac" data-rv><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><h3>« Bourse &amp; Bold » ici, « Matrimoine 360 » là</h3><div class="barres" aria-hidden="true"><i></i><i></i><i></i></div></div>
+  </div>
+</div></section>
+
+<section id="choix" aria-labelledby="h-x"><div class="w">
+  <h2 id="h-x" data-rv>Trois possibilités.</h2>
+  <div class="facon" data-rv><h3>Tu ne changes rien.</h3><p>La page continue de bien décrire ses doutes. Et de la laisser seule au moment de décider.</p></div>
+  <div class="facon" data-rv><h3>Tu le fais seule.</h3><p>Franchement, tu peux : ton À propos est déjà touchant. Mais se raconter soi-même sans en faire trop, c'est autre chose.</p></div>
+  <div class="facon nous" data-rv><h3>On le fait ensemble.</h3><p>Tu gardes la recette et la voix. Je trouve les mots, et leur place.</p></div>
+  <div class="obt">
+    <p class="coche" data-ck><span class="case"></span>Ce que tu obtiens</p>
+    <p>Une vidéo de vente et sa page, pour qu'une femme qui doute te rencontre avant de te confier six mois.</p>
+    <ol class="temps">
+      <li><b>Semaines 1 et 2</b>Je plonge dans ton univers et les mots de tes clientes.</li>
+      <li><b>Semaines 3 et 4</b>J'écris, tu relis, tu valides.</li>
+      <li><b>Ensuite</b>On regarde ensemble ce que ça change.</li>
+    </ol>
+  </div>
+  <p class="mois" data-rv><b>Dans 1 mois, peut-être</b>Un matin, tu ouvrirais ton agenda. Une femme aurait réservé, avec un petit mot : « J'ai regardé ta vidéo jusqu'au bout. C'est avec toi que je veux apprendre. »</p>
+</div></section>
+
+<section id="cta" class="sombre" aria-labelledby="h-a"><div class="w">
+  <div class="cta-g">
+    <div>
+      <h2 id="h-a" data-rv>Albine, je te montre en 20 minutes à quoi ressemblerait ta page&nbsp;?</h2>
+      <p>« Je transmets une capacité : décider en confiance. » C'est ta phrase. Je me suis arrêté dessus, parce que la confiance commence par toi.</p>
+      <button type="button" class="btn" id="want" aria-haspopup="dialog">Je veux voir la maquette</button>
+      <p class="mot">Il suffit de répondre à mon mail.</p>
+      <div class="sign"><strong>Alexis, Copywriter</strong><p>J'ai travaillé dans la banque, moi aussi, côté conseil. Confier son argent, ça commence par quelqu'un.</p></div>
+    </div>
+    <div class="fiche" aria-hidden="true" data-rv>
+      <p class="titre">Matrimoine 360</p>
+      <ul><li><span class="case"></span>Celle qui doute</li><li><span class="case"></span>Les 4 paliers</li><li><span class="case"></span>Albine, qui montre</li><li><span class="case"></span>L'appel</li></ul>
+    </div>
+  </div>
+  <aside class="ps" aria-label="Post-scriptum">
+    <div><p><strong>P.S.</strong> Un petit cadeau, à corriger même si on ne travaille pas ensemble. Ton bouton « Réserve ton appel » ouvre une page introuvable. C'est le cas sur ton <a href="https://linktr.ee/investisoeurs">Linktree</a>, en bas de <a href="https://www.investisoeurs.com/">ton accueil</a> et sur <a href="https://www.investisoeurs.com/about">À propos</a>.</p><p>L'agenda relié à ta page <a href="https://www.investisoeurs.com/9e1156b0-4ee8-4a47-b6d9-c0c65c4d8798">Audit offert</a>, lui, s'ouvre (sans créneau affiché en décembre). Un lien à remplacer, trois fois.</p></div>
+    <figure>
+      <img src="img/preuve-bouton-linktree.jpg" width="830" height="120" loading="lazy" alt="Le bouton « Réserve ton appel découverte gratuit » de ton Linktree">
+      <p class="fl">↓ et quand elle clique</p>
+      <img src="img/preuve-calendly-404.jpg" width="1200" height="508" loading="lazy" alt="Page Calendly : « 404. Sorry, we can't find that page »">
+      <figcaption>Page ouverte le 24/12/2026.<br><a href="https://calendly.com/booking-rdv-investisoeurs/appel-decouverte?month=2025-10">calendly.com/booking-rdv-investisoeurs/appel-decouverte</a></figcaption>
+    </figure>
+  </aside>
+</div></section>
+</main>
+
+<dialog id="dlg" aria-labelledby="h-d">
+  <h2 id="h-d">Réponds à mon mail.</h2>
+  <p>Un simple « montre-moi » suffit. On trouve 20 minutes, et je te montre ta page.</p>
+  <button type="button" class="btn" id="fermer">D'accord</button>
+</dialog>
+
+<footer><div class="w">
+  Page préparée par Alexis pour Albine (Investi'soeurs). Ce n'est pas son site officiel.<br>
+  Constats relevés le 24/12/2026. Les chiffres du simulateur sont des estimations.<br>
+  Tout investissement comporte un risque de perte en capital.<br>
+  <a href="https://www.pexels.com/photo/baking-ingredients-and-recipe-book-in-kitchen-35657810/">Photo : Yunuen Zempoaltecatl, Pexels</a>
+</div></footer>
+
+<script>
+(function(){
+  var R=document.documentElement,$=function(i){return document.getElementById(i);},all=function(s){return [].slice.call(document.querySelectorAll(s));};
+  var calme=matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window);
+  R.classList.add('js'); if(!calme) R.classList.add('motion');
+
+  /* phrase géante : un span par mot */
+  var g=$('h-m'); g.innerHTML=g.textContent.split(' ').map(function(m){return '<span>'+m+'</span>';}).join(' ');
+  var mots=all('#h-m span'), lis=all('#fiche li'), arts=all('#etapes article'), img=document.querySelector('.photo i');
+
+  if(!calme){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px',threshold:.1});
+    all('[data-rv],[data-ck]').forEach(function(x){io.observe(x);});
+  }
+  var att=false;
+  function defile(){
+    att=false; var H=innerHeight, h=R.scrollHeight-H;
+    $('progress').style.transform='scaleX('+(h>0?scrollY/h:0)+')';
+    if(calme) return;
+    if(scrollY<H*1.3) img.style.transform='scale('+(1+Math.min(scrollY/H,1.2)*.14)+')';
+    arts.forEach(function(a,i){if(a.getBoundingClientRect().top<H*.62) lis[i].classList.add('on'); else if(i) lis[i].classList.remove('on');});
+    var b=g.getBoundingClientRect(), p=(H*.88-b.top)/(H*.5);
+    mots.forEach(function(m,i){m.classList.toggle('on',p>(i+.5)/mots.length);});
+  }
+  addEventListener('scroll',function(){if(!att){att=true;requestAnimationFrame(defile);}},{passive:true});
+  addEventListener('resize',defile); defile();
+
+  /* simulateur */
+  var f0=new Intl.NumberFormat('fr-FR',{maximumFractionDigits:0}),f1=new Intl.NumberFormat('fr-FR',{maximumFractionDigits:1}),N='\u00a0';
+  function calc(){
+    var v=+$('c-v').value,a=+$('c-a').value,c=+$('c-c').value,p=+$('c-p').value,l=+$('c-l').value;
+    $('o-v').textContent=f0.format(v); $('o-a').textContent=f1.format(a)+N+'%'; $('o-c').textContent=f0.format(c)+N+'%';
+    $('o-p').textContent=f0.format(p)+N+'€'; $('o-l').textContent='+'+f1.format(l)+N+'point'+(l>=2?'s':'');
+    var n0=v*a*c*12/1e4, plus=v*l*c*12/1e4, an=Math.round(plus*p);
+    $('r0').textContent=f1.format(n0); $('r1').textContent=f1.format(n0+plus);
+    $('rm').textContent=f0.format(an/12); $('ra').textContent=f0.format(an);
+    var x=Math.round(n0), t=Math.round(n0+plus), h='';
+    for(var i=0;i<Math.min(t,33);i++) h+='<i'+(i>=x?' class="plus"':'')+'></i>';
+    if(t>33) h+='<em>et '+(t-33)+' de plus</em>';
+    $('parts').innerHTML=h;
+  }
+  ['v','a','c','p','l'].forEach(function(k){$('c-'+k).addEventListener('input',calc);}); calc();
+
+  /* bascule */
+  all('.bascule button').forEach(function(b){b.addEventListener('click',function(){
+    all('.bascule button').forEach(function(x){x.setAttribute('aria-pressed',x===b);});
+    $('f-auj').hidden=b.dataset.f!=='auj'; $('f-avec').hidden=b.dataset.f!=='avec';
+  });});
+
+  /* fenêtre du CTA */
+  var d=$('dlg');
+  $('want').addEventListener('click',function(){d.showModal?d.showModal():d.setAttribute('open','');});
+  $('fermer').addEventListener('click',function(){d.close?d.close():d.removeAttribute('open');});
+  d.addEventListener('click',function(e){if(e.target===d) d.close();});
+})();
+</script>
+</body>
+</html>
