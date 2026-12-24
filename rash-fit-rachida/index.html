@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Rachida, ta cliente cherche ta voix dans son coin</title>
+<meta name="description" content="Un mini-audit pour Rachida, Coach Rash Fit : le Pack Transformation, un calcul à régler soi-même et une proposition.">
+<meta property="og:title" content="Rachida, ta cliente cherche ta voix dans son coin">
+<meta property="og:description" content="Trois rounds, un calcul, une proposition.">
+<script>
+(function(){var r=document.documentElement;r.classList.add('js');
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){r.classList.add('motion');if(!location.hash)r.classList.add('intro-on');}})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --noir:#0a0a0a; --noir2:#141311; --trait:#35302a;
+  --blanc:#f5f1e8; --gris:#b9b2a5;
+  --toile:#e9e3d6; --encre:#17140f; --encre-m:#575044; --trait-t:#c9c0ae;
+  --or:#e8c258; --or-v:#d4a017; --or-f:#765600;
+  --f-t:"Anton","Arial Narrow",Impact,sans-serif; --f-b:"Work Sans",system-ui,sans-serif; --f-m:"Space Mono",ui-monospace,monospace;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--noir);color:var(--blanc);font:400 17px/1.6 var(--f-b);overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:var(--f-t);font-weight:400;text-transform:uppercase;line-height:1.08;text-wrap:balance}
+h2{font-size:clamp(2.4rem,7vw,5.4rem)}
+h3{font-size:1.2rem;line-height:1.3}
+a{color:inherit;text-underline-offset:3px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+.toile :focus-visible{outline-color:var(--or-f)}
+.w{width:100%;max-width:1160px;margin:0 auto;padding:0 22px}
+section{position:relative}
+.pad{padding-top:76px;padding-bottom:76px}
+.toile{background:var(--toile);color:var(--encre)}
+.etq{font:700 .8rem/1.4 var(--f-m);letter-spacing:.08em;text-transform:uppercase;color:var(--or)}
+.toile .etq{color:var(--or-f)}
+.src{font-size:.82rem;color:var(--gris);overflow-wrap:anywhere}
+.toile .src{color:var(--encre-m)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border:0;background:var(--or);color:#17140f;font:700 1rem/1.2 var(--f-m);text-transform:uppercase;text-decoration:none}
+.btn:hover{background:#f3d47a}
+.skip{position:absolute;left:8px;top:-80px;z-index:40;background:var(--blanc);color:var(--noir);padding:12px 16px}
+.skip:focus{top:8px}
+#progress{position:fixed;inset:0 0 auto;height:3px;background:var(--or-v);transform-origin:0 50%;transform:scaleX(0);z-index:15}
+
+/* le motif : les trois cordes du ring */
+.cordes{position:relative;z-index:2;display:grid;gap:15px;padding:22px 0;overflow:hidden;background:var(--noir)}
+.cordes i{height:10px;width:106%;margin-left:-3%;border-radius:5px;background:linear-gradient(#fbf7ec,#cfc6b3 45%,#6d6455)}
+.cordes i:nth-child(2){transform:rotate(-.35deg)}
+
+/* révélation */
+.js.motion [data-reveal]{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.js.motion [data-reveal].is-in{opacity:1;transform:none}
+
+/* INTRO */
+#intro{display:none}
+.intro-on #intro{display:grid;place-items:center;position:fixed;inset:0;z-index:30;background:radial-gradient(60% 50% at 50% 42%,#25201a,#050505 75%);text-align:center;padding:24px;transition:opacity .7s ease}
+.intro-on{overflow:hidden}
+#intro.part{opacity:0;pointer-events:none}
+#intro p{font:400 clamp(1.6rem,5vw,2.6rem)/1.2 var(--f-t);text-transform:uppercase;margin-bottom:34px}
+#cloche{display:inline-grid;gap:24px;justify-items:center;border:0;background:none;padding:10px;font:700 1rem var(--f-m);text-transform:uppercase;color:var(--or)}
+#cloche i{width:170px;height:170px;border-radius:50%;background:
+  radial-gradient(circle at 50% 50%,#3a2a08 0 7%,#8a6512 7.5% 11%,transparent 11.5%),
+  radial-gradient(circle at 34% 28%,rgba(255,250,225,.95),rgba(255,240,190,.25) 16%,transparent 32%),
+  radial-gradient(circle at 50% 50%,#dba92c 0 38%,#a87a15 52%,#e9c455 60%,#8d6510 70%);
+  box-shadow:0 24px 50px rgba(0,0,0,.8),0 0 70px rgba(212,160,23,.18)}
+#cloche:hover i{filter:brightness(1.08)}
+#cloche.tape i{animation:tape .55s linear}
+@keyframes tape{0%,100%{transform:none}15%{transform:translateX(-7px) rotate(-2deg)}35%{transform:translateX(6px) rotate(1.6deg)}55%{transform:translateX(-4px)}75%{transform:translateX(2px)}}
+#passer{display:block;margin:26px auto 0;min-height:48px;padding:0 18px;border:0;background:none;color:var(--gris);text-decoration:underline;text-underline-offset:4px}
+
+/* HERO */
+#hero{min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:linear-gradient(160deg,#1c1915,#050505 70%)}
+.photo{position:absolute;inset:0;background:url(img/hero.jpg) 52% 60%/cover no-repeat;filter:grayscale(.72) contrast(1.08);will-change:transform}
+.ombre{position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,6,6,.97) 0,rgba(6,6,6,.8) 55%,rgba(6,6,6,.45))}
+#hero .w{position:relative;padding-top:72px;padding-bottom:40px}
+#hero h1{font-size:clamp(2.7rem,min(7vw,10.4vh),6.3rem);margin:.35em 0 .4em;max-width:11.5em}
+#hero h1 em{font-style:normal;color:var(--or);display:block}
+.lead{max-width:34em;font-size:1.1rem}
+.argent{margin:22px 0;font:400 clamp(1.7rem,4vw,2.7rem)/1.2 var(--f-t);color:var(--or)}
+.argent small{display:block;font:400 1rem/1.5 var(--f-b);color:var(--blanc);margin-top:.35em}
+.suite{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin-top:26px}
+.suite span{font-size:.94rem;color:var(--gris)}
+
+/* COMPLIMENT + PARCOURS */
+.bravo{font-size:clamp(1.25rem,2.6vw,1.75rem);line-height:1.42;font-weight:500;max-width:27em}
+.bravo+.src{margin-top:12px}
+.titre-p{margin-top:76px}
+.corde-p{list-style:none;margin:44px 0 0;padding:0;position:relative}
+.corde-p::before{content:"";position:absolute;left:7px;top:8px;bottom:30px;width:8px;border-radius:4px;background:linear-gradient(90deg,#fff,#b3a88f 50%,#6d6455)}
+.corde-p li{position:relative;padding:0 0 30px 42px}
+.corde-p li::before{content:"";position:absolute;left:0;top:4px;width:22px;height:22px;border-radius:50%;background:var(--encre);border:4px solid var(--toile);z-index:1}
+.corde-p b{display:block;font:400 1.45rem/1.2 var(--f-t);text-transform:uppercase}
+.corde-p span{font-size:.98rem;color:var(--encre-m)}
+.corde-p .vide::before{background:var(--toile);border:4px dashed var(--or-f)}
+.corde-p .vide b,.corde-p .vide span{color:var(--or-f)}
+.corde-p .vide span{font-weight:600}
+.corde-w{position:relative}
+.corde-w svg{display:none}
+
+/* LE SILENCE */
+#silence{background:var(--noir)}
+.lignes{font:400 clamp(2rem,5.6vw,4.3rem)/1.16 var(--f-t);text-transform:uppercase}
+.lignes span{display:block}
+.lignes .or{color:var(--or)}
+.js.motion .lignes span{opacity:.16;transition:opacity .45s linear}
+.js.motion .lignes span.on{opacity:1}
+.constat{max-width:36em;margin-top:32px}
+.constat p+p{margin-top:.9em}
+.perso{margin:44px 0 0;font-size:1.2rem;line-height:1.5;font-weight:500;max-width:32em}
+.perso cite{display:block;font:400 .95rem var(--f-b);color:var(--gris);margin-top:8px}
+
+/* CALCUL */
+.sim{display:grid;gap:44px;margin-top:38px}
+.sim>*{min-width:0}
+.reg{padding:16px 0 12px;border-top:1px solid var(--trait-t)}
+.reg label{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 14px;font-weight:600}
+.reg output{font:700 1.15rem var(--f-m)}
+.reg p{font-size:.88rem;color:var(--encre-m)}
+input[type=range]{display:block;width:100%;height:48px;margin:0;accent-color:var(--or-f);cursor:pointer}
+.groupe{margin:26px 0 10px}
+.groupe:first-child{margin-top:0}
+.score{background:var(--noir);color:var(--blanc);padding:28px 24px 30px}
+.barre{margin-bottom:20px}
+.barre div{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.barre b{font:700 1.15rem var(--f-m);white-space:nowrap}
+.barre i{display:block;height:10px;margin-top:8px;border-radius:5px;background:linear-gradient(#fbf7ec,#cfc6b3 45%,#6d6455);transform-origin:0 50%;transition:transform .35s var(--ease)}
+.barre.avec i{background:linear-gradient(#ffe9a6,#d4a017 50%,#765600)}
+.total{border-top:1px solid var(--trait);padding-top:20px}
+.total strong{display:block;font:400 clamp(3rem,7vw,5rem)/1.1 var(--f-t);color:var(--or)}
+.chute{margin-top:16px;font-weight:600}
+.mention{margin-top:12px;font-size:.88rem;color:var(--gris)}
+
+/* PROPOSITION */
+.intro-p{max-width:36em;margin-top:18px}
+.bascule{display:flex;margin:32px 0 0;border:2px solid var(--or-v);width:max-content;max-width:100%}
+.bascule button{min-height:50px;padding:0 20px;border:0;background:transparent;font:700 .9rem var(--f-m)}
+.bascule button[aria-pressed=true]{background:var(--or);color:#17140f}
+.pp{display:grid;gap:40px;margin-top:26px}
+.pp>*{min-width:0}
+.maq{background:#000;border:1px solid #4a4338;max-width:440px;min-height:530px;display:grid}
+.face{padding:26px 24px;display:flex;flex-direction:column;gap:14px}
+.face[hidden]{display:none}
+.face .barre-s{display:flex;justify-content:space-between;font:400 1.05rem var(--f-t);border-bottom:1px solid var(--trait);padding-bottom:14px}
+.face .barre-s small{font:400 .72rem/1.9 var(--f-m);color:var(--gris)}
+.face .nom{font:400 2.1rem/1.1 var(--f-t);text-transform:uppercase}
+.face .prix{font:400 3rem/1.1 var(--f-t);color:var(--or)}
+.face .prix small{font:400 .74rem var(--f-m);color:var(--gris);margin-left:10px;text-transform:uppercase}
+.face ul{list-style:none;margin:0;padding:0}
+.face li{padding:7px 0;font-size:.96rem}
+.face li::before{content:"→ ";color:var(--or)}
+.face .cta-m{background:linear-gradient(100deg,#b8860b,#e8c258 60%,#d4a017);color:#17140f;text-align:center;padding:14px;font:700 .92rem var(--f-m);text-transform:uppercase}
+.vid{position:relative;aspect-ratio:16/9;background:linear-gradient(0deg,rgba(0,0,0,.35),rgba(0,0,0,.55)),url(img/hero.jpg) 50% 65%/cover #1d1a15;display:grid;place-items:center}
+.vid i{width:64px;height:64px;border-radius:50%;background:var(--or);display:grid;place-items:center}
+.vid i::after{content:"";margin-left:5px;border:11px solid transparent;border-left:18px solid #17140f;border-right:0}
+.vid small{position:absolute;left:12px;bottom:9px;font-size:.84rem;font-weight:600}
+.ligne-m{display:grid;grid-template-columns:7.6em 1fr;gap:12px;align-items:center;font-size:.9rem;border-top:1px solid var(--trait);padding-top:12px}
+.ligne-m span{display:block;height:8px;background:#5a5346;box-shadow:0 14px 0 -1px #3b362d;margin-bottom:12px}
+.face .petit{text-align:center;font-size:.88rem;color:var(--gris)}
+.cap{font-size:.84rem;color:var(--gris);margin-top:10px;max-width:440px}
+.pieces h3{font:400 1.9rem/1.2 var(--f-t);text-transform:uppercase;color:var(--or);margin-bottom:8px}
+.pieces p+h3{margin-top:32px}
+.pieces .etq{margin-bottom:18px;color:var(--gris)}
+
+/* CADENAS */
+.verrous{margin-top:56px;display:grid;gap:0;border-bottom:1px solid var(--trait)}
+.verrou{display:grid;grid-template-columns:28px 1fr;gap:6px 18px;align-items:center;padding:22px 0;border-top:1px solid var(--trait)}
+.verrou svg{width:26px;height:26px;color:var(--or)}
+.leurre{grid-column:2;display:flex;gap:8px;opacity:.5}
+.leurre i{height:9px;background:var(--gris);flex:3}.leurre i:nth-child(2){flex:5}.leurre i:nth-child(3){flex:2}
+.pistes{margin-top:72px}
+.pistes h2{font-size:clamp(1.9rem,4.4vw,3.2rem)}
+.pistes h2+p{margin-top:12px;color:var(--gris)}
+
+/* POSSIBILITÉS */
+.voie{padding:26px 0;border-top:2px solid var(--encre)}
+.voies{margin-top:36px}
+.voie h3{font:400 clamp(1.7rem,4vw,2.7rem)/1.15 var(--f-t);text-transform:uppercase}
+.voie p{max-width:34em;margin-top:8px}
+.voie.reco{background:var(--encre);color:var(--blanc);margin:0 -22px;padding:30px 22px 34px}
+.voie.reco h3{color:var(--or)}
+.voie.reco .etq{color:var(--gris);margin-top:28px}
+.livr{font-size:1.2rem;font-weight:500;line-height:1.45}
+.temps{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:18px}
+.temps li{border-top:6px solid var(--or-v);padding-top:12px}
+.temps b{display:block}
+.projection{padding-top:60px}
+.projection p+p{margin-top:12px;font-size:clamp(1.3rem,2.8vw,1.9rem);line-height:1.4;font-weight:500;max-width:26em}
+
+/* CTA */
+#cta{overflow:hidden;background:#0a0a0a}
+#cta .photo{filter:grayscale(.5) contrast(1.05) sepia(.18);background-position:52% 70%}
+#cta .ombre{background:linear-gradient(0deg,rgba(6,6,6,.95),rgba(6,6,6,.82) 60%,rgba(6,6,6,.72))}
+#cta .w{position:relative;padding-top:100px;padding-bottom:70px}
+#cta h2{max-width:13em;font-size:clamp(2.3rem,6vw,4.8rem)}
+#cta h2+p{margin:22px 0 28px;max-width:32em;font-size:1.1rem}
+.js .note{display:none}
+.note{margin-top:14px}
+.sign{margin-top:52px}
+.sign .nom{font:400 2.4rem/1.1 var(--f-t)}
+.sign .role{font-weight:600;color:var(--or)}
+.sign .role+p{max-width:32em;margin-top:8px}
+#ps{border-top:1px solid var(--trait);padding:56px 0}
+.ps{display:grid;gap:30px}
+.ps p+p{margin-top:.9em}
+.ps figure{margin:0;max-width:320px}
+.ps img{border:1px solid #4a4338;height:auto;width:100%}
+.ps figcaption{margin-top:4px}.ps figcaption a{display:inline-block;padding:12px 0}
+footer{padding:26px 0 40px;font-size:.84rem;color:var(--gris);border-top:1px solid var(--trait)}
+dialog{border:0;border-top:8px solid var(--or-v);background:var(--toile);color:var(--encre);max-width:min(480px,calc(100vw - 36px));padding:32px 28px}
+dialog::backdrop{background:rgba(0,0,0,.78)}
+dialog h2{font-size:2.1rem;margin-bottom:12px}
+dialog .btn{margin-top:22px;background:var(--encre);color:var(--blanc)}
+
+@media (min-width:720px){
+  body{font-size:18px}
+  .pad{padding-top:112px;padding-bottom:112px}
+  #hero .photo,#cta .photo{right:auto;width:128%}
+  .ombre{background:linear-gradient(90deg,rgba(6,6,6,.95) 0,rgba(6,6,6,.86) 48%,rgba(6,6,6,.38) 82%,rgba(6,6,6,.45)),linear-gradient(0deg,rgba(6,6,6,.9),transparent 40%)}
+  #cta .ombre{background:linear-gradient(90deg,rgba(6,6,6,.94) 0,rgba(6,6,6,.8) 45%,rgba(6,6,6,.05) 80%),linear-gradient(0deg,rgba(6,6,6,.85),transparent 35%)}
+  /* la corde du parcours : tendue, puis détendue là où le coin est vide */
+  .corde-p{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding-top:92px}
+  .corde-p::before{display:none}
+  .corde-w svg{display:block;position:absolute;left:0;top:0;width:100%;height:84px;overflow:visible}
+  .corde-p li{padding:0}
+  .corde-p li::before{display:none}
+  .js.motion #silence .scene{height:175vh}
+  .js.motion #silence .colle{position:sticky;top:0;min-height:100vh;display:flex;align-items:center}
+  #silence .duo{display:grid;grid-template-columns:1.15fr .85fr;gap:64px;align-items:center}
+  .constat{margin-top:0}
+  .sim{grid-template-columns:1fr 1fr;gap:70px;align-items:start}
+  .score{position:sticky;top:40px;padding:38px 36px 40px}
+  .pp{grid-template-columns:440px 1fr;gap:80px;align-items:center}
+  .temps{grid-template-columns:repeat(3,1fr);gap:0}
+  .temps li{padding-right:24px}
+  .voie.reco{padding:40px 22px 46px}
+  .ps{grid-template-columns:1fr 320px;gap:70px;align-items:center}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#parcours">Aller au contenu</a>
+<div id="progress" aria-hidden="true"></div>
+
+<div id="intro" role="dialog" aria-modal="true" aria-labelledby="t-intro">
+  <div>
+    <p id="t-intro">Rachida, j'ai un message pour toi.</p>
+    <button type="button" id="cloche"><i aria-hidden="true"></i>Sonner la cloche</button>
+    <button type="button" id="passer">Passer l'intro</button>
+  </div>
+</div>
+
+<main id="main">
+<section id="hero" aria-labelledby="h-hero">
+  <div class="photo" data-zoom role="img" aria-label="Le coin d'un ring de boxe, vide, vu depuis les cordes"></div>
+  <div class="ombre"></div>
+  <div class="w">
+    <p class="etq">Petit audit rien que pour Rachida</p>
+    <h1 id="h-hero">Rachida, ton site a 18 pages. <em>Et pas une seconde de ta voix.</em></h1>
+    <p class="lead">Entre deux rounds, on souffle dans son coin, et on écoute sa coach. Ta cliente, elle, arrive devant ton pack à 999&nbsp;€. Dans son coin, il n'y a personne.</p>
+    <p class="argent">Près de 12&#8239;000&nbsp;€ par an restent sur le ring<small>selon mon estimation. Tu règles le calcul toi-même plus bas.</small></p>
+    <div class="suite"><a class="btn" href="#calcul">Voir le calcul ↓</a><span>4 minutes, un simulateur à toucher</span></div>
+  </div>
+</section>
+
+<div class="cordes" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<section id="parcours" class="toile pad" aria-labelledby="h-parcours">
+  <div class="w">
+    <p class="bravo" data-reveal>Ton travail est super. 16&nbsp;ans de terrain, 27&nbsp;avis Google à 5,0, et une façon de parler cash, sans jugement. J'adore ta manière de faire. Mais il manque une étape.</p>
+    <p class="src">Relevé sur <a href="https://www.coachrashfit.com/">ton accueil</a> le 24/12/2026.</p>
+    <h2 id="h-parcours" class="titre-p" data-reveal>Tout est déjà là. Sauf ta voix.</h2>
+    <div class="corde-w">
+    <svg viewBox="0 0 1000 84" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#b3a88f"/><stop offset="1" stop-color="#6d6455"/></linearGradient></defs><path d="M0 14 H500 C560 14 570 74 625 74 S690 14 750 14 H1000 V24 H750 C690 24 680 84 625 84 S560 24 500 24 H0Z" fill="url(#g)"/></svg>
+    <ol class="corde-p">
+      <li><b>Ton Instagram</b><span>16,3&nbsp;k abonnés qui te suivent déjà.</span></li>
+      <li><b>Ton accueil</b><span>« Prête à te bouger ? » Elle l'est.</span></li>
+      <li class="vide"><b>Le Pack Transformation</b><span>999&nbsp;€, trois lignes. Le coin est vide.</span></li>
+      <li><b>Le paiement</b><span>Un clic plus loin, en une fois.</span></li>
+    </ol></div>
+    <p class="src" style="margin-top:22px">Instagram relevé le 23/12/2026. <a href="https://www.coachrashfit.com/tarifs">Tes tarifs</a> relus le 24/12/2026.</p>
+  </div>
+</section>
+
+<section id="silence" aria-label="Ce que vit ta cliente devant le pack">
+  <div class="scene"><div class="colle"><div class="w pad"><div class="duo">
+    <p class="lignes" id="lignes"><span>Elle te suit.</span><span>Elle a envie.</span><span>Elle clique.</span><span>999&nbsp;€.</span><span>Trois lignes.</span><span class="or">Et le silence.</span></p>
+    <div class="constat">
+      <p>« 3&nbsp;séances coaching / semaine. Programme alimentaire perso. Suivi offert. » Puis le bouton : « Je prends ce pack ».</p>
+      <p>À quoi ressemble une séance en visio avec toi ? Et si elle lâche ? La carte ne le dit pas. La seule vidéo de ton site n'a pas de son. Ta page coaching décrit bien le déroulé, mais sans prix, sans avis et sans vidéo.</p>
+      <p>Alors elle réserve un appel. Ou elle se dit « plus tard ».</p>
+      <p class="src">Vérifié sur les 18&nbsp;pages de ton plan de site, dont <a href="https://www.coachrashfit.com/tarifs">les tarifs</a> et <a href="https://www.coachrashfit.com/coaching-en-ligne">le coaching en ligne</a>, le 24/12/2026.</p>
+      <blockquote class="perso">« C'est trop dommage, Rachida. Ces femmes te suivent déjà. Certaines auraient dit oui le soir même. »<cite>Alexis</cite></blockquote>
+    </div>
+  </div></div></div></div>
+</section>
+
+<section id="calcul" class="toile pad" aria-labelledby="h-calcul">
+  <div class="w">
+    <h2 id="h-calcul" data-reveal>Fais le calcul avec moi.</h2>
+    <p class="intro-p">Je ne connais pas tes vrais chiffres, alors j'ai fait une estimation prudente. Bouge les curseurs avec les tiens.</p>
+    <div class="sim">
+      <div>
+        <p class="etq groupe">Aujourd'hui (mon estimation)</p>
+        <div class="reg"><label for="c-vis"><span>Visiteuses du site par mois</span><output id="o-vis" for="c-vis">250</output></label>
+          <input type="range" id="c-vis" min="50" max="2000" step="50" value="250">
+          <p>Hypothèse prudente, avec 16,3&nbsp;k abonnés Instagram. Ton vrai chiffre, toi seule l'as.</p></div>
+        <div class="reg"><label for="c-taux"><span>Celles qui prennent le pack</span><output id="o-taux" for="c-taux">0,4&nbsp;%</output></label>
+          <input type="range" id="c-taux" min="0" max="3" step="0.1" value="0.4">
+          <p>Hypothèse : une cliente par mois.</p></div>
+        <div class="reg"><label for="c-prix"><span>Prix du pack</span><output id="o-prix" for="c-prix">999&nbsp;€</output></label>
+          <input type="range" id="c-prix" min="499" max="1799" step="50" value="999">
+          <p>Ton prix affiché pour 3&nbsp;mois.</p></div>
+        <p class="etq groupe">Avec la vidéo et la page (mon estimation)</p>
+        <div class="reg"><label for="c-lev"><span>Acheteuses en plus</span><output id="o-lev" for="c-lev">+0,4&nbsp;point</output></label>
+          <input type="range" id="c-lev" min="0" max="2" step="0.1" value="0.4">
+          <p>Mon hypothèse, sans repère extérieur. Mets 0 si tu n'y crois pas.</p></div>
+      </div>
+      <div class="score" aria-live="polite">
+        <div class="barre"><div><span>Aujourd'hui, par mois</span><b><span id="r-m0">999</span>&nbsp;€</b></div><i id="b0" style="transform:scaleX(.5)"></i></div>
+        <div class="barre avec"><div><span>Avec la vidéo et la page</span><b><span id="r-m1">1&#8239;998</span>&nbsp;€</b></div><i id="b1"></i></div>
+        <div class="total"><span>Ce que tu laisses sur le ring, par an</span><strong><span id="r-an">11&#8239;988</span>&nbsp;€</strong><span>soit <span id="r-mois">999</span>&nbsp;€ par mois.</span></div>
+        <p class="chute">Pack en plus par mois : <span id="r-n">1</span>. Une femme de plus avec toi dans son coin.</p>
+        <p class="mention">Des estimations, à ajuster avec tes chiffres. Une projection, pas une promesse.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cordes" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<section id="proposition" class="pad" aria-labelledby="h-prop">
+  <div class="w">
+    <h2 id="h-prop" data-reveal>Ce que je te propose : ta voix dans son coin.</h2>
+    <p class="intro-p">Une vidéo de vente, et la page de vente qui la porte. Pour ton Pack Transformation, et lui seul.</p>
+    <div class="bascule" role="group" aria-label="Choisir la version de la page">
+      <button type="button" data-face="auj" aria-pressed="true">Aujourd'hui</button>
+      <button type="button" data-face="avec" aria-pressed="false">Avec ta page</button>
+    </div>
+    <div class="pp">
+      <div>
+        <div class="maq">
+          <div class="face" id="f-auj">
+            <div class="barre-s">RASH FIT <small>Aujourd'hui</small></div>
+            <p class="etq">Offre phare</p>
+            <p class="nom">Pack Transformation</p>
+            <p class="prix">999€ <small>Paiement unique</small></p>
+            <ul><li>3 séances coaching / semaine</li><li>Programme alimentaire perso</li><li>Suivi offert</li></ul>
+            <p class="cta-m">Je prends ce pack</p>
+          </div>
+          <div class="face" id="f-avec" hidden>
+            <div class="barre-s">RASH FIT <small>Ma proposition</small></div>
+            <p class="nom">Prête ? On en parle.</p>
+            <div class="vid"><i></i><small>Rachida te parle du pack</small></div>
+            <div class="ligne-m">Ce que tu reçois<span></span></div>
+            <div class="ligne-m">Elles témoignent<span></span></div>
+            <p class="cta-m">Je prends ce pack · 999€</p>
+            <p class="petit">Tu hésites ? Ton appel gratuit reste là.</p>
+          </div>
+        </div>
+        <p class="cap">Aujourd'hui : ta carte, reconstituée le 24/12/2026. Avec : une simulation, photo d'illustration, sans texte final.</p>
+      </div>
+      <div class="pieces">
+        <p class="etq">Concrètement, ce que je mettrais en place</p>
+        <h3>Une vidéo de vente</h3>
+        <p>Parce que ce qu'elle achète, c'est toi : ta voix, ton énergie, ta franchise. Aujourd'hui, sur ton site, pour t'entendre lui parler du pack, elle doit réserver un appel.</p>
+        <h3>La page de vente qui la porte</h3>
+        <p>Parce qu'avant de payer 999&nbsp;€ en une fois, elle veut savoir ce qu'elle reçoit, et lire celles qui sont passées avant elle. Au même endroit, sans chercher.</p>
+        <h3>Et toi ?</h3>
+        <p>Celle qui est prête décide seule. Tes appels restent pour celles qui en ont vraiment besoin.</p>
+      </div>
+    </div>
+
+    <div class="pistes">
+      <h2 data-reveal>J'ai repéré d'autres pistes.</h2>
+      <p>Elles ne sont pas dans le calcul. Je te les montre pendant l'appel.</p>
+      <div class="verrous">
+        <div class="verrou"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 11h16v10H4zM8 11V7a4 4 0 0 1 8 0v4"/></svg><h3>Celles qui ne sont pas encore prêtes</h3><div class="leurre" aria-hidden="true"><i></i><i></i><i></i></div></div>
+        <div class="verrou"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 11h16v10H4zM8 11V7a4 4 0 0 1 8 0v4"/></svg><h3>Deux de tes pages qui se contredisent</h3><div class="leurre" aria-hidden="true"><i></i><i></i><i></i></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="choix" class="toile pad" aria-labelledby="h-choix">
+  <div class="w">
+    <h2 id="h-choix" data-reveal>Trois possibilités.</h2>
+    <div class="voies">
+      <div class="voie" data-reveal><h3>Tu ne fais rien.</h3><p>Tu continues à convaincre, un appel à la fois. Les autres repartent sans t'avoir entendue.</p></div>
+      <div class="voie" data-reveal><h3>Tu le fais seule.</h3><p>Franchement, tu peux. Tu as déjà les mots. Mais parler de soi pour vendre, c'est un autre sport.</p></div>
+      <div class="voie reco"><h3>On le fait ensemble.</h3><p>Tu coaches. Je trouve les mots. Tu gardes ta voix, et le dernier mot sur tout.</p>
+        <p class="etq">Ce que tu obtiens</p>
+        <p class="livr">Une vidéo et une page de vente qui répondent à ta cliente avant qu'elle paie.</p>
+        <ol class="temps">
+          <li><b>Semaines 1 et 2</b>Je plonge dans tes avis et les questions de tes clientes.</li>
+          <li><b>Semaines 3 et 4</b>J'écris, tu relis, tu valides.</li>
+          <li><b>Ensuite</b>On observe ensemble l'effet.</li>
+        </ol>
+      </div>
+    </div>
+    <div class="projection" data-reveal>
+      <p class="etq">Dans 1 mois, imagine</p>
+      <p>Un jeudi soir, tu coupes ton live Zoom. Un pack vient d'être réglé. Elle ne t'a pas appelée avant. Elle a regardé ta vidéo, et elle s'est sentie prête.</p>
+    </div>
+  </div>
+</section>
+
+<div class="cordes" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<section id="cta" aria-labelledby="h-cta">
+  <div class="photo" data-zoom></div>
+  <div class="ombre"></div>
+  <div class="w">
+    <h2 id="h-cta">Rachida, je te montre en 20&nbsp;minutes à quoi ressemblerait ta page ?</h2>
+    <p>Sur <a href="https://www.coachrashfit.com/">ton accueil</a>, tu as écrit « Sans pitié pour tes excuses ». C'est ce ton-là que ta cliente devrait entendre au moment de choisir. Prête ?</p>
+    <button type="button" class="btn" id="want" aria-haspopup="dialog">Je veux voir la maquette</button>
+    <p class="note">Réponds simplement au mail qui t'a menée ici.</p>
+    <div class="sign">
+      <p class="nom">Alexis</p>
+      <p class="role">Copywriter</p>
+      <p>Master en management du sport, puis la vente et le conseil en banque. Je connais bien celle qui a envie, et qui hésite.</p>
+    </div>
+  </div>
+</section>
+
+<section id="ps" aria-label="Post-scriptum">
+  <div class="w ps">
+    <div>
+      <p><strong>P.S. Un cadeau, même si on ne travaille pas ensemble.</strong></p>
+      <p>Ta page de paiement affiche « 999€/mois » pour le pack 3&nbsp;mois. Le récapitulatif, lui, dit « Total 999€, paiement unique ». Même chose pour le 6&nbsp;mois : « 1799€/mois ».</p>
+      <p>Celle qui lit vite peut croire à 999&nbsp;€ chaque mois, juste avant de payer. Deux mots à enlever, et le doute s'en va.</p>
+    </div>
+    <figure>
+      <img src="img/preuve-checkout.jpg" width="780" height="1140" loading="lazy" alt="Ta page de paiement : le récapitulatif indique Total 999€ paiement unique, et le choix du suivi affiche 3 mois 999€/mois et 6 mois 1799€/mois">
+      <figcaption class="src"><a href="https://www.coachrashfit.com/checkout?offre=transfo-3">Ta page de paiement</a>, le 24/12/2026. Rien n'a été rempli.</figcaption>
+    </figure>
+  </div>
+</section>
+</main>
+
+<footer><div class="w">
+  Page préparée par Alexis pour Rachida (Rash Fit). Ce n'est pas son site officiel.<br>
+  Constats relevés les 23 et 24/12/2026. Les chiffres du simulateur sont des estimations.<br>
+  <a href="https://www.pexels.com/photo/boxing-ring-inside-a-gym-14856113/">Photo : Vladimir Srajber, Pexels</a>
+</div></footer>
+
+<dialog id="modale" aria-labelledby="h-mod">
+  <h2 id="h-mod">On remplit son coin ?</h2>
+  <p>Réponds simplement au mail qui t'a menée ici, avec un mot : « maquette ». Je te propose un moment, et je te montre ta page.</p>
+  <button type="button" class="btn" id="fermer">Fermer</button>
+</dialog>
+
+<script>
+(function(){
+  var root=document.documentElement,$=function(id){return document.getElementById(id);};
+  var motion=root.classList.contains('motion');
+
+  /* intro */
+  var intro=$('intro'),main=$('main'),fini=false;
+  function sortir(){
+    if(fini)return;fini=true;main.inert=false;intro.classList.add('part');
+    setTimeout(function(){root.classList.remove('intro-on');var h=$('h-hero');h.tabIndex=-1;h.style.outline='none';h.focus({preventScroll:true});},720);
+  }
+  function ding(){
+    try{var A=window.AudioContext||window.webkitAudioContext,c=new A(),t=c.currentTime;
+      [[660,.10,1.6],[1325,.06,1.1],[1990,.035,.7]].forEach(function(f){var o=c.createOscillator(),g=c.createGain();o.frequency.value=f[0];g.gain.setValueAtTime(f[1],t);g.gain.exponentialRampToValueAtTime(.0001,t+f[2]);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+f[2]);});
+      setTimeout(function(){c.close();},1900);}catch(e){}
+  }
+  if(root.classList.contains('intro-on')){
+    main.inert=true;$('cloche').focus({preventScroll:true});
+    $('cloche').addEventListener('click',function(){ding();this.classList.add('tape');setTimeout(sortir,200);});
+    $('passer').addEventListener('click',sortir);
+    document.addEventListener('keydown',function(e){if(e.key==='Escape')sortir();});
+  }
+
+  /* révélations */
+  var revs=document.querySelectorAll('[data-reveal]');
+  if(motion&&'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});
+    revs.forEach(function(el){io.observe(el);});
+  }else revs.forEach(function(el){el.classList.add('is-in');});
+
+  /* scroll : barre, zoom de la photo, lignes qui s'allument */
+  var lignes=[].slice.call($('lignes').children),scene=document.querySelector('.scene'),zooms=[].slice.call(document.querySelectorAll('[data-zoom]')),tick=false;
+  function peindre(){
+    tick=false;var vh=innerHeight,h=root.scrollHeight-vh;
+    $('progress').style.transform='scaleX('+(h>0?scrollY/h:0)+')';
+    if(!motion)return;
+    zooms.forEach(function(z){var r=z.parentNode.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;var p=Math.max(-1,Math.min(1,-r.top/r.height));z.style.transform='scale('+(1.1+p*.1).toFixed(4)+')';});
+    if(innerWidth>=720){
+      var s=scene.getBoundingClientRect(),q=(vh*.45-s.top)/(s.height-vh*.75);
+      lignes.forEach(function(l,i){l.classList.toggle('on',q>=i/lignes.length);});
+    }else lignes.forEach(function(l){l.classList.toggle('on',l.getBoundingClientRect().top<vh*.82);});
+  }
+  function demande(){if(!tick){tick=true;requestAnimationFrame(peindre);}}
+  addEventListener('scroll',demande,{passive:true});addEventListener('resize',demande);peindre();
+
+  /* simulateur */
+  var f0=new Intl.NumberFormat('fr-FR',{maximumFractionDigits:0}),f1=new Intl.NumberFormat('fr-FR',{maximumFractionDigits:1});
+  function calc(){
+    var v=+$('c-vis').value,t=+$('c-taux').value,p=+$('c-prix').value,l=+$('c-lev').value;
+    $('o-vis').textContent=f0.format(v);$('o-taux').textContent=f1.format(t)+'\u00a0%';
+    $('o-prix').textContent=f0.format(p)+'\u00a0€';$('o-lev').textContent='+'+f1.format(l)+'\u00a0point'+(l>=2?'s':'');
+    var m0=Math.round(v*t*p/100),m1=Math.round(v*(t+l)*p/100),d=m1-m0;
+    $('r-m0').textContent=f0.format(m0);$('r-m1').textContent=f0.format(m1);
+    $('r-mois').textContent=f0.format(d);$('r-an').textContent=f0.format(d*12);$('r-n').textContent=f1.format(v*l/100);
+    $('b0').style.transform='scaleX('+(m1?m0/m1:0)+')';$('b1').style.transform='scaleX('+(m1?1:0)+')';
+  }
+  ['c-vis','c-taux','c-prix','c-lev'].forEach(function(i){$(i).addEventListener('input',calc);});calc();
+
+  /* maquette */
+  var bs=document.querySelectorAll('.bascule button');
+  bs.forEach(function(b){b.addEventListener('click',function(){
+    bs.forEach(function(x){x.setAttribute('aria-pressed',x===b);});
+    $('f-auj').hidden=b.dataset.face!=='auj';$('f-avec').hidden=b.dataset.face!=='avec';
+  });});
+
+  /* modale */
+  var m=$('modale');
+  $('want').addEventListener('click',function(){m.showModal();});
+  $('fermer').addEventListener('click',function(){m.close();});
+  m.addEventListener('click',function(e){if(e.target===m)m.close();});
+})();
+</script>
+</body>
+</html>
