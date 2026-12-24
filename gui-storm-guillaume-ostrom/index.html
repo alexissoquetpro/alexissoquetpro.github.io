@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Guillaume, chez toi, la valeur passe avant le prix</title>
+<meta name="description" content="Un mini-audit pour Guillaume, Gui Storm : la page Premium et sa vidéo, un calcul à régler soi-même et une proposition.">
+<meta property="og:title" content="Guillaume, chez toi, la valeur passe avant le prix">
+<meta property="og:description" content="Une étiquette à retourner, un calcul, une proposition.">
+<script>
+(function(){var r=document.documentElement;r.classList.add('js');
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)r.classList.add('motion');})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&family=Roboto+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --nuit:#04070d; --nuit2:#0b1420; --petrole:#0f3b4c; --petrole-v:#1c6d8a; --ciel:#8fd3ea;
+  --kraft:#d6c7a4; --papier:#ece4d2; --encre:#1b1710; --encre-m:#5a4f3a; --trait:#26384a; --trait-p:#c0b495;
+  --blanc:#f2f4f5; --gris:#a9b6c0; --jaune:#ffd02e;
+  --f:"Roboto Flex",Roboto,system-ui,sans-serif; --m:"Roboto Mono",ui-monospace,monospace;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--nuit);color:var(--blanc);font:400 17px/1.6 var(--f);overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3,p,ul,ol,blockquote,figure{margin:0}
+h1,h2{font-weight:780;font-stretch:112%;line-height:1.06;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:clamp(2.1rem,5.4vw,4.3rem)}
+h3{font-size:1.3rem;line-height:1.3;font-weight:700}
+a{color:inherit;text-underline-offset:3px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--jaune);outline-offset:4px}
+.papier :focus-visible{outline-color:var(--petrole)}
+.w{width:100%;max-width:1180px;margin:0 auto;padding:0 22px}
+section{position:relative}
+.pad{padding-top:76px;padding-bottom:76px}
+.papier{background:var(--papier);color:var(--encre)}
+.src{font-size:.84rem;color:var(--gris);overflow-wrap:anywhere}
+.papier .src{color:var(--encre-m)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border:0;border-radius:3px;background:var(--jaune);color:#17140c;font-weight:700;font-size:1.05rem;text-decoration:none}
+.btn:hover{background:#ffdf6e}
+.skip{position:absolute;left:8px;top:-90px;z-index:40;background:var(--blanc);color:var(--nuit);padding:12px 16px}
+.skip:focus{top:8px}
+#progress{position:fixed;inset:0 0 auto;height:3px;background:var(--jaune);transform-origin:0 50%;transform:scaleX(0);z-index:15}
+.js.motion [data-reveal]{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.js.motion [data-reveal].is-in{opacity:1;transform:none}
+
+/* le motif : l'étiquette découpée dans la photo du hero */
+.tag{position:relative;width:var(--tw,260px);aspect-ratio:648/1719;container-type:inline-size;color:var(--encre)}
+.tag>img,.pan>img{position:absolute;inset:0;width:100%;height:100%}
+.tag .txt{position:absolute;left:8%;right:8%;top:35%;height:43%;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.tag .talon{position:absolute;left:6%;right:6%;top:84%;height:14%;display:grid;place-content:center;text-align:center;font:600 5.9cqw/1.4 var(--m)}
+.gros{font-size:27cqw;line-height:1;font-weight:850;letter-spacing:-.04em}
+
+/* HERO */
+#hero{overflow:hidden;background:linear-gradient(110deg,#101a28,#04070d 60%)}
+.scene-h{position:relative;height:min(100vw,42svh);min-height:300px;overflow:hidden}
+.photo{position:absolute;left:0;top:0;height:100%;aspect-ratio:1600/1064;background:url(img/hero.jpg) 0 0/100% 100% no-repeat;transform-origin:0 0}
+.imprime{position:absolute;left:14.6%;top:35.5%;width:21%;text-align:center;transform:rotate(-19deg);color:#2a2115;font-size:clamp(1.6rem,min(7.6vw,3.9svh),2.4rem);font-weight:850;line-height:1;letter-spacing:-.04em}
+.imprime small{display:block;font:600 .34em/1.6 var(--m);letter-spacing:0}
+.h-t{position:relative;padding-top:20px;padding-bottom:52px}
+.sur{font:600 .9rem/1.5 var(--m);color:var(--ciel)}
+#hero h1{font-size:clamp(2.3rem,4.5vw,4.4rem);margin:.4em 0 .45em}
+#hero h1 em{font-style:normal;color:var(--jaune);display:block}
+.lead{font-size:1.1rem;max-width:33em}
+.argent{margin:24px 0 28px;font-size:clamp(1.45rem,2.4vw,2.1rem);line-height:1.2;font-weight:750;letter-spacing:-.015em}
+.argent small{display:block;margin-top:.4em;font-size:1rem;font-weight:400;letter-spacing:0;color:var(--gris);line-height:1.5}
+.suite{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center}
+.suite span{color:var(--gris);font-size:.95rem}
+
+/* COMPLIMENT + PARCOURS */
+.bravo{font-size:clamp(1.35rem,2.9vw,2.15rem);line-height:1.36;font-weight:560;letter-spacing:-.012em;max-width:25em}
+.bravo+.src{margin-top:14px}
+#h-parcours{margin-top:84px}
+.apres{max-width:36em;margin-top:18px}
+.film{margin-top:44px}
+.film h3{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:baseline}
+.film h3 span{font:400 .88rem var(--m);color:var(--encre-m)}
+.bande{display:flex;height:74px;margin-top:12px;gap:3px}
+.bande i{display:block;flex:var(--n) 1 0;transform-origin:0 50%;background:#b9ad90}
+.bande .acc{background:var(--petrole-v)}
+.bande .hel{background:var(--jaune)}
+.bande .liste{background:repeating-linear-gradient(90deg,#8b7d5d 0 5px,#a89b7b 5px 13px)}
+.js.motion .bande i{transform:scaleX(0);transition:transform .7s var(--ease);transition-delay:calc(var(--i)*.16s)}
+.js.motion .bande.is-in i{transform:none}
+.leg{list-style:none;padding:0;margin-top:12px;display:grid;gap:6px 26px;font-size:.96rem}
+.leg b{font:600 .9rem var(--m);margin-right:8px}
+.leg li::before{content:"";display:inline-block;width:12px;height:12px;margin-right:9px;background:var(--c)}
+
+/* RETOURNER */
+#retourner{background:var(--nuit)}
+.duo{display:grid;gap:34px;justify-items:center}
+.flip{border:0;background:none;padding:0;display:block;perspective:1200px;--tw:min(56vw,230px)}
+.flip .int{display:block;position:relative;width:var(--tw);aspect-ratio:648/1719;transform-style:preserve-3d;transition:transform .9s var(--ease);transform-origin:50% 0}
+.flip[aria-pressed=true] .int{transform:rotateY(180deg)}
+.pan{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;container-type:inline-size;color:var(--encre)}
+.pan.dos{transform:rotateY(180deg)}
+.pan .t{position:absolute;left:9%;right:9%;top:34%;height:45%;display:grid;place-content:center;text-align:center;line-height:1.2}
+.pan .p{position:absolute;left:4%;right:4%;top:84%;height:14%;display:grid;place-content:center;font:600 6.4cqw/1.35 var(--m)}
+.pan.dos .t{font-size:11.6cqw;font-weight:720;line-height:1.22}
+.geste{display:block;margin-top:14px;min-height:48px;font-weight:650;text-decoration:underline;text-underline-offset:5px;color:var(--jaune);line-height:48px}
+.vecu h2{font-size:clamp(2rem,4.6vw,3.6rem)}
+.vecu p{max-width:34em;margin-top:18px}
+.vecu .src{margin-top:16px}
+.perso{margin-top:34px;font-size:1.22rem;line-height:1.5;font-weight:560;max-width:28em}
+.perso cite{display:block;margin-top:6px;font:400 .95rem var(--f);color:var(--gris)}
+
+/* CALCUL */
+#calcul{background:var(--petrole)}
+#calcul .src,#calcul .reg p{color:#c3d9e2}
+.sim{display:grid;gap:44px;margin-top:36px}
+.sim>*{min-width:0}
+.groupe{font-weight:700;color:var(--jaune);margin-bottom:8px}
+.reg+.groupe{margin-top:26px}
+.reg{padding:16px 0 10px;border-top:1px solid #3a6779}
+.reg label{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 14px;font-weight:600}
+.reg output{font:600 1.15rem var(--m)}
+.reg p{font-size:.9rem}
+input[type=range]{display:block;width:100%;height:48px;margin:0;accent-color:var(--jaune);cursor:pointer}
+.res{justify-self:center;text-align:center;--tw:min(82vw,320px)}
+.res .tag{margin:-76px auto 0}
+.res .txt span{font-size:5.9cqw;line-height:1.35}
+.res .an{font-size:17cqw;line-height:1.15;font-weight:850;letter-spacing:-.04em;white-space:nowrap}
+.comp{max-width:320px;margin:20px auto 0;text-align:left}
+.comp div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid #3a6779}
+.comp b{font-family:var(--m);font-weight:600;white-space:nowrap}
+.chute{max-width:320px;margin:10px auto 0;text-align:left;font-weight:600}
+.mention{max-width:320px;margin:10px auto 0;text-align:left;font-size:.9rem;color:#c3d9e2}
+
+/* PROPOSITION */
+.intro-p{max-width:36em;margin-top:18px;font-size:1.08rem}
+.bascule{display:flex;width:max-content;max-width:100%;margin-top:32px;border-bottom:2px solid var(--trait-p)}
+.bascule button{min-height:52px;padding:0 20px;border:0;background:none;font-weight:650;color:var(--encre-m);margin-bottom:-2px;border-bottom:5px solid transparent}
+.bascule button[aria-pressed=true]{color:var(--encre);border-bottom-color:var(--petrole-v)}
+.ecran{margin-top:22px;background:#141b27;color:#eef2f5;border-radius:10px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(40,30,10,.6)}
+.nav{display:flex;gap:16px;align-items:center;padding:12px 18px;border-bottom:1px solid #2a3444;font-size:.86rem;color:#a9b6c0}
+.nav b{color:#fff}
+.nav span:last-child{margin-left:auto}
+.face{padding:26px 20px 30px;display:grid;gap:22px;min-height:400px;align-content:center}
+.face[hidden]{display:none}
+.face>*{min-width:0}
+.face .ti{font-size:clamp(1.55rem,3vw,2.3rem);font-weight:780;line-height:1.14;letter-spacing:-.015em}
+.face .ti em{font-style:normal;color:#7cc8ef}
+.face .bm{display:block;width:max-content;max-width:100%;margin-top:12px;padding:13px 18px;border:1px solid var(--petrole-v);border-radius:5px;font-weight:650}
+.face .bm.pl{background:#175c74;margin-top:22px}
+.vid{aspect-ratio:16/9;background:#070b12;border:1px solid #2a3444;border-radius:7px;display:grid;place-content:center;justify-items:center;gap:12px;text-align:center;padding:12px}
+.vid i{width:58px;height:58px;border-radius:50%;background:#eef2f5;display:grid;place-items:center}
+.vid i::after{content:"";margin-left:5px;border:10px solid transparent;border-left:17px solid #141b27;border-right:0}
+.suitep{display:grid;gap:12px}
+.suitep div{border-top:1px solid #2a3444;padding-top:12px;font-weight:600}
+.suitep div::after{content:"";display:block;height:7px;width:62%;background:#364254;margin-top:10px}
+.suitep .fin::after{display:none}
+@media (max-width:899px){#f-avec>div:first-child{display:contents}#f-avec .ti{order:1}#f-avec .vid{order:2}#f-avec .suitep{order:3;margin-top:0!important}}
+.cap{margin-top:12px}
+.pieces{display:grid;gap:36px;margin-top:64px}
+.pieces h3{font-size:clamp(1.5rem,3vw,2.2rem);letter-spacing:-.015em;line-height:1.15;margin-bottom:10px}
+.conc{margin-top:64px;font-weight:700;color:var(--petrole)}
+.conc+.pieces{margin-top:18px}
+
+/* PISTES */
+.pistes h2{font-size:clamp(1.8rem,4vw,3rem)}
+.pistes h2+p{margin-top:12px;color:var(--gris)}
+.verrou{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;padding:24px 0;border-top:1px solid var(--trait)}
+.verrous{margin-top:32px;border-bottom:1px solid var(--trait)}
+.verrou svg{width:26px;height:26px;color:var(--jaune);flex:none}
+.verrou h3{flex:1 1 230px}
+.leurre{display:flex;gap:8px;flex:0 1 240px;opacity:.45}
+.leurre i{height:9px;flex:3;background:var(--gris)}.leurre i:nth-child(2){flex:5}
+
+/* CHOIX */
+.voie{padding:26px 0;border-top:1px solid var(--trait-p);display:grid;gap:8px 50px}
+.voies{margin-top:36px}
+.voie h3{font-size:clamp(1.5rem,3vw,2.2rem);letter-spacing:-.015em;line-height:1.15}
+.voie p{max-width:33em}
+.reco{background:var(--petrole);color:var(--blanc);margin:8px -22px 0;padding:36px 22px 40px;border:0}
+.reco .obt{margin-top:18px;color:var(--jaune);font-weight:700}
+.livr{font-size:1.25rem;line-height:1.42;font-weight:560}
+.temps{list-style:none;padding:0;margin-top:24px;display:grid;gap:16px}
+.temps li{border-top:1px solid #4a7a8d;padding-top:12px}
+.temps b{display:block}
+.projection{padding-top:70px}
+.projection b{color:var(--petrole)}
+.projection p{margin-top:10px;font-size:clamp(1.35rem,3vw,2.2rem);line-height:1.35;font-weight:560;letter-spacing:-.012em;max-width:25em}
+
+/* CTA */
+#cta{overflow:hidden;background:linear-gradient(110deg,#0d1826,var(--nuit) 60%)}
+#cta .g{display:grid;gap:36px}
+#cta .tag{--tw:min(46vw,190px);margin:-60px auto 0}
+#cta .tag .txt{font-size:11.5cqw;line-height:1.2;font-weight:760}
+#cta h2{font-size:clamp(2.1rem,4.7vw,3.9rem)}
+#cta h2+p{margin:22px 0 28px;max-width:32em;font-size:1.1rem}
+.note{margin-top:14px}
+.js .note{display:none}
+.sign{margin-top:46px}
+.sign b{display:block;font-size:1.5rem;line-height:1.3}
+.sign span{color:var(--ciel);font-weight:600}
+.sign p{margin-top:8px;max-width:32em}
+.ps{margin-top:54px;padding-top:30px;border-top:1px solid var(--trait);max-width:44em}
+.ps p+p{margin-top:.8em}
+footer{padding:26px 0 44px;font-size:.86rem;color:var(--gris);border-top:1px solid var(--trait)}
+footer a{display:inline-block;padding:10px 0}
+dialog{border:0;background:var(--kraft);color:var(--encre);max-width:min(460px,calc(100vw - 36px));padding:34px 28px}
+dialog::backdrop{background:rgba(2,5,10,.82)}
+dialog h2{font-size:2rem;margin-bottom:12px}
+dialog .btn{margin-top:22px;background:var(--petrole);color:var(--blanc)}
+dialog .btn:hover{background:var(--petrole-v)}
+dialog :focus-visible{outline-color:var(--encre)}
+
+@media (min-width:900px){
+  body{font-size:18px}
+  .pad{padding-top:112px;padding-bottom:112px}
+  #hero{min-height:max(100svh,700px);display:flex;align-items:center}
+  .scene-h{position:absolute;inset:0;height:auto}
+  .photo{height:auto;width:max(100vw,150.4svh,1053px)}
+  .imprime{font-size:clamp(3.4rem,max(6.3vw,9.4svh),7rem)}
+  #hero .w{max-width:none;padding:40px 5vw 40px 51vw}
+  .leg{grid-template-columns:repeat(4,auto);justify-content:start}
+  .duo{grid-template-columns:.8fr 1.2fr;gap:70px;align-items:center}
+  .flip{--tw:min(290px,30svh)}
+  .js.motion #retourner .long{height:165vh}
+  .js.motion #retourner .colle{position:sticky;top:0;min-height:100vh;display:flex;align-items:center}
+  #retourner .pad{padding-top:40px;padding-bottom:40px}
+  .sim{grid-template-columns:1.15fr .85fr;gap:90px;align-items:start}
+  .res{position:sticky;top:0;margin-top:-150px;--tw:min(300px,29svh)}
+  .face{grid-template-columns:.85fr 1.15fr;gap:44px;padding:48px 44px;min-height:470px;align-items:center}
+  .pieces{grid-template-columns:1fr 1fr;gap:70px}
+  .voie{grid-template-columns:.8fr 1.2fr;padding:32px 0}
+  .reco{padding:46px 40px 50px;margin:8px -22px 0}
+  .temps{grid-template-columns:repeat(3,1fr);gap:26px;font-size:1rem}
+  #cta .g{grid-template-columns:.6fr 1.4fr;gap:70px}
+  #cta .tag{--tw:270px;margin:-150px auto 0}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#parcours">Aller au contenu</a>
+<div id="progress" aria-hidden="true"></div>
+<main>
+<section id="hero" aria-labelledby="h-hero">
+  <div class="scene-h"><div class="photo" id="photo" role="img" aria-label="Une étiquette en carton au bout de sa ficelle, où l'on lit 550 euros à vie"><p class="imprime" aria-hidden="true">550&nbsp;€<small>à vie</small></p></div></div>
+  <div class="w h-t">
+    <p class="sur">Petit audit rien que pour Guillaume</p>
+    <h1 id="h-hero">Guillaume, chez toi, la valeur passe avant le prix. <em>Sauf sur ta page Premium.</em></h1>
+    <p class="lead">Une action, tu regardes sa qualité et son risque avant de dire si le prix est bon. Ton lecteur, lui, voit 550&nbsp;€ dès le premier écran. La raison d'acheter vient plus tard.</p>
+    <p class="argent">Environ 27&#8239;360&nbsp;€ par an restent accrochés à cette étiquette.<small>Selon mon estimation. Tu règles le calcul toi-même plus bas.</small></p>
+    <div class="suite"><a class="btn" href="#calcul">Voir le calcul ↓</a><span>4 minutes, un simulateur à toucher</span></div>
+  </div>
+</section>
+
+<section id="parcours" class="papier pad" aria-labelledby="h-parcours">
+  <div class="w">
+    <p class="bravo" data-reveal>Ton travail est super. Dassault Systèmes en « atelier virtuel de l'industrie », tout le monde comprend. J'adore ta manière d'expliquer. Mais entre tes vidéos et Premium, il manque une étape.</p>
+    <p class="src"><a href="https://www.youtube.com/watch?v=Xv3us9oTPWM">Ta vidéo du 17/12/2026</a>, à 1:58. Relevé le 24/12/2026.</p>
+    <h2 id="h-parcours" data-reveal>Tout est déjà là. Sauf la raison d'acheter.</h2>
+    <p class="apres">Ton lecteur regarde ta vidéo. Il clique sur le lien Premium, en description. Il tombe sur une autre vidéo. Voici les 3&nbsp;min&nbsp;22 de chacune, à la même échelle.</p>
+
+    <div class="film">
+      <h3>Ta vidéo gratuite <span>17/12, ses 3:22 premières</span></h3>
+      <div class="bande" data-in aria-hidden="true"><i class="acc" style="--n:90;--i:0"></i><i class="hel" style="--n:19;--i:1"></i><i style="--n:93;--i:2"></i></div>
+      <ul class="leg">
+        <li style="--c:var(--petrole-v)"><b>0:00</b>« Quatre actions en repli… »</li>
+        <li style="--c:var(--jaune)"><b>1:30</b>« Hello, c'est Guillaume »</li>
+        <li style="--c:#b9ad90"><b>1:49</b>la première action</li>
+      </ul>
+    </div>
+    <div class="film">
+      <h3>Ta vidéo Premium <span>3:22 en tout</span></h3>
+      <div class="bande" data-in aria-hidden="true"><i class="hel" style="--n:18;--i:0"></i><i class="acc" style="--n:38;--i:1"></i><i style="--n:32;--i:2"></i><i class="liste" style="--n:96;--i:3"></i><i style="--n:18;--i:4"></i></div>
+      <ul class="leg">
+        <li style="--c:var(--jaune)"><b>0:00</b>« Hello, c'est Guillaume »</li>
+        <li style="--c:var(--petrole-v)"><b>0:18</b>sa peur de la baisse</li>
+        <li style="--c:#b9ad90"><b>0:56</b>ton parcours</li>
+        <li style="--c:#8b7d5d"><b>1:28</b>la liste du contenu</li>
+      </ul>
+    </div>
+    <p class="apres">Là où il hésite le plus, tu l'accroches le moins. Sa peur tient en 38&nbsp;secondes. La liste de ce qu'il reçoit, en 96.</p>
+    <p class="src" style="margin-top:14px">Minutage relevé sur la transcription de <a href="https://www.youtube.com/watch?v=sdk7e8vyA4w">ta vidéo Premium</a>, le 24/12/2026.</p>
+  </div>
+</section>
+
+<section id="retourner" aria-labelledby="h-ret">
+  <div class="long"><div class="colle"><div class="w pad duo">
+    <div style="text-align:center">
+      <button type="button" class="flip" id="flip" aria-pressed="false" aria-label="Retourner l'étiquette. Au recto : 550 euros à vie. Au verso : « Quand ça baisse, j'ai peur, et je ne sais pas si je dois renforcer ou vendre. »">
+        <span class="int">
+          <span class="pan"><img src="img/etiquette.webp" alt="" width="648" height="1719"><span class="t"><span class="gros">550&nbsp;€</span></span><span class="p">premier écran</span></span>
+          <span class="pan dos"><img src="img/etiquette.webp" alt="" width="648" height="1719"><span class="t">« Quand ça baisse, j'ai peur, et je ne sais pas si je dois renforcer ou vendre. »</span><span class="p">quatrième bloc</span></span>
+        </span>
+        <span class="geste" aria-hidden="true">Retourner l'étiquette</span>
+      </button>
+    </div>
+    <div class="vecu">
+      <h2 id="h-ret">Il est venu avec une peur. Il trouve un prix.</h2>
+      <p>En haut de ta page Premium : ton offre, puis deux boutons, 550&nbsp;€ et 790&nbsp;€. À côté, la vidéo qui lui lit le contenu.</p>
+      <p>La phrase qui parle de lui existe pourtant, et elle est très juste : « Quand ça baisse, j'ai peur, et je ne sais pas si je dois renforcer ou vendre. » Elle arrive au quatrième bloc.</p>
+      <p>Alors il compare un prix à une liste. Et celui qui hésite peut remettre ça à plus tard.</p>
+      <p class="src"><a href="https://guistorm.com/premium">Ta page Premium</a>, relue en entier le 24/12/2026.</p>
+      <blockquote class="perso">« C'est trop dommage, Guillaume. Ces gens viennent de t'écouter. Certains auraient dit oui le soir même. »<cite>Alexis</cite></blockquote>
+    </div>
+  </div></div></div>
+</section>
+
+<section id="calcul" class="pad" aria-labelledby="h-calcul">
+  <div class="w">
+    <div class="sim">
+      <div>
+        <h2 id="h-calcul" data-reveal>Fais le calcul avec moi.</h2>
+        <p class="intro-p" style="margin-bottom:34px">Je ne connais pas tes vrais chiffres, alors j'ai fait une estimation prudente. Bouge les curseurs avec les tiens.</p>
+        <p class="groupe">Aujourd'hui (mon estimation)</p>
+        <div class="reg"><label for="c-v"><span>Ventes par mois</span><output id="o-v" for="c-v">20</output></label>
+          <input type="range" id="c-v" min="1" max="80" step="1" value="20">
+          <p>Hypothèse : tu affiches +1&#8239;000 membres, et ta chaîne parle de bourse depuis 2022.</p></div>
+        <div class="reg"><label for="c-p"><span>Panier moyen</span><output id="o-p" for="c-p">760&nbsp;€</output></label>
+          <input type="range" id="c-p" min="550" max="790" step="10" value="760">
+          <p>Tes prix affichés, avec 9 membres sur 10 en All-Inclusive selon ta page.</p></div>
+        <p class="groupe">Avec la vidéo et la page refaites (mon estimation)</p>
+        <div class="reg"><label for="c-h"><span>Ventes en plus</span><output id="o-h" for="c-h">+15&nbsp;%</output></label>
+          <input type="range" id="c-h" min="0" max="40" step="1" value="15">
+          <p>Mon hypothèse, sans étude derrière. Tu n'y crois pas ? Descends à 0.</p></div>
+      </div>
+      <div class="res" aria-live="polite">
+        <div class="tag"><img src="img/etiquette.webp" alt="" width="648" height="1719">
+          <div class="txt"><span>Ce que tu laisses sur la table</span><strong class="an"><span id="r-an" style="font-size:inherit">27&#8239;360</span>&nbsp;€</strong><span>par an</span></div>
+          <div class="talon"><span>soit <span id="r-mois">2&#8239;280</span>&nbsp;€<br>par mois</span></div></div>
+        <div class="comp"><div><span>Aujourd'hui, par mois</span><b><span id="r-0">15&#8239;200</span>&nbsp;€</b></div><div><span>Avec les deux</span><b><span id="r-1">17&#8239;480</span>&nbsp;€</b></div></div>
+        <p class="chute">Nouveaux membres en plus à ton live, chaque mois : <span id="r-n">3</span>.</p>
+        <p class="mention">Des estimations, à ajuster avec tes chiffres. Une projection, pas une promesse.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="proposition" class="papier pad" aria-labelledby="h-prop">
+  <div class="w">
+    <h2 id="h-prop" data-reveal>Ce que je te propose : la valeur d'abord.</h2>
+    <p class="intro-p">Ta vidéo Premium refaite, et la page de vente qui la porte. Ton offre et tes prix ne bougent pas.</p>
+    <div class="bascule" role="group" aria-label="Choisir la version de la page">
+      <button type="button" data-face="auj" aria-pressed="true">Aujourd'hui</button>
+      <button type="button" data-face="avec" aria-pressed="false">Ma proposition</button>
+    </div>
+    <div class="ecran">
+      <div class="nav"><b>Gui Storm</b><span>Premium</span><span id="etat" aria-live="polite">Aujourd'hui</span></div>
+      <div class="face" id="f-auj">
+        <div><p class="ti">Investir avec un accompagnement <em>tout compris et à vie</em></p><span class="bm pl">Devenir Premium · 550 € à vie</span><span class="bm">Devenir All-Inclusive · 790 € à vie</span></div>
+        <div class="vid"><i></i><span>« Hello, c'est Guillaume »</span></div>
+      </div>
+      <div class="face" id="f-avec" hidden>
+        <div><p class="ti">Quand ça baisse, tu fais quoi ?</p><div class="suitep" style="margin-top:24px"><div>Quelqu'un comme lui raconte</div><div>Ce qu'il reçoit</div><div class="fin">Ton prix, une fois qu'il en voit la valeur</div></div></div>
+        <div class="vid"><i></i><span>Ta vidéo refaite<br>Elle parle de lui avant de parler de l'offre</span></div>
+      </div>
+    </div>
+    <p class="src cap">Aujourd'hui : ton premier écran, reconstitué en plus court le 24/12/2026. Ma proposition : une simulation, sans texte final.</p>
+
+    <p class="conc">Concrètement, ce que je mettrais en place</p>
+    <div class="pieces">
+      <div data-reveal><h3>Ta vidéo de vente, refaite</h3><p>Parce qu'il sort d'une vidéo où tu l'as accroché dès la première phrase. Il doit retrouver le même Guillaume au moment de choisir. Aujourd'hui, aucun membre n'y raconte son histoire, et rien ne lui dit pourquoi commencer maintenant.</p></div>
+      <div data-reveal><h3>La page de vente qui la porte</h3><p>Parce qu'avant de voir 550&nbsp;€, il veut se reconnaître et savoir ce que ça change pour lui. Tes témoignages et ton « Tu hésites ? » sont excellents. Encore faut-il qu'il descende jusque-là.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="pad pistes" aria-labelledby="h-pistes">
+  <div class="w">
+    <h2 id="h-pistes" data-reveal>J'ai repéré deux autres pistes.</h2>
+    <p>Elles ne sont pas dans le calcul. Je te les montre pendant l'appel.</p>
+    <div class="verrous">
+      <div class="verrou"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 11h16v10H4zM8 11V7a4 4 0 0 1 8 0v4"/></svg><h3>Tes 14&#8239;000 inscrits à la newsletter</h3><div class="leurre" aria-hidden="true"><i></i><i></i><i></i></div></div>
+      <div class="verrou"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 11h16v10H4zM8 11V7a4 4 0 0 1 8 0v4"/></svg><h3>Tes chiffres, qui changent d'un endroit à l'autre</h3><div class="leurre" aria-hidden="true"><i></i><i></i><i></i></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="choix" class="papier pad" aria-labelledby="h-choix">
+  <div class="w">
+    <h2 id="h-choix" data-reveal>Trois possibilités.</h2>
+    <div class="voies">
+      <div class="voie"><h3>Tu ne fais rien.</h3><p>Tes vidéos continuent d'amener du monde. Et ta page continue d'annoncer le prix avant la raison.</p></div>
+      <div class="voie"><h3>Tu le fais seul.</h3><p>Franchement, tu peux. Tu sais déjà accrocher, tes vidéos le prouvent. Mais se vendre soi-même, c'est un autre exercice que d'analyser une action.</p></div>
+      <div class="voie reco"><h3>On le fait ensemble.</h3><div>
+        <p>Tu gardes ta voix, ton offre, et le dernier mot sur tout. Je trouve les mots.</p>
+        <p class="obt">Ce que tu obtiens</p>
+        <p class="livr">Une vidéo et une page de vente qui donnent à ton lecteur la raison de te rejoindre avant le prix.</p>
+        <ol class="temps"><li><b>Semaines 1 et 2</b>Je plonge dans tes témoignages et les questions de tes membres.</li><li><b>Semaines 3 et 4</b>J'écris, tu relis, tu valides.</li><li><b>Ensuite</b>On observe ensemble l'effet.</li></ol>
+      </div></div>
+    </div>
+    <div class="projection" data-reveal><b>Dans 1 mois, imagine</b>
+      <p>Un matin, tu te prépares ton petit café. Un nouveau membre se présente dans le club. Il a vu une de tes vidéos hier soir, puis celle de ta page. Il écrit : « J'ai eu l'impression que tu parlais de moi. »</p></div>
+  </div>
+</section>
+
+<section id="cta" class="pad" aria-labelledby="h-cta">
+  <div class="w g">
+    <div class="tag" aria-hidden="true"><img src="img/etiquette.webp" alt="" width="648" height="1719"><div class="txt">Restons pragma&shy;tiques.</div><div class="talon">20 minutes</div></div>
+    <div>
+      <h2 id="h-cta">Guillaume, je te montre en 20&nbsp;minutes à quoi ressemblerait ta page ?</h2>
+      <p>Tu expliques la bourse avec des images que chacun retient. J'ai envie que ta page Premium soit à cette hauteur. Restons pragmatiques : tu regardes, et tu décides après.</p>
+      <button type="button" class="btn" id="want" aria-haspopup="dialog">Je veux voir la maquette</button>
+      <p class="note">Réponds simplement au mail qui t'a mené ici.</p>
+      <div class="sign"><b>Alexis</b><span>Copywriter</span>
+        <p>Comme toi, j'ai travaillé en banque avant de me lancer à mon compte. Toi en salle de marché, moi côté conseil et vente.</p></div>
+      <div class="ps">
+        <p><strong>P.S. Un cadeau, même si on ne travaille pas ensemble.</strong></p>
+        <p>Ton prochain live privé a lieu le samedi 23&nbsp;janvier à 14&nbsp;h. C'est une vraie raison de ne pas attendre, sans forcer personne. <a href="https://guistorm.com/premium">Ta page</a> l'annonce, mais jamais près des deux boutons du haut. Une ligne à remonter, et celui qui hésite a une date.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="w">
+  Page préparée par Alexis pour Guillaume Ostrom (Gui Storm). Ce n'est pas son site officiel.<br>
+  Constats relevés le 24/12/2026. Les chiffres du simulateur sont des estimations.<br>
+  Tout investissement comporte un risque de perte en capital.<br>
+  <a href="https://www.pexels.com/photo/white-product-label-1111319/">Photo : Miguel Á. Padriñán, Pexels</a>
+</div></footer>
+
+<dialog id="modale" aria-labelledby="h-mod">
+  <h2 id="h-mod">On retourne l'étiquette ?</h2>
+  <p>Réponds simplement au mail qui t'a mené ici, avec un mot : « maquette ». Je te propose un moment, et je te montre ta page.</p>
+  <button type="button" class="btn" id="fermer">Fermer</button>
+</dialog>
+
+<script>
+(function(){
+  var root=document.documentElement,$=function(i){return document.getElementById(i);},motion=root.classList.contains('motion');
+
+  /* révélations */
+  var revs=document.querySelectorAll('[data-reveal],[data-in]');
+  if(motion&&'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -10% 0px'});
+    revs.forEach(function(e){io.observe(e);});
+  }else revs.forEach(function(e){e.classList.add('is-in');});
+
+  /* étiquette : au clic, et une fois toute seule pendant le défilement */
+  var flip=$('flip'),touche=false;
+  function tourner(v){flip.setAttribute('aria-pressed',v);}
+  flip.addEventListener('click',function(){touche=true;tourner(flip.getAttribute('aria-pressed')!=='true');});
+
+  /* défilement */
+  var long=document.querySelector('.long'),photo=$('photo'),tick=false;
+  function peindre(){
+    tick=false;var vh=innerHeight,h=root.scrollHeight-vh;
+    $('progress').style.transform='scaleX('+(h>0?scrollY/h:0)+')';
+    if(!motion)return;
+    if(scrollY<vh*1.2)photo.style.transform='scale('+(1+scrollY/vh*.08).toFixed(4)+')';
+    if(!touche){var r=long.getBoundingClientRect();
+      tourner(innerWidth>=900?-r.top>(r.height-vh)*.45:flip.getBoundingClientRect().top<vh*.12);}
+  }
+  function demande(){if(!tick){tick=true;requestAnimationFrame(peindre);}}
+  addEventListener('scroll',demande,{passive:true});addEventListener('resize',demande);peindre();
+
+  /* simulateur */
+  var f=new Intl.NumberFormat('fr-FR',{maximumFractionDigits:0}),f1=new Intl.NumberFormat('fr-FR',{maximumFractionDigits:1});
+  function calc(){
+    var v=+$('c-v').value,p=+$('c-p').value,t=+$('c-h').value,a=v*p,d=Math.round(a*t/100);
+    $('o-v').textContent=f.format(v);$('o-p').textContent=f.format(p)+'\u00a0€';$('o-h').textContent='+'+t+'\u00a0%';
+    $('r-0').textContent=f.format(a);$('r-1').textContent=f.format(a+d);
+    $('r-mois').textContent=f.format(d);$('r-an').textContent=f.format(d*12);$('r-n').textContent=f1.format(v*t/100);
+  }
+  ['c-v','c-p','c-h'].forEach(function(i){$(i).addEventListener('input',calc);});calc();
+
+  /* maquette */
+  var bs=document.querySelectorAll('.bascule button');
+  bs.forEach(function(b){b.addEventListener('click',function(){
+    bs.forEach(function(x){x.setAttribute('aria-pressed',x===b);});
+    $('f-auj').hidden=b.dataset.face!=='auj';$('f-avec').hidden=b.dataset.face!=='avec';$('etat').textContent=b.textContent;
+  });});
+
+  /* modale */
+  var m=$('modale');
+  $('want').addEventListener('click',function(){m.showModal();});
+  $('fermer').addEventListener('click',function(){m.close();});
+  m.addEventListener('click',function(e){if(e.target===m)m.close();});
+})();
+</script>
+</body>
+</html>
